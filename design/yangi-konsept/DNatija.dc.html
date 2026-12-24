@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: hisobot natijasi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="nt"><b>{{ son }}</b><span>{{ izoh }}</span></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"son":{"editor":"text","default":"86 mln so‘m","label":"Son"},"izoh":{"editor":"text","default":"O‘tgan haftadan 12% ko‘p","label":"Izoh"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { son: p.son ?? '', izoh: p.izoh ?? '' };
+  }
+}
+</script>
+</body></html>

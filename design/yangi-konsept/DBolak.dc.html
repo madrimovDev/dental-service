@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: bo‘lim tugmalari</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="teginish.css"></helmet>
+<div class="bl" role="group"><sc-for list="{{ b }}" as="x" hint-placeholder-count="3"><button type="button" class="{{ x.cls }}" name="{{ x.kod }}" aria-pressed="{{ x.on }}" data-layout-id="part-{{ x.kod }}"><sc-if value="{{ x.s }}" hint-placeholder-val="{{ true }}"><i>{{ x.s }}</i></sc-if>{{ x.n }}</button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bandlar":{"default":[{"kod":"navbat","n":"Navbat","s":"5"},{"kod":"qabul","n":"Qabulda","s":"2"},{"kod":"pul","n":"To‘lov","s":"1"}]},"faol":{"editor":"text","default":"navbat","label":"Tanlangan bo‘lim"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const f = this.props.faol ?? 'navbat';
+    return { b: (this.props.bandlar ?? []).map((x) => ({ ...x, s: String(x.s ?? ''), on: String(x.kod === f), cls: x.kod === f ? 'on' : '' })) };
+  }
+}
+</script>
+</body></html>

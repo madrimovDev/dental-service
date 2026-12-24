@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: yozish maydoni</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<label class="kt"><span>{{ nom }}</span><div class="{{ mcls }}"><sc-if value="{{ qisqa }}" hint-placeholder-val="{{ true }}"><input type="{{ tip }}" name="{{ kod }}" placeholder="{{ joy }}" value="{{ qiymat }}" onChange="{{ yoz }}" aria-label="{{ nom }}" data-layout-id="{{ id }}"></sc-if><sc-if value="{{ uzun }}" hint-placeholder-val="{{ false }}"><textarea name="{{ kod }}" placeholder="{{ joy }}" onChange="{{ yoz }}" aria-label="{{ nom }}" value="{{ qiymat }}" data-layout-id="{{ id }}"></textarea></sc-if><sc-if value="{{ birlik }}" hint-placeholder-val="{{ false }}"><small>{{ birlik }}</small></sc-if><sc-if value="{{ parol }}" hint-placeholder-val="{{ false }}"><button type="button" data-layout-id="show-password" onClick="{{ korsat }}">{{ kmatn }}</button></sc-if></div></label>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Telefon","label":"Nomi"},"qiymat":{"editor":"text","default":"+998 ","label":"Qiymat"},"joy":{"editor":"text","default":"","label":"Yo‘l-yo‘riq"},"birlik":{"editor":"text","default":"","label":"Birlik"},"tur":{"editor":"enum","default":"matn","options":["matn","parol","uzun"],"label":"Tur"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, k = !!this.state?.k, pr = p.tur === 'parol', K = p.til === 'ru' ? ['Показать', 'Скрыть'] : ['Ko‘rsatish', 'Yashirish']; return { nom: p.nom ?? 'Telefon', qiymat: p.kod ? p.qiymat ?? '' : this.state?.v ?? p.qiymat ?? '', kod: p.kod, id: p.kod ?? 'input-' + (p.nom ?? 'Telefon'), mcls: 'kt-m' + (p.xato ? ' kt-x' : ''), yoz: (e) => p.kod || this.setState({ v: e.target.value }), joy: p.joy ?? '', birlik: p.birlik ?? '', parol: pr, uzun: p.tur === 'uzun', qisqa: p.tur !== 'uzun', tip: pr && !k ? 'password' : p.tip ?? 'text', kmatn: k ? K[1] : K[0], korsat: (e) => { e.preventDefault(); this.setState({ k: !k }); } };
+  }
+}
+</script>
+</body></html>

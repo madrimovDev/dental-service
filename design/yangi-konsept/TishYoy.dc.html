@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Tishlar, og‘iz ko‘rinishi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="ty"><svg viewBox="0 0 440 660" role="group" aria-label="Tishlar xaritasi"><text class="ty-l" x="220" y="215" text-anchor="middle">Yuqori</text><text class="ty-l" x="220" y="455" text-anchor="middle">Pastki</text><text class="ty-l" x="74" y="336" text-anchor="middle">O‘ng</text><text class="ty-l" x="366" y="336" text-anchor="middle">Chap</text><sc-for list="{{ tishlar }}" as="t" hint-placeholder-count="32"><g role="button" tabindex="0" aria-label="{{ t.aria }}" name="{{ t.n }}"><circle name="{{ t.n }}" cx="{{ t.x }}" cy="{{ t.y }}" r="25" fill="{{ t.halqa }}"></circle><g transform="{{ t.tr }}" stroke="{{ t.st }}" stroke-width="{{ t.sw }}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{{ t.dash }}"><path name="{{ t.n }}" d="{{ t.d }}" fill="{{ t.f }}"></path><path name="{{ t.n }}" d="{{ t.k }}" fill="none" stroke-dasharray="0" opacity="{{ t.op }}"></path></g></g></sc-for></svg><sc-for list="{{ tishlar }}" as="t" hint-placeholder-count="32"><span class="{{ t.nc }}" style="{{ t.np }}">{{ t.n }}</span></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"belgilar":{"default":{"14":"plan","16":"done","18":"gone","25":"done","36":"bad","46":"done","48":"gone"}},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = {
+      m: [42, 'M-13-17C-6-20-3-16 0-16 3-16 6-20 13-17 20-14 18-6 17 0 18 6 20 14 13 17 6 20 3 16 0 16-3 16-6 20-13 17-20 14-18 6-17 0-18-6-20-14-13-17Z', 'M-9-8C-5-3 5-3 9-8M-9 8C-5 3 5 3 9 8M0-5V5'],
+      p: [30, 'M0-16C9-16 13-9 13 0 13 9 9 16 0 16-9 16-13 9-13 0-13-9-9-16 0-16Z', 'M-6 0H6M-6-3V3M6-3V3'],
+      c: [28, 'M0-14C6-13 12-5 12 1 11 9 6 13 0 13-6 13-11 9-12 1-12-5-6-13 0-14Z', 'M-5 4C-2 1 2 1 5 4'],
+      i: [30, 'M-13-7C-6-12 6-12 13-7 15-3 9 10 0 10-9 10-15-3-13-7Z', 'M-7 0C-3 3 3 3 7 0'], j: [25, 'M-10-7C-5-11 5-11 10-7 12-3 7 9 0 9-7 9-12-3-10-7Z', 'M-5 0C-2 2 2 2 5 0'] };
+    const K = [null, 'i', 'j', 'c', 'p', 'p', 'm', 'm', 'm'];
+    const N = { bad: 'davolash kerak', done: 'davolangan', plan: 'rejada', gone: 'yo‘q' };
+    const C = { bad: ['var(--t-bad)', 'var(--t-bad-bg)'], done: ['var(--t-done)', 'var(--t-done-bg)'], plan: ['var(--t-plan)', 'var(--t-plan-bg)'], gone: ['var(--t-gone)', 'transparent'] };
+    const B = this.props.belgilar ?? { 36: 'bad', 16: 'done', 25: 'done', 46: 'done', 14: 'plan', 18: 'gone', 48: 'gone' };
+    const sel = Number(this.props.tanlangan ?? 36);
+    const A = 146, H = 236, pts = []; let L = 0, px = -A, py = 0;
+    for (let i = 0; i <= 400; i++) { const a = Math.PI * (1 - i / 400), x = A * Math.cos(a), y = -H * Math.sin(a); L += Math.hypot(x - px, y - py); px = x; py = y; pts.push([L, x, y, a]); }
+    const arch = (ids, up) => { const tot = ids.reduce((s, n) => s + S[K[n % 10]][0], 0); let c = 0;
+      return ids.map((n) => { const s = S[K[n % 10]], at = (c + s[0] / 2) / tot * L; c += s[0];
+        const q = pts.find((p) => p[0] >= at) ?? pts[400]; const nx = Math.cos(q[3]) / A, ny = -Math.sin(q[3]) / H, l = Math.hypot(nx, ny), ux = nx / l, uy = ny / l;
+        const cy = up ? 292 : 368, sg = up ? 1 : -1, x = 220 + q[1], y = cy + sg * q[2], rot = Math.atan2(sg * uy, ux) * 180 / Math.PI + 90, b = B[n], k = C[b] ?? ['var(--t-line)', 'var(--surface)'], on = n === sel;
+        return { n, x, y, tr: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(1) + ')', d: s[1], k: s[2], st: on && !b ? 'var(--accent)' : k[0], f: k[1], sw: on ? 2.6 : 1.7, dash: b === 'gone' ? '3 4' : '0', op: b === 'gone' ? 0 : 0.7, halqa: on ? 'var(--accent-soft)' : 'transparent', nc: on ? 'ty-n ty-on' : 'ty-n', np: 'left:' + ((x + ux * 38) / 4.4).toFixed(2) + '%;top:' + ((y + sg * uy * 36) / 6.6).toFixed(2) + '%', aria: n + '-tish' + (b ? ', ' + N[b] : '') }; }); };
+    return { tishlar: [...arch([18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28], true), ...arch([48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38], false)] };
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: bajarildi, qaytarish mumkin</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
+<div class="st" role="status" data-layout-id="undo-toast"><span>{{ matn }}</span><button type="button" name="qaytar" data-layout-id="undo-button">{{ tugma }}</button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"matn":{"editor":"text","default":"Bobur Ismoilov 3-xonaga chaqirildi.","label":"Xabar"},"tugma":{"editor":"text","default":"Qaytarish","label":"Tugma"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { matn: this.props.matn ?? 'Bobur Ismoilov 3-xonaga chaqirildi.', tugma: this.props.tugma ?? 'Qaytarish' };
+  }
+}
+</script>
+</body></html>

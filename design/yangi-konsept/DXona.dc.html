@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: davolash xonasi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
+<article class="{{ cls }}" data-xona="{{ raqam }}" data-layout-id="room-{{ raqam }}"><div class="xq-h"><b>{{ nom }}</b><span>{{ shifokor }}</span></div><div class="xq-o"><dc-import name="DTishShakl" baland="118" foiz="{{ foiz }}"></dc-import><div class="xq-v"><b>{{ katta }}</b><span>{{ kichik }}</span></div></div><sc-if value="{{ ism }}" hint-placeholder-val="{{ true }}"><div class="xq-p"><b>{{ ism }}</b><span>{{ ish }}</span></div></sc-if><sc-if value="{{ amal }}" hint-placeholder-val="{{ false }}"><dc-import name="Tugma" matn="{{ amal }}" kod="{{ kod }}" katta="true" keng="true"></dc-import></sc-if></article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"raqam":{"editor":"text","default":"2","label":"Raqami"},"nom":{"editor":"text","default":"2-xona","label":"Xona"},"shifokor":{"editor":"text","default":"Dilshod Karimov","label":"Shifokor"},"ism":{"editor":"text","default":"Gulnora Saidova","label":"Bemor"},"ish":{"editor":"text","default":"Plomba","label":"Muolaja"},"katta":{"editor":"text","default":"18","label":"Katta yozuv"},"kichik":{"editor":"text","default":"daqiqa qoldi","label":"Kichik yozuv"},"foiz":{"editor":"range","default":80,"min":0,"max":100,"step":5,"unit":"%","label":"Bajarildi"},"holat":{"editor":"enum","default":"band","options":["band","chozildi","bosh"],"label":"Holati"},"yon":{"editor":"boolean","default":false,"label":"Bemorni qabul qilishga tayyor"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return { cls: 'xq xq-' + (p.holat ?? 'band') + (p.yon === true || p.yon === 'true' ? ' yon' : ''), raqam: p.raqam ?? '2', nom: p.nom ?? '2-xona', shifokor: p.shifokor ?? 'Dilshod Karimov', ism: p.ism ?? 'Gulnora Saidova', ish: p.ish ?? 'Plomba', katta: p.katta ?? '18', kichik: p.kichik ?? 'daqiqa qoldi', foiz: p.foiz ?? 80, amal: p.amal ?? '', kod: p.kod ?? '' };
+  }
+}
+</script>
+</body></html>

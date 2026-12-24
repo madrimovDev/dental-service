@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: retsept varag‘i</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<article class="rv" aria-label="Retsept varag‘i"><div class="rv-h"><div><b>Dentdo klinikasi, Chilonzor filiali</b><span>Toshkent, Chilonzor 9-mavze. +998 71 200 00 00</span></div><span>{{ sana }}</span></div><b class="rv-t">Retsept</b><div><b>{{ bemor }}</b><span>Tug‘ilgan sana: {{ tugilgan }}</span></div><ol><sc-for list="{{ qator }}" as="d" hint-placeholder-count="2"><li><b>{{ d.nom }}</b><span>{{ d.ichish }}</span></li></sc-for></ol><sc-if value="{{ izoh }}" hint-placeholder-val="{{ false }}"><p>{{ izoh }}</p></sc-if><div class="rv-i"><div><span>Shifokor</span><b>{{ shifokor }}</b></div><i>Imzo va muhr</i></div></article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sana":{"editor":"text","default":"24-dekabr 2026","label":"Sana"},"dorilar":{"editor":"text","default":"Ibuprofen 400 mg=Kuniga 2 mahal=3;Azitromitsin 500 mg=Kuniga 1 mahal=3","label":"Dorilar (nomi=ichish=kun;…)"},"izoh":{"editor":"text","default":"Ovqatdan keyin iching","label":"Bemorga izoh"},"bemor":{"editor":"text","default":"Malika Yusupova","label":"Bemor"},"tugilgan":{"editor":"text","default":"14.03.1992","label":"Tug‘ilgan sana"},"shifokor":{"editor":"text","default":"Dilshod Karimov","label":"Shifokor"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { sana: p.sana ?? '24-dekabr 2026', bemor: p.bemor ?? 'Malika Yusupova', tugilgan: p.tugilgan ?? '14.03.1992', shifokor: p.shifokor ?? 'Dilshod Karimov', izoh: p.izoh || '', qator: String(p.dorilar ?? '').split(';').filter(Boolean).map((q) => { const [nom, i, k] = q.split('='); return { nom, ichish: i + (k ? ', ' + k + ' kun' : '') }; }) };
+  }
+}
+</script>
+</body></html>

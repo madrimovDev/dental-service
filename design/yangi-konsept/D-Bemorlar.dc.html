@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Bemorlar</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><style>body{margin:0}
+.d{display:flex;min-height:100vh;background:var(--bg);font-family:var(--font);font-size:var(--fs-m);line-height:1.4;color:var(--ink)}
+.d-main{flex:1;min-width:0;display:flex;flex-direction:column}.d-p{flex:1;display:flex;flex-direction:column;gap:var(--s4);padding:var(--s5) var(--s6)}
+.d h1{font-size:var(--fs-xl);font-weight:650;letter-spacing:-.015em;line-height:1.25}.d h2{font-size:var(--fs-l);font-weight:600;line-height:1.3}
+.d-hd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}.d-hd>h1,.d-hd>h2{margin-right:auto}
+.d-k{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);min-width:0}.d-k>.d-hd{padding:var(--s3) var(--s4);min-height:60px}
+.d-row{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:flex-start}.d-l{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:var(--s4)}.d-r{flex:0 1 328px;min-width:300px;display:flex;flex-direction:column;gap:var(--s4)}
+.d-m{color:var(--ink-2);font-size:var(--fs-s)}.d-c{display:contents}
+@media(max-width:1200px){.d-row>.d-r{flex:1 1 100%}.d-p{padding:var(--s4)}}
+.dl-b{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);min-height:64px;padding:var(--s2) var(--s4);background:var(--accent-soft)}.dl-b>b{margin-right:auto;font-weight:600}
+</style></helmet>
+<div class="k-d d {{ tema }}" style="{{ root }}">
+<div class="d-c" data-layout-id="window-scope" onClick="{{ och }}"><dc-import name="DMenyu" faol="Bemorlar" rol="{{ rol }}"></dc-import><div class="d-main"><dc-import name="DTepa" rol="{{ rol }}" aloqa="{{ aloqa }}"></dc-import><main class="d-p"><div class="d-hd"><dc-import name="DSarlavha" daraja="sahifa" nom="Bemorlar"></dc-import><sc-if value="{{ rahbarmi }}" hint-placeholder-val="{{ true }}"><dc-import name="Tugma" matn="Rejalar" tur="yengil" kichik="true" href="D-Rejalar.dc.html" data-layout-id="open-plans"></dc-import><dc-import name="Tugma" matn="Retseptlar" tur="yengil" kichik="true" href="D-Retseptlar.dc.html" data-layout-id="open-prescriptions"></dc-import></sc-if><dc-import name="Tugma" matn="Yana" tur="oddiy" kichik="true" kod="oy:yana|Bemorlar"></dc-import><dc-import name="Tugma" matn="Yangi bemor" kod="oy:bemor" belgi="qoshish" kichik="true"></dc-import></div>
+<section class="d-k" style="overflow:hidden"><sc-if value="{{ kim }}" hint-placeholder-val="{{ false }}"><div class="dl-b" data-layout-id="call-result" onClick="{{ natija }}"><dc-import name="DSarlavha" daraja="qator" nom="{{ kim }}: qo‘ng‘iroq natijasi"></dc-import><sc-for list="{{ javoblar }}" as="j" hint-placeholder-count="3"><dc-import name="Tugma" matn="{{ j }}" kod="{{ j }}" tur="oddiy" kichik="true"></dc-import></sc-for></div></sc-if>
+<sc-if value="{{ bosh }}" hint-placeholder-val="{{ false }}"><section class="d-k"><dc-import name="BoshHolat" tur="{{ bosh }}" sarlavha="Hali bemor yo‘q" izoh="Birinchi bemorni qo‘shing yoki Exceldan yuklang." amal="Yangi bemor" kod="oy:bemor"></dc-import></section></sc-if><sc-if value="{{ bor }}" hint-placeholder-val="{{ true }}"><div class="d-c" data-layout-id="patients" onClick="{{ tanla }}"><dc-import name="DBemorlar" qator="{{ bemorlar }}" ustun="{{ ustun }}" bandlar="{{ bolimlar }}" faol="{{ bolim }}" zich="{{ zich }}"></dc-import></div></sc-if></section></main></div><sc-if value="{{ oy }}" hint-placeholder-val="{{ false }}"><dc-import name="DOyna" tur="{{ oy }}"></dc-import></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"holat":{"editor":"enum","default":"filled","options":["filled","empty","loading","error"],"section":"Holat","label":"Ekran holati"},"aloqa":{"editor":"enum","default":"bor","options":["bor","yoq","lokal","imtiyoz","yangilanish"],"section":"Holat","label":"Internet va yangilanish"},"rol":{"editor":"enum","default":"rahbar","options":["rahbar","mudir","registrator","shifokor","assistent","hamshira","buxgalter","texnik"],"section":"Holat","label":"Kim ochgan"},"zich":{"editor":"range","default":52,"min":40,"max":60,"step":2,"unit":"px","section":"Raskladka","label":"Jadval qatori"},"tema":{"editor":"enum","default":"kunduz","options":["kunduz","tungi"],"section":"Tema","label":"Yorug‘ yoki qorong‘i"},"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":1440,"height":900},"$states":{"filled":{},"empty":{"holat":"empty"},"loading":{"holat":"loading"},"error":{"holat":"error"}},"$data":{"entities":{"Patient":{"id":"string","name":"string","photo":"string?","age":"number","phone":"string","allergy":"string?","balance":"number","doctor":"string?","lastVisit":"string?","nextVisit":"string?","status":"string?"}},"bind":{"bemorlar":"Patient[]"},"actions":{"saveCallResult":{"params":{"patientId":"string","result":"string"}}}}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const root = '--scale:' + (this.props.scale ?? 1) + ';--accent-0:' + (this.props.accent ?? '#0b6a8f') + ';--accent:' + (this.props.accent ?? '#0b6a8f');
+    const L = [
+      ['Malika Yusupova', 34, '90 123 45 67', 'Dilshod Karimov', '10-dekabr', 'Bugun, 11:00', 'act', 0],
+      ['Nodira Hamidova', 41, '93 540 18 22', 'Dilshod Karimov', '23-dekabr', '6-yanvar, 10:00', 'act', 600000],
+      ['Rustam Ergashev', 52, '97 701 33 09', 'Sardor Rahimov', 'Bugun', '', 'act', 410000],
+      ['Jasur Abdullayev', 38, '90 988 12 40', 'Dilshod Karimov', '18-dekabr', 'Bugun, 14:00', 'act', 1200000],
+      ['Bobur Ismoilov', 27, '94 612 75 31', 'Sardor Rahimov', '', 'Bugun, 11:00', 'new', 0],
+      ['Laylo Norova', 45, '91 330 64 18', 'Sardor Rahimov', '2-iyun', '', 'recall', 460000],
+      ['Kamola Nazarova', 16, '99 845 20 77', 'Nigora Aliyeva', 'Bugun', '21-yanvar, 10:00', 'act', 0],
+      ['Aziz Qosimov', 60, '90 417 56 02', 'Dilshod Karimov', '11-may', '', 'recall', 450000],
+      ['Zuhra Qodirova', 19, '93 206 91 14', 'Nigora Aliyeva', 'Bugun', '21-yanvar, 09:00', 'act', 0],
+      ['Akmal Tursunov', 33, '97 158 43 66', 'Dilshod Karimov', 'Bugun', '', 'fin', 0],
+      ['Shahnoza Mirzayeva', 48, '94 773 08 51', 'Sardor Rahimov', '4-dekabr', 'Bugun, 14:00', 'act', 0]
+    ].map(([name, age, phone, doctor, lastVisit, nextVisit, status, balance], i) => ({ id: String(i + 1), name, age, phone: '+998 ' + phone, doctor, lastVisit, nextVisit, status, balance, photo: [1, 3, 5, 8].includes(i) ? 'fayl' : '' }));const h = this.props.holat ?? 'filled', bosh = h === 'filled' ? '' : h, bor = !bosh, s = this.state ?? {}, Z = s.z ?? [], ish = (k) => Z.filter((q) => q[0] === k).map((q) => q.slice(1)), OY = { aloqa: { yoq: 'Internet yo‘q. Hozir yozganlaringiz saqlanmaydi, aloqa tiklanguncha kuting.', lokal: 'Internet yo‘q. Dastur ishlayveradi, faqat SMS va Telegram xabarlari yuborilmaydi.', imtiyoz: 'Litsenziya muddati tugadi. Dastur yana 5 kun ishlaydi, shu vaqt ichida uzaytiring.', yangilanish: 'Dasturning yangi versiyasi tayyor. Bugun ish tugagach, o‘zi yangilanadi.' }[this.props.aloqa] ?? '', oy: s.oy ?? '', och: (e) => { const n = e.target.name ?? ''; if (n.startsWith('oy:')) this.setState({ oy: n.slice(3) }); else if (n === 'yop') this.setState({ oy: '' }); else if (n.startsWith('bajar:')) { const [d, ...r] = n.slice(6).split('~'); this.setState({ z: [...Z, d.split('|')], oy: r[0] ? 'ok~' + r.join('~') : '' }); } } };
+    const rol = this.props.rol ?? 'rahbar', B = { Hammasi: () => true, 'Chaqirish kerak': (p) => p.status === 'recall', Qarzdorlar: (p) => p.balance > 0 }, bolim = s.bolim ?? 'Hammasi', J = s.j ?? {}, chaq = bolim === 'Chaqirish kerak';
+    const yangiB = ish('bemor').map(([, name, phone, photo], i) => ({ id: 'yb' + i, name, phone, photo, lastVisit: 'Hali kelmagan', nextVisit: 'Belgilanmagan', balance: 0, status: 'plan' })), bemorlar = [...yangiB, ...L].filter(B[bolim]).map((p) => ({ ...p, natija: J[p.id] ?? 'Hali yo‘q', amal: 'Natijani yozish' }));
+    return { rahbarmi: rol === 'rahbar' || rol === 'mudir', tema: this.props.tema ?? 'kunduz', root, ...OY, bosh, bor, rol, zich: this.props.zich ?? 52, bemorlar, bolim, bolimlar: Object.keys(B).filter((x) => rol !== 'shifokor' || x !== 'Qarzdorlar'), kim: s.kim ? L.find((p) => p.id === s.kim).name : '', javoblar: ['Keladi', 'Keyinroq qo‘ng‘iroq', 'Ko‘tarmadi'], natija: (e) => e.target.name && this.setState({ j: { ...J, [s.kim]: e.target.name }, kim: '' }),
+      tanla: (e) => { const n = e.target.name; if (B[n]) this.setState({ bolim: n, kim: '' }); else if (L.some((p) => p.id === n)) this.setState({ kim: n }); }, ustun: [['name', 'Bemor', 'minmax(0,1.5fr)', 'ism'], ['phone', 'Telefon', 'minmax(150px,1fr)'], ['lastVisit', 'Oxirgi tashrif', 'minmax(110px,1fr)', '', 'keng'], ...(chaq ? [['natija', 'Qo‘ng‘iroq', 'minmax(120px,1fr)'], ['amal', '', '160px', 'amal']] : [['nextVisit', 'Keyingi tashrif', 'minmax(130px,1fr)'], ...(rol === 'shifokor' ? [] : [['balance', 'Qarzi, so‘m', '110px', 'qarz']])])] };
+  }
+}
+</script>
+</body></html>

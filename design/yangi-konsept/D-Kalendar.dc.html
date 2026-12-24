@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Kalendar</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><style>body{margin:0}
+.d{display:flex;min-height:100vh;background:var(--bg);font-family:var(--font);font-size:var(--fs-m);line-height:1.4;color:var(--ink)}
+.d-main{flex:1;min-width:0;display:flex;flex-direction:column}.d-p{flex:1;display:flex;flex-direction:column;gap:var(--s4);padding:var(--s5) var(--s6)}
+.d h1{font-size:var(--fs-xl);font-weight:650;letter-spacing:-.015em;line-height:1.25}.d h2{font-size:var(--fs-l);font-weight:600;line-height:1.3}
+.d-hd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}.d-hd>h1,.d-hd>h2{margin-right:auto}
+.d-k{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);min-width:0}.d-k>.d-hd{padding:var(--s3) var(--s4);min-height:60px}
+.d-row{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:flex-start}.d-l{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:var(--s4)}.d-r{flex:0 1 328px;min-width:300px;display:flex;flex-direction:column;gap:var(--s4)}
+.d-m{color:var(--ink-2);font-size:var(--fs-s)}.d-c{display:contents}
+@media(max-width:1200px){.d-row>.d-r{flex:1 1 100%}.d-p{padding:var(--s4)}}
+</style></helmet>
+<div class="k-d d {{ tema }}" style="{{ root }}">
+<div class="d-c" data-layout-id="window-scope" onClick="{{ och }}"><dc-import name="DMenyu" faol="Kalendar" rol="{{ rol }}"></dc-import><div class="d-main"><dc-import name="DTepa" rol="{{ rol }}" aloqa="{{ aloqa }}"></dc-import><main class="d-p"><dc-import name="DKalendar" suril="{{ suril }}" soat="{{ soat }}" kim="{{ kim }}" yangi="{{ yangi }}" kun="{{ kun }}" v="{{ v }}" holat="{{ holat }}" data-layout-id="calendar"></dc-import></main></div><sc-if value="{{ oy }}" hint-placeholder-val="{{ false }}"><dc-import name="DOyna" tur="{{ oy }}"></dc-import></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"holat":{"editor":"enum","default":"filled","options":["filled","empty","loading","error"],"section":"Holat","label":"Ekran holati"},"aloqa":{"editor":"enum","default":"bor","options":["bor","yoq","lokal","imtiyoz","yangilanish"],"section":"Holat","label":"Internet va yangilanish"},"rol":{"editor":"enum","default":"rahbar","options":["rahbar","mudir","registrator","shifokor","assistent","hamshira","buxgalter","texnik"],"section":"Holat","label":"Kim ochgan"},"soat":{"editor":"range","default":74,"min":64,"max":110,"step":2,"unit":"px","section":"Raskladka","label":"Bir soat balandligi"},"suril":{"editor":"enum","default":"yoq","options":["yoq","olindi","band","kochdi"],"section":"Holat","label":"Sudrab ko‘chirish"},"tema":{"editor":"enum","default":"kunduz","options":["kunduz","tungi"],"section":"Tema","label":"Yorug‘ yoki qorong‘i"},"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":1440,"height":934},"$states":{"filled":{},"empty":{"holat":"empty"},"loading":{"holat":"loading"},"error":{"holat":"error"}},"$data":{"entities":{"Appointment":{"id":"string","time":"string","name":"string","service":"string","doctor":"string","status":"string","note":"string?"}},"bind":{},"actions":{"createAppointment":{"params":{"patientId":"string","time":"string"},"returns":"Appointment"}}}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const root = '--scale:' + (this.props.scale ?? 1) + ';--accent-0:' + (this.props.accent ?? '#0b6a8f') + ';--accent:' + (this.props.accent ?? '#0b6a8f');
+    const h = this.props.holat ?? 'filled', bosh = h === 'filled' ? '' : h, bor = !bosh, s = this.state ?? {}, Z = s.z ?? [], ish = (k) => Z.filter((q) => q[0] === k).map((q) => q.slice(1)), OY = { aloqa: { yoq: 'Internet yo‘q. Hozir yozganlaringiz saqlanmaydi, aloqa tiklanguncha kuting.', lokal: 'Internet yo‘q. Dastur ishlayveradi, faqat SMS va Telegram xabarlari yuborilmaydi.', imtiyoz: 'Litsenziya muddati tugadi. Dastur yana 5 kun ishlaydi, shu vaqt ichida uzaytiring.', yangilanish: 'Dasturning yangi versiyasi tayyor. Bugun ish tugagach, o‘zi yangilanadi.' }[this.props.aloqa] ?? '', oy: s.oy ?? '', och: (e) => { const n = e.target.name ?? ''; if (n.startsWith('oy:')) this.setState({ oy: n.slice(3) }); else if (n === 'yop') this.setState({ oy: '' }); else if (n.startsWith('bajar:')) { const [d, ...r] = n.slice(6).split('~'); this.setState({ z: [...Z, d.split('|')], oy: r[0] ? 'ok~' + r.join('~') : '' }); } } }; const K = this.k ??= { kun: 24, v: 'Kun' }; return { suril: this.props.suril ?? 'yoq', tema: this.props.tema ?? 'kunduz', root, ...OY, kun: K.kun, v: K.v, och: (e) => { const n = e.target.name ?? '', m = /^(\d+)-(\d+)$/.exec(n); if (n.startsWith('kun-')) K.kun = Number(n.slice(4)); else if (n === 'Kun' || n === 'Hafta') K.v = n; else if (m) { K.kun += Number(m[2]) - (new Date(2026, 11, K.kun).getDay() + 6) % 7; K.v = 'Kun'; } OY.och(e); }, yangi: ish('yozilish').map(([, name, time, doctor, kun, service, min]) => ({ name, time, doctor, kun: Number(kun), service, status: 'plan', min: Number(min) || 60 })), holat: h, rol: this.props.rol ?? 'rahbar', kim: '', soat: this.props.soat ?? 74 };
+  }
+}
+</script>
+</body></html>

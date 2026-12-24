@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: katta tugma</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="teginish.css"></helmet>
+<button type="button" class="kq" name="{{ kod }}" data-layout-id="tile-{{ kod }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="28"></dc-import>{{ matn }}</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"matn":{"editor":"text","default":"Retsept yozish","label":"Matn"},"belgi":{"editor":"enum","default":"dori","options":["dori","kamera","lab","hujjat"],"label":"Belgi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return { matn: p.matn ?? 'Retsept yozish', belgi: p.belgi ?? 'dori', kod: p.kod ?? '' };
+  }
+}
+</script>
+</body></html>

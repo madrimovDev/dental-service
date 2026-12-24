@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: televizordagi keyingilar</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<aside class="nr"><span class="nr-s">{{ soat }}</span><sc-if value="{{ bor }}" hint-placeholder-val="{{ true }}"><div class="nr-l"><span>Keyingilar</span><sc-for list="{{ keyingi }}" as="k" hint-placeholder-count="2"><b>{{ k.number }}</b></sc-for></div></sc-if></aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"soat":{"editor":"text","default":"10:40","label":"Soat"},"keyingi":{"default":[{"number":"8"},{"number":"9"}]},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const keyingi = p.keyingi ?? []; return { soat: p.soat ?? '10:40', keyingi, bor: !p.bosh && keyingi.length > 0 };
+  }
+}
+</script>
+</body></html>

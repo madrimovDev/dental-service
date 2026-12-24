@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>To‘lov usuli</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<button type="button" class="{{ cls }}" aria-pressed="{{ on }}" data-layout-id="usul-{{ nom }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="{{ s }}"></dc-import>{{ nom }}</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Naqd","label":"Nomi"},"belgi":{"editor":"enum","default":"naqd","options":["naqd","kassa","mobil"],"label":"Belgi"},"tur":{"editor":"enum","default":"keng","options":["keng","tik","ixcham"],"label":"Tur"},"tanlangan":{"editor":"boolean","default":true,"label":"Tanlangan"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, t = p.tur ?? 'keng', on = (p.tanlangan ?? true) === true || p.tanlangan === 'true';
+    return { nom: p.nom ?? 'Naqd', belgi: p.belgi ?? 'naqd', on: String(on), cls: 'us us-' + t + (on ? ' on' : ''), s: { keng: 28, tik: 44, ixcham: 24 }[t] };
+  }
+}
+</script>
+</body></html>

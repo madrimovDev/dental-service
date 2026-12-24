@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: oy kalendari</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="do" data-layout-id="calendar" onClick="{{ sur }}"><div class="do-h"><button type="button" name="oldin" aria-label="Oldingi oy" data-layout-id="prev-month"><dc-import name="Belgi" nom="orqaga" olcham="16"></dc-import></button><b>{{ nom }}</b><button type="button" name="keyin" aria-label="Keyingi oy" data-layout-id="next-month"><dc-import name="Belgi" nom="oldinga" olcham="16"></dc-import></button></div><div class="do-g"><sc-for list="{{ h }}" as="x" hint-placeholder-count="7"><span>{{ x }}</span></sc-for><sc-for list="{{ bosh }}" as="z" hint-placeholder-count="1"><span></span></sc-for><sc-for list="{{ k }}" as="d" hint-placeholder-count="31"><button type="button" class="{{ d.cls }}" name="{{ d.kod }}" aria-label="{{ d.t }}" aria-pressed="{{ d.on }}" data-layout-id="day-{{ d.n }}">{{ d.n }}</button></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const O = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'], q = String(this.props.kun ?? 24), oq = O.findIndex((o) => q.toLowerCase().includes(o.toLowerCase())), t = parseInt(q) + (oq < 0 || oq === 11 ? 0 : Math.round((new Date(2027, oq, 1) - new Date(2026, 11, 1)) / 864e5)), td = new Date(2026, 11, t), su = this.state?.su ?? 0, b = new Date(td.getFullYear(), td.getMonth() + su, 1), y = b.getFullYear(), m = b.getMonth(), asos = Math.round((b - new Date(2026, 11, 1)) / 864e5), soni = new Date(y, m + 1, 0).getDate();
+    return { nom: O[m] + ' ' + y, sur: (e) => { const n = e.target.name; if (n === 'oldin') this.setState({ su: su - 1 }); else if (n === 'keyin') this.setState({ su: su + 1 }); else if (n && n.startsWith('kun-')) this.setState({ su: 0 }); }, h: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], bosh: Array.from({ length: (b.getDay() + 6) % 7 }, (_, i) => i), k: Array.from({ length: soni }, (_, i) => { const d = i + 1, on = asos + d === t; return { n: d, kod: 'kun-' + (asos + d), t: d + '-' + O[m].toLowerCase(), on: String(on), cls: on ? 'on' : new Date(y, m, d).getDay() === 0 ? 'dam' : '' }; }) };
+  }
+}
+</script>
+</body></html>

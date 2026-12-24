@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Onest:wght@400;500;600;700&display=swap');
+
+:root, .k-a, .k-b, .k-c, .k-d {
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 56px;
+  --white: #ffffff; --paper-ink: #11232b; --paper-ink-2: #4c5f69; --paper-line: #dae3e7;
+  --wait-bg: #ffecb5; --wait: #6b4700;
+  --chair-bg: #cdefd9; --chair: #0b5733;
+  --plan-bg: #dbe7ff; --plan: #1c4393;
+  --pay-bg: #ffdce1; --pay: #8c1d35;
+  --done-bg: #e6eae8; --done: #4a5751;
+  --t-done: #1d9a61; --t-done-bg: #c9eed9;
+  --t-plan: #2c6be0; --t-plan-bg: #d3e2ff;
+  --t-bad: #d32f45; --t-bad-bg: #ffd2d8;
+  --t-wait: #d99a1c; --t-line: #8b9892; --t-gone: #c3cbc7;
+}
+.k-a {
+  --font: 'Manrope', system-ui, sans-serif;
+  --bg: #e4eae6; --surface: #ffffff; --soft: #f2f5f3; --line: #d5ddd8;
+  --ink: #15231d; --ink-2: #4b5a53; --accent: #0d7453; --on-accent: #ffffff; --accent-soft: #d9eee5;
+  --r-s: 12px; --r-m: 18px; --r-l: 26px; --r-btn: 999px;
+  --fs-s: calc(15px * var(--scale, 1)); --fs-m: calc(17px * var(--scale, 1)); --fs-l: calc(20px * var(--scale, 1)); --fs-xl: calc(28px * var(--scale, 1)); --fs-2xl: calc(44px * var(--scale, 1));
+  --shadow: 0 18px 50px rgba(21, 35, 29, .14);
+}
+.k-b {
+  --font: 'Golos Text', system-ui, sans-serif;
+  --bg: #ffffff; --surface: #ffffff; --soft: #f3f4f9; --line: #cfd3e2;
+  --ink: #1a2042; --ink-2: #505775; --accent: #2b3fc2; --on-accent: #ffffff; --accent-soft: #e3e7ff;
+  --blue: #bcd4ff; --green: #b5e8c6; --yellow: #ffdf70; --pink: #ffc6d0;
+  --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-btn: 14px;
+  --fs-s: calc(17px * var(--scale, 1)); --fs-m: calc(19px * var(--scale, 1)); --fs-l: calc(24px * var(--scale, 1)); --fs-xl: calc(38px * var(--scale, 1)); --fs-2xl: calc(64px * var(--scale, 1));
+  --shadow: 0 18px 50px rgba(26, 32, 66, .16);
+}
+.k-c {
+  --font: 'Onest', system-ui, sans-serif;
+  --bg: #eef2f4; --surface: #ffffff; --soft: #f4f7f8; --line: #d3dce0;
+  --ink: #10262e; --ink-2: #4a5f68; --accent: #0e6a87; --on-accent: #ffffff; --accent-soft: #d8ecf3;
+  --rail: #123c49; --rail-ink: #cfe2e8; --rail-on: #245666; --now: #d32f45; --veil: rgba(16, 38, 46, .42);
+  --r-s: 8px; --r-m: 12px; --r-l: 18px; --r-btn: 10px;
+  --fs-s: calc(15px * var(--scale, 1)); --fs-m: calc(16px * var(--scale, 1)); --fs-l: calc(19px * var(--scale, 1)); --fs-xl: calc(26px * var(--scale, 1)); --fs-2xl: calc(40px * var(--scale, 1));
+  --shadow: -14px 0 60px rgba(16, 38, 46, .28);
+}
+:root, .k-d {--tap:56px;--tap-l:72px;
+  --font: 'Inter', 'Inter Variable', system-ui, sans-serif;
+  --bg: #e9eff2; --surface: #ffffff; --soft: #f3f7f8; --line: #e3eaed; --line-2: #748994;
+  --ink: #11232b; --ink-2: #4c5f69; --accent: #0b6a8f; --on-accent: #ffffff; --accent-soft: color-mix(in srgb, var(--accent) 11%, #ffffff);
+  --wait-bg: #ffefc7; --wait: #6f4600;
+  --chair-bg: #d8f2e2; --chair: #0c5a38;
+  --plan-bg: #e8e8fc; --plan: #4140a8;
+  --pay-bg: #fde2e5; --pay: #9a1c33;
+  --done-bg: #dfe8ec; --done: #46565f;
+  --t-bad: #c4203a; --t-bad-bg: #f4a3af; --t-plan: #5a58d6; --t-plan-bg: #dcdcfb; --t-done: #178a5a; --t-done-bg: #d6f3e3;
+  --t-wait: #c98a12; --t-line: #8496a0; --t-gone: #bfcbd1;
+  --rail: #082f3e; --rail-on: #094861; --rail-mix: color-mix(in srgb, var(--accent) 26%, #071a22); --rail-ink: #bdd0d8; --rail-on-mix: color-mix(in srgb, var(--accent) 58%, #071a22); --now: #c4203a; --veil: rgba(8, 32, 42, .5);
+  --r-s: 8px; --r-m: 10px; --r-l: 16px; --r-btn: 10px;
+  --fs-xs: calc(13px * var(--scale, 1)); --fs-s: calc(14px * var(--scale, 1)); --fs-m: calc(15px * var(--scale, 1)); --fs-l: calc(17px * var(--scale, 1)); --fs-xl: calc(22px * var(--scale, 1)); --fs-2xl: calc(28px * var(--scale, 1));
+  --fs-tv: calc(2.2vw * var(--scale, 1)); --fs-tv-l: calc(4.4vw * var(--scale, 1)); --fs-tv-xl: calc(17vw * var(--scale, 1));
+  --shadow: 0 24px 70px rgba(12, 31, 41, .32); --shadow-s: 0 1px 2px rgba(12, 42, 56, .10), 0 3px 10px rgba(12, 42, 56, .07);
+}
+.k-d.tungi {
+  color-scheme: dark;
+  --bg: #0c161b; --surface: #142229; --soft: #1b2c34; --line: #2a3e47; --line-2: #6b8592;
+  --ink: #e8f0f3; --ink-2: #a5b8c1; --accent: color-mix(in oklab, var(--accent-0, #0b6a8f) 42%, #cfefff) !important; --on-accent: #06202c; --accent-soft: color-mix(in srgb, var(--accent) 16%, #142229);
+  --wait-bg: #43330c; --wait: #ffd98a;
+  --chair-bg: #10402a; --chair: #9fe5be;
+  --plan-bg: #2d2d5e; --plan: #cdcdff;
+  --pay-bg: #511c28; --pay: #ffc0c8;
+  --done-bg: #24353d; --done: #b9cad2;
+  --t-bad: #ff94a3; --t-bad-bg: #8f2a3d; --t-plan: #9a98ff; --t-plan-bg: #34336e; --t-done: #45c78e; --t-done-bg: #0f3d2c;
+  --t-wait: #e0ab3d; --t-line: #8ba0aa; --t-gone: #41545d;
+  --rail: #061b24; --rail-mix: color-mix(in srgb, var(--accent-0, #0b6a8f) 16%, #060f14); --rail-on-mix: color-mix(in srgb, var(--accent-0, #0b6a8f) 62%, #071a22); --veil: rgba(0, 6, 10, .66);
+  --shadow: 0 24px 70px rgba(0, 0, 0, .6); --shadow-s: 0 1px 3px rgba(0, 0, 0, .5);
+}
+*, *::before, *::after { box-sizing: border-box; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

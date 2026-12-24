@@ -1,0 +1,23 @@
+.k-d.vz-2:not(.tungi),.k-d.vz-3:not(.tungi){--bg:#eef3f5;--soft:#f6f9fa;--line:#dae3e7;--line-2:#b4c3ca;--done-bg:#e6ecef;--shadow-s:0 1px 3px rgba(12,31,41,.18);--t-bad-bg:#fbd3d8;--t-done-bg:#c8eed9;--t-done:#22a56e}
+.k-d.vz-2.tungi,.k-d.vz-3.tungi{--line-2:#48606b;--accent-soft:color-mix(in srgb,var(--accent) 20%,#142229);--t-bad:#f0697d;--t-bad-bg:#5a1f2b;--t-done-bg:#14503a}
+.k-d.vz-2{--font:'Onest',system-ui,sans-serif;--r-s:4px;--r-m:6px;--r-l:8px;--r-btn:6px}
+.k-d.vz-2:not(.tungi){--bg:#f7f9fa;--soft:#edf3f6;--line:#c9d6dc;--line-2:#93a7b1;--rail-mix:var(--accent);--rail-on-mix:color-mix(in srgb,var(--accent) 62%,#04161f);--rail-ink:#e3f1f7}
+.vz-2 .d-k>.d-hd{background:var(--soft);border-radius:calc(var(--r-l) - 1px) calc(var(--r-l) - 1px) 0 0}
+.vz-2 .d h1,.vz-2.d h1{font-weight:700}.vz-2.d h2{font-weight:650}
+.vz-2 .tg-oddiy{border-color:var(--line-2)}.vz-2 .tg-oddiy:hover{border-color:var(--accent);color:var(--accent)}
+.vz-2 .qd,.vz-2 .df,.vz-2 .dt-i{border-color:var(--line-2)}
+.vz-2 .dh{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 28%,transparent)}
+.vz-2 .da{border-radius:var(--r-m)}
+.vz-2 .ds button.on{background:var(--accent);color:var(--on-accent);box-shadow:none}
+
+.k-d.vz-3{--font:'Golos Text',system-ui,sans-serif;--r-s:10px;--r-m:12px;--r-l:20px;--r-btn:999px}
+.k-d.vz-3:not(.tungi){--bg:#dfebe7;--soft:#f1f7f5;--line:#dce8e4;--line-2:#a3bab3;--ink:#10261f;--ink-2:#48605a;--done-bg:#cddfd8;--done:#38504a}
+.vz-3 .d-k{border-color:transparent}
+.vz-3 .dt{background:transparent;border-color:transparent}
+.vz-3 .dm a{border-radius:999px}.vz-3 .dm a.on{background:var(--bg);color:var(--ink)}
+.vz-3 .dm a.on em:not(.qizil):not(.sariq){background:var(--accent);color:var(--on-accent)}
+.vz-3 .tg-oddiy{background:var(--soft);border-color:var(--line-2)}.vz-3 .tg-oddiy:hover{border-color:var(--accent)}
+.vz-3 .dh{border-radius:999px;padding-inline:10px}.vz-3 .dh-act,.vz-3 .dh-fin{padding-left:0}
+.vz-3 .ds button{border-radius:999px}
+@media(max-width:1200px){.vz-3 .dm a{border-radius:var(--r-m)}}
+.vz-3.tungi .dm a.on{background:var(--rail-on-mix);color:var(--white)}

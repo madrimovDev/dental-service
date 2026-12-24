@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: e’tibor kerak</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<sc-if value="{{ havolami }}" hint-placeholder-val="{{ true }}"><a class="de" href="{{ href }}" data-layout-id="alert-{{ belgi }}"><i style="{{ st }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="19"></dc-import></i><div><b>{{ matn }}</b><span>{{ izoh }}</span></div><dc-import name="Belgi" nom="oldinga" olcham="16"></dc-import></a></sc-if><sc-if value="{{ kod }}" hint-placeholder-val="{{ false }}"><button type="button" class="de" name="{{ kod }}" data-layout-id="alert-{{ belgi }}"><i style="{{ st }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="19"></dc-import></i><div><b>{{ matn }}</b><span>{{ izoh }}</span></div><dc-import name="Belgi" nom="oldinga" olcham="16"></dc-import></button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, r = p.rang ?? 'wait'; return { matn: p.matn ?? '2 bemor kutmoqda', izoh: p.izoh ?? 'Eng uzog‘i 12 daqiqa', belgi: p.belgi ?? 'soat', href: p.havola || undefined, havolami: !p.kod, kod: p.kod ?? '', st: 'background:var(--' + r + '-bg);color:var(--' + r + ')' };
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: bemor ismi va rasmi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="{{ cls }}"><dc-import name="DAvatar" ism="{{ ism }}" katta="{{ katta }}" rasm="{{ rasm }}"></dc-import><div><sc-if value="{{ bosh }}" hint-placeholder-val="{{ true }}"><h1>{{ ism }}</h1></sc-if><sc-if value="{{ oddiy }}" hint-placeholder-val="{{ false }}"><b>{{ ism }}</b></sc-if><span class="sx-m">{{ izoh }}</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ism":{"editor":"text","default":"Malika Yusupova","label":"Ism"},"izoh":{"editor":"text","default":"34 yosh","label":"Izoh"},"tel":{"editor":"text","default":"","label":"Telefon"},"rasm":{"editor":"text","default":"","label":"Rasmi"},"tur":{"editor":"enum","default":"sahifa","options":["sahifa","oyna","satr"],"label":"O‘lcham"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const u = p.tur ?? 'sahifa'; return { rasm: p.rasm || '', ism: p.ism ?? 'Malika Yusupova', izoh: [p.izoh, p.tel].filter(Boolean).join(', '), katta: u !== 'satr', bosh: u === 'sahifa', oddiy: u !== 'sahifa', cls: 'sx sx-' + u };
+  }
+}
+</script>
+</body></html>

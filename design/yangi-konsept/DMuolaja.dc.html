@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: muolaja tanlash</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<button type="button" class="du" name="{{ kod }}" data-layout-id="service-{{ kod }}"><b>{{ nom }}</b><dc-import name="Narx" son="{{ narx }}"></dc-import></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Plomba","label":"Nomi"},"narx":{"editor":"range","default":350000,"min":0,"max":5000000,"step":10000,"label":"Narxi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { kod: String(p.kod ?? '1'), nom: p.nom ?? 'Plomba', narx: p.narx ?? 350000 };
+  }
+}
+</script>
+</body></html>

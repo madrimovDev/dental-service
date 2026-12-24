@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: tanlash tugmalari</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="tv-t"><span>{{ nom }}</span><div class="tv-b" role="group" aria-label="{{ nom }}"><sc-for list="{{ b }}" as="b" hint-placeholder-count="3"><button type="button" name="{{ b.kod }}" aria-pressed="{{ b.on }}" data-layout-id="{{ b.kod }}"><sc-if value="{{ b.bor }}" hint-placeholder-val="{{ false }}"><dc-import name="Belgi" nom="belgi" olcham="16"></dc-import></sc-if><span>{{ b.n }}</span></button></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"To‘lov usuli","label":"Nomi"},"b":{"default":[{"kod":"v:1","n":"Naqd","on":"true"},{"kod":"v:2","n":"Karta","on":"false"}]},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { nom: p.nom ?? 'To‘lov usuli', b: p.b ?? [] };
+  }
+}
+</script>
+</body></html>

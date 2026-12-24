@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: tashrifda qilinadigan ishlar</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="is"><div class="is-h"><b>Nima qilinadi</b><span>{{ davomi }}</span><dc-import name="Tugma" matn="O‘zgartirish" tur="oddiy" kichik="true" kod="{{ kod }}"></dc-import></div><ul><sc-for list="{{ ishlar }}" as="x" hint-placeholder-count="3"><li>{{ x.n }}</li></sc-for></ul><sc-if value="{{ izoh }}" hint-placeholder-val="{{ false }}"><p>Shifokorga izoh: {{ izoh }}</p></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ishlar":{"default":[{"n":"36-tish: kanal davolash"},{"n":"Rentgen surati"}]},"davomi":{"editor":"text","default":"60 daqiqa","label":"Davomi"},"izoh":{"editor":"text","default":"","label":"Shifokorga izoh"},"kod":{"editor":"text","default":"","label":"Tugma kodi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { ishlar: p.ishlar ?? [], davomi: p.davomi ?? '', izoh: p.izoh ?? '', kod: p.kod ?? '' };
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: holat</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<span class="{{ cls }}">{{ matn }}</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tur":{"editor":"enum","default":"wait","options":["plan","wait","chair","pay","done","paid","part","debt","act","new","recall","fin"],"label":"Holat"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const M = { plan: ['plan', 'Yozilgan'], wait: ['wait', 'Kutmoqda'], called: ['chair', 'Chaqirildi'], chair: ['chair', 'Qabulda'], pay: ['pay', 'To‘lov kutmoqda'], done: ['done', 'Tugadi'], paid: ['chair', 'To‘langan'], part: ['wait', 'Qisman'], debt: ['pay', 'To‘lanmagan'], act: ['act', 'Davolanmoqda'], new: ['chair', 'Yangi'], recall: ['wait', 'Chaqirish kerak'], fin: ['fin', 'Yakunlangan'], ok: ['chair', 'Bajarildi'], now: ['now', 'Bugun'], next: ['plan', 'Rejada'], sent: ['fin', 'Yuborildi'], making: ['act', 'Ishlanmoqda'], ready: ['chair', 'Tayyor'], got: ['done', 'Qabul qilindi'], on: ['chair', 'Ulangan'], off: ['done', 'Ulanmagan'], sign: ['chair', 'Imzolangan'], unsign: ['wait', 'Imzo kerak'], cancel: ['done', 'Bekor qilindi'], back: ['pay', 'Qaytarilgan'], nofis: ['wait', 'Chek yuborilmadi'], agree: ['wait', 'Kelishilmagan'], stuck: ['pay', 'To‘xtab qolgan'], going: ['act', 'Davom etmoqda'], prep: ['wait', 'Tayyorlash kerak'], due: ['wait', 'Berilmagan'] }, RU = { plan: 'Записан', wait: 'Ожидает', called: 'Вызван', chair: 'На приёме', pay: 'Ждёт оплаты', done: 'Завершён', paid: 'Оплачено', part: 'Частично', debt: 'Не оплачено', act: 'Лечится', new: 'Новый', recall: 'Нужно позвать', fin: 'Завершено', ok: 'Сделано', now: 'Сегодня', next: 'В плане', sent: 'Отправлено', making: 'Изготавливается', ready: 'Готово', got: 'Получено', on: 'Подключено', off: 'Не подключено', sign: 'Подписано', unsign: 'Нужна подпись', cancel: 'Отменено', back: 'Возврат', nofis: 'Чек не отправлен', agree: 'Не согласован', stuck: 'Остановлен', going: 'Идёт', prep: 'Готовим', due: 'К оплате' };
+    const m = M[this.props.tur] ?? M.wait; return { cls: 'dh dh-' + m[0], matn: (this.props.til === 'ru' && RU[this.props.tur]) || m[1] };
+  }
+}
+</script>
+</body></html>

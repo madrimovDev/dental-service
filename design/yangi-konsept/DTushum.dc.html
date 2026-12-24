@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: tushum grafigi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="dg"><div class="dg-l"><span><i style="background:var(--accent)"></i>Shu {{ d }}</span><span><i style="background:var(--t-gone)"></i>O‘tgan {{ d }}</span><span>mln so‘m</span></div><div class="dg-p" style="{{ boy }}"><sc-for list="{{ chiziq }}" as="c" hint-placeholder-count="4"><div class="dg-g" style="{{ c.st }}"><span>{{ c.n }}</span></div></sc-for><div class="dg-x"><sc-for list="{{ kun }}" as="k" hint-placeholder-count="6"><div class="dg-d" tabindex="0" aria-label="{{ k.aria }}"><i style="{{ k.a }}"></i><i style="{{ k.b }}"><b style="{{ k.tb }}">{{ k.t }}</b></i><div class="dg-t">{{ k.n }}<br>Shu {{ d }}: {{ k.s }}<br>O‘tgan {{ d }}: {{ k.o }}</div></div></sc-for></div></div><div class="dg-n"><sc-for list="{{ kun }}" as="k" hint-placeholder-count="6"><span class="{{ k.cls }}">{{ k.q }}</span></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"baland":{"editor":"range","default":188,"min":140,"max":280,"step":4,"unit":"px","label":"Balandlik"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = Number(this.props.baland ?? 188), oy = this.props.davr === 'Oy', M = oy ? 40 : 8, f = (v) => String(v).replace('.', ',');
+    return { d: oy ? 'oy' : 'hafta', boy: 'height:' + H + 'px', chiziq: [0, 1, 2, 3, 4].map((i) => i * M / 4).map((n) => ({ n, st: 'bottom:' + n / M * H + 'px' })), kun: (oy ? [['1–7', 34.1, 29], ['8–14', 31.2, 27.4], ['15–21', 26.15, 25.3], ['22–24', 17.45, 19.6]] : [['Dushanba', 5.2, 4.8], ['Seshanba', 6.1, 5.5], ['Chorshanba', 5.7, 6.3], ['Payshanba', 0.45, 5.1], ['Juma', null, 6.6], ['Shanba', null, 3.9]]).map(([n, v, o]) => ({ n, q: n === 'Payshanba' ? 'Bugun' : n, cls: n === 'Payshanba' ? 'on' : '', t: v === null ? '' : f(v), tb: v !== null && v < o / 3 ? 'left:0;transform:none;margin-left:3px' : '', s: v === null ? 'hali yo‘q' : f(v) + ' mln', o: f(o) + ' mln', aria: n + ': ' + (v === null ? 'hali yo‘q' : f(v) + ' mln'), a: 'height:' + o / M * H + 'px;background:var(--t-gone)', b: 'height:' + (v ?? 0) / M * H + 'px;background:var(--accent)' })) };
+  }
+}
+</script>
+</body></html>

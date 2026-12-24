@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: havola</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<sc-if value="{{ satr }}" hint-placeholder-val="{{ true }}"><p class="hv">{{ oldin }} <a href="{{ href }}" data-layout-id="link">{{ nom }}</a></p></sc-if><sc-if value="{{ parda }}" hint-placeholder-val="{{ false }}"><a class="hv-p" href="{{ href }}" aria-label="{{ nom }}" data-layout-id="veil-link"></a></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Yangi klinika ochish","label":"Matn"},"oldin":{"editor":"text","default":"","label":"Oldidagi savol"},"href":{"editor":"text","default":"D-KlinikaOchish.dc.html","label":"Qayerga"},"tur":{"editor":"enum","default":"satr","options":["satr","parda"],"label":"Turi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const v = p.tur === 'parda'; return { nom: p.nom ?? 'Yangi klinika ochish', oldin: p.oldin ?? '', href: p.href ?? 'D-KlinikaOchish.dc.html', satr: !v, parda: v };
+  }
+}
+</script>
+</body></html>

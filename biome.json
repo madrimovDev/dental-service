@@ -20,7 +20,8 @@
       "!**/api-client/openapi.json",
       "!**/api-client/src/generated",
       "!apps/landing/src/**/*.html",
-      "!apps/landing/src/style.css"
+      "!apps/landing/src/style.css",
+      "!design/**"
     ]
   },
   "formatter": {
