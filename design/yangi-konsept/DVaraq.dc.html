@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: hujjat varag‘i</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<article class="rv rv-a" aria-label="{{ nom }}"><div class="rv-h"><div class="rv-l"><dc-import name="Belgi" nom="tish" olcham="32"></dc-import><div><b>Oq Tish klinikasi, Chilonzor filiali</b><span>Toshkent, Chilonzor, 5-daha. +998 71 200 10 20</span></div></div><span>{{ sana }}</span></div><b class="rv-t">{{ nom }}</b><sc-for list="{{ qator }}" as="q" hint-placeholder-count="3"><p>{{ q }}</p></sc-for><div class="rv-i rv-k"><div><span>Bemor</span><b>{{ bemor }}</b><sc-if value="{{ imzo }}" hint-placeholder-val="{{ false }}"><svg width="120" height="40" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Bemor imzosi"><path d="M6 28C14 6 24 4 22 20s-10 14-4 4 14-16 16-6-4 14 4 8 8-14 14-8-2 14 6 8 10-12 16-6 14 6 36-6"></path></svg></sc-if><sc-if value="{{ imzosiz }}" hint-placeholder-val="{{ true }}"><i>Imzo</i></sc-if></div><div><span>{{ kim }}</span><b>{{ shifokor }}</b><sc-if value="{{ muhr }}" hint-placeholder-val="{{ false }}"><svg width="120" height="40" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Rahbar imzosi"><path d="M8 32C8 8 24 2 26 12S10 30 20 26s14-16 18-12-6 14 2 12 12-14 18-10-4 12 6 8 20-8 34-14"></path></svg><em>Oq Tish klinikasi, muhr</em></sc-if><sc-if value="{{ muhrsiz }}" hint-placeholder-val="{{ true }}"><i>Imzo</i></sc-if></div></div></article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Xizmat ko‘rsatish shartnomasi","label":"Hujjat nomi"},"matn":{"editor":"text","default":"Klinika bemorni kelishilgan reja bo‘yicha davolaydi.","label":"Matni"},"sana":{"editor":"text","default":"24-dekabr 2026","label":"Sana"},"bemor":{"editor":"text","default":"Malika Yusupova","label":"Bemor"},"shifokor":{"editor":"text","default":"Dilshod Karimov","label":"Klinika tomonidan"},"imzo":{"editor":"boolean","default":false,"label":"Bemor imzolagan"},"muhr":{"editor":"boolean","default":false,"label":"Klinika muhri"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { nom: p.nom ?? '', sana: p.sana ?? '24-dekabr 2026', bemor: p.bemor ?? 'Malika Yusupova', shifokor: p.shifokor ?? 'Dilshod Karimov', kim: p.muhr ? 'Klinika nomidan' : 'Shifokor', imzo: !!p.imzo, imzosiz: !p.imzo, muhr: !!p.muhr, muhrsiz: !p.muhr, qator: String(p.matn ?? '').split('\n').filter(Boolean) };
+  }
+}
+</script>
+</body></html>
