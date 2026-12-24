@@ -201,5 +201,5 @@
 .bx-t b{display:block}.bx-t small{display:block;margin-top:var(--s1);font-size:var(--fs-xs);opacity:.85}
 .bx-b{display:flex;flex-direction:column;gap:var(--s2)}:root .bt .bx-b .tg-oddiy{background:var(--surface);box-shadow:var(--shadow-s)}
 @media(max-width:600px){.dt-pw>div:first-child{flex-basis:100%}}
-:root .tg.tg:disabled{background:var(--bg);color:var(--ink-2);border-color:var(--line);box-shadow:none;filter:none;cursor:not-allowed}:root .oq:disabled,:root .hf button:disabled{color:var(--ink-2);filter:none;cursor:not-allowed}.oq:disabled i{opacity:.5}
+:root .tg.tg:disabled{background:var(--bg);color:var(--ink-2);border-color:var(--line);box-shadow:none;filter:none;cursor:not-allowed}:root .du:disabled{background:var(--bg);color:var(--ink-2);border-color:var(--line);cursor:not-allowed}:root .oq:disabled,:root .hf button:disabled{color:var(--ink-2);filter:none;cursor:not-allowed}.oq:disabled i{opacity:.5}
 .dt-ds{display:block;margin-top:var(--s1);font-weight:400}.dt-al a{color:inherit;font-weight:700;white-space:nowrap}
