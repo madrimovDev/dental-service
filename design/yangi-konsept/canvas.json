@@ -288,7 +288,7 @@
       "x": 10320,
       "y": 130,
       "w": 1440,
-      "h": 1493,
+      "h": 1648,
       "title": "Oynalar va menyu",
       "page": "saas",
       "is_interactive": true,
@@ -456,7 +456,7 @@
       "x": 9560,
       "y": 4650,
       "w": 680,
-      "h": 742,
+      "h": 721,
       "title": "14. Sozlamalar",
       "page": "saas",
       "is_interactive": true,
@@ -732,7 +732,7 @@
       "x": 4880,
       "y": 4785,
       "w": 640,
-      "h": 583,
+      "h": 1270,
       "title": "Yangi hujjat",
       "page": "saas",
       "is_interactive": true,
@@ -790,7 +790,7 @@
     },
     "O-Retseptk.dc.html": {
       "x": 4880,
-      "y": 5481,
+      "y": 6155,
       "w": 640,
       "h": 662,
       "title": "Retsept, 24-dekabr 2026",
@@ -802,7 +802,7 @@
     },
     "O-Sana.dc.html": {
       "x": 5600,
-      "y": 5481,
+      "y": 6155,
       "w": 640,
       "h": 906,
       "title": "Keyingi tashrif",
@@ -814,7 +814,7 @@
     },
     "O-Labish.dc.html": {
       "x": 6320,
-      "y": 5481,
+      "y": 6155,
       "w": 640,
       "h": 965,
       "title": "Laboratoriyaga buyurtma",
@@ -826,7 +826,7 @@
     },
     "O-Labyoz.dc.html": {
       "x": 7040,
-      "y": 5481,
+      "y": 6155,
       "w": 640,
       "h": 504,
       "title": "Laboratoriyaga yozish",
@@ -838,7 +838,7 @@
     },
     "O-Qayta.dc.html": {
       "x": 7760,
-      "y": 5481,
+      "y": 6155,
       "w": 640,
       "h": 645,
       "title": "Qayta ishlashga yuborish",
@@ -850,7 +850,7 @@
     },
     "O-Shablon.dc.html": {
       "x": 4880,
-      "y": 6546,
+      "y": 7220,
       "w": 640,
       "h": 428,
       "title": "Tayyor matn",
@@ -862,7 +862,7 @@
     },
     "O-Tuzat.dc.html": {
       "x": 6320,
-      "y": 6546,
+      "y": 7220,
       "w": 640,
       "h": 553,
       "title": "Imzolangan yozuvga qo‘shimcha",
@@ -874,7 +874,7 @@
     },
     "O-Reja.dc.html": {
       "x": 4880,
-      "y": 7379,
+      "y": 8053,
       "w": 640,
       "h": 913,
       "title": "Yangi davolash rejasi",
@@ -886,7 +886,7 @@
     },
     "O-Smeta.dc.html": {
       "x": 5600,
-      "y": 7379,
+      "y": 8053,
       "w": 640,
       "h": 664,
       "title": "Narx hisobi",
@@ -898,10 +898,10 @@
     },
     "O-Bosqich.dc.html": {
       "x": 6320,
-      "y": 7379,
+      "y": 8053,
       "w": 640,
       "h": 466,
-      "title": "plomba",
+      "title": "Bosqichni yakunlash",
       "page": "saas",
       "is_interactive": true,
       "links": [
@@ -910,7 +910,7 @@
     },
     "O-Tish.dc.html": {
       "x": 7040,
-      "y": 7379,
+      "y": 8053,
       "w": 640,
       "h": 1256,
       "title": "Tishlar tarixi",
@@ -922,7 +922,7 @@
     },
     "O-Tishh.dc.html": {
       "x": 7760,
-      "y": 7379,
+      "y": 8053,
       "w": 640,
       "h": 447,
       "title": "36-tish holati",
@@ -934,7 +934,7 @@
     },
     "O-Anketa.dc.html": {
       "x": 4880,
-      "y": 8735,
+      "y": 9409,
       "w": 640,
       "h": 655,
       "title": "Sog‘liq anketasi",
@@ -946,7 +946,7 @@
     },
     "O-Oila.dc.html": {
       "x": 5600,
-      "y": 8735,
+      "y": 9409,
       "w": 640,
       "h": 567,
       "title": "Oila va doimiy chegirma",
@@ -958,7 +958,7 @@
     },
     "O-Tg.dc.html": {
       "x": 6320,
-      "y": 8735,
+      "y": 9409,
       "w": 640,
       "h": 379,
       "title": "Bemorni Telegramga ulash",
@@ -970,7 +970,7 @@
     },
     "O-Chaqir.dc.html": {
       "x": 7040,
-      "y": 8735,
+      "y": 9409,
       "w": 640,
       "h": 535,
       "title": "Qayta chaqirish",
@@ -982,7 +982,7 @@
     },
     "O-Rasmb.dc.html": {
       "x": 7760,
-      "y": 8735,
+      "y": 9409,
       "w": 640,
       "h": 350,
       "title": "Bemor rasmi",
@@ -994,7 +994,7 @@
     },
     "O-Arxiv.dc.html": {
       "x": 4880,
-      "y": 9490,
+      "y": 10164,
       "w": 640,
       "h": 417,
       "title": "Bemorni arxivga olish",
@@ -1006,7 +1006,7 @@
     },
     "O-Chegirma.dc.html": {
       "x": 4880,
-      "y": 10187,
+      "y": 11164,
       "w": 640,
       "h": 547,
       "title": "Chegirma",
@@ -1018,7 +1018,7 @@
     },
     "O-Qaytar.dc.html": {
       "x": 5600,
-      "y": 10187,
+      "y": 11164,
       "w": 640,
       "h": 640,
       "title": "Pulni qaytarish",
@@ -1030,7 +1030,7 @@
     },
     "O-Chek.dc.html": {
       "x": 6320,
-      "y": 10187,
+      "y": 11164,
       "w": 640,
       "h": 505,
       "title": "Chek",
@@ -1042,7 +1042,7 @@
     },
     "O-Kassa.dc.html": {
       "x": 7040,
-      "y": 10187,
+      "y": 11164,
       "w": 640,
       "h": 412,
       "title": "Kassani yopish",
@@ -1054,7 +1054,7 @@
     },
     "O-Mahsulot.dc.html": {
       "x": 7760,
-      "y": 10187,
+      "y": 11164,
       "w": 640,
       "h": 675,
       "title": "Yangi mahsulot",
@@ -1066,7 +1066,7 @@
     },
     "O-Xarajat.dc.html": {
       "x": 4880,
-      "y": 10962,
+      "y": 11939,
       "w": 640,
       "h": 827,
       "title": "Xarajat",
@@ -1078,7 +1078,7 @@
     },
     "O-Haq.dc.html": {
       "x": 5600,
-      "y": 10962,
+      "y": 11939,
       "w": 640,
       "h": 575,
       "title": "Ish haqi berish",
@@ -1090,7 +1090,7 @@
     },
     "O-Oy.dc.html": {
       "x": 6320,
-      "y": 10962,
+      "y": 11939,
       "w": 640,
       "h": 395,
       "title": "Oyni yopish",
@@ -1102,7 +1102,7 @@
     },
     "O-Aralash.dc.html": {
       "x": 7040,
-      "y": 10962,
+      "y": 11939,
       "w": 640,
       "h": 551,
       "title": "Bo‘lib to‘lash",
@@ -1114,7 +1114,7 @@
     },
     "O-Avans.dc.html": {
       "x": 7760,
-      "y": 10962,
+      "y": 11939,
       "w": 640,
       "h": 809,
       "title": "Oldindan to‘lov",
@@ -1126,7 +1126,7 @@
     },
     "O-Erkin.dc.html": {
       "x": 4880,
-      "y": 11889,
+      "y": 12866,
       "w": 640,
       "h": 863,
       "title": "Boshqa to‘lov",
@@ -1138,7 +1138,7 @@
     },
     "O-Chekrasm.dc.html": {
       "x": 5600,
-      "y": 11889,
+      "y": 12866,
       "w": 640,
       "h": 461,
       "title": "To‘lov rasmi",
@@ -1150,7 +1150,7 @@
     },
     "O-Labhisob.dc.html": {
       "x": 6320,
-      "y": 11889,
+      "y": 12866,
       "w": 640,
       "h": 588,
       "title": "Laboratoriya bilan hisob",
@@ -1162,7 +1162,7 @@
     },
     "O-Labnarx.dc.html": {
       "x": 7040,
-      "y": 11889,
+      "y": 12866,
       "w": 640,
       "h": 675,
       "title": "Laboratoriya narxlari",
@@ -1174,7 +1174,7 @@
     },
     "O-Partiya.dc.html": {
       "x": 7760,
-      "y": 11889,
+      "y": 12866,
       "w": 640,
       "h": 464,
       "title": "Partiyalar va muddati",
@@ -1186,7 +1186,7 @@
     },
     "O-Chiqim.dc.html": {
       "x": 4880,
-      "y": 12832,
+      "y": 13809,
       "w": 640,
       "h": 487,
       "title": "Hisobdan chiqarish",
@@ -1198,7 +1198,7 @@
     },
     "O-Sanoq.dc.html": {
       "x": 5600,
-      "y": 12832,
+      "y": 13809,
       "w": 640,
       "h": 533,
       "title": "Omborni sanash",
@@ -1210,7 +1210,7 @@
     },
     "O-Sarf.dc.html": {
       "x": 6320,
-      "y": 12832,
+      "y": 13809,
       "w": 640,
       "h": 577,
       "title": "Muolajaga ketadigan mahsulotlar",
@@ -1222,7 +1222,7 @@
     },
     "O-Mukofot.dc.html": {
       "x": 7040,
-      "y": 12832,
+      "y": 13809,
       "w": 640,
       "h": 579,
       "title": "Mukofot yoki jarima",
@@ -1234,7 +1234,7 @@
     },
     "O-Doimiy.dc.html": {
       "x": 7760,
-      "y": 12832,
+      "y": 13809,
       "w": 640,
       "h": 495,
       "title": "Har oy takrorlanadigan xarajat",
@@ -1246,7 +1246,7 @@
     },
     "O-Xodim.dc.html": {
       "x": 4880,
-      "y": 13691,
+      "y": 14668,
       "w": 640,
       "h": 723,
       "title": "Yangi xodim",
@@ -1258,7 +1258,7 @@
     },
     "O-Huquq.dc.html": {
       "x": 5600,
-      "y": 13691,
+      "y": 14668,
       "w": 640,
       "h": 557,
       "title": "Nimalarni ko‘ra oladi",
@@ -1271,7 +1271,7 @@
     },
     "O-Parolt.dc.html": {
       "x": 6320,
-      "y": 13691,
+      "y": 14668,
       "w": 640,
       "h": 328,
       "title": "Parolni tiklash",
@@ -1283,7 +1283,7 @@
     },
     "O-Boshat.dc.html": {
       "x": 7040,
-      "y": 13691,
+      "y": 14668,
       "w": 640,
       "h": 487,
       "title": "Ishdan bo‘shatish",
@@ -1295,7 +1295,7 @@
     },
     "O-Excel.dc.html": {
       "x": 7760,
-      "y": 13691,
+      "y": 14668,
       "w": 640,
       "h": 357,
       "title": "Excelga chiqarish",
@@ -1307,7 +1307,7 @@
     },
     "O-Bir.dc.html": {
       "x": 4880,
-      "y": 14514,
+      "y": 15491,
       "w": 640,
       "h": 484,
       "title": "1C uchun fayl",
@@ -1319,7 +1319,7 @@
     },
     "O-Davr.dc.html": {
       "x": 5600,
-      "y": 14514,
+      "y": 15491,
       "w": 640,
       "h": 403,
       "title": "Boshqa davr",
@@ -1331,7 +1331,7 @@
     },
     "O-Xizmat.dc.html": {
       "x": 6320,
-      "y": 14514,
+      "y": 15491,
       "w": 640,
       "h": 579,
       "title": "Yangi xizmat",
@@ -1343,7 +1343,7 @@
     },
     "O-Labyangi.dc.html": {
       "x": 7040,
-      "y": 14514,
+      "y": 15491,
       "w": 640,
       "h": 462,
       "title": "Laboratoriya qo‘shish",
@@ -1355,7 +1355,7 @@
     },
     "O-Sms.dc.html": {
       "x": 7760,
-      "y": 14514,
+      "y": 15491,
       "w": 640,
       "h": 533,
       "title": "SMS ulash",
@@ -1368,7 +1368,7 @@
     },
     "O-Telegram.dc.html": {
       "x": 4880,
-      "y": 15193,
+      "y": 16170,
       "w": 640,
       "h": 386,
       "title": "Telegram botni ulash",
@@ -1381,7 +1381,7 @@
     },
     "O-Filial.dc.html": {
       "x": 5600,
-      "y": 15193,
+      "y": 16170,
       "w": 640,
       "h": 675,
       "title": "Yangi filial",
@@ -1393,9 +1393,9 @@
     },
     "O-Namuna.dc.html": {
       "x": 6320,
-      "y": 15193,
+      "y": 16170,
       "w": 640,
-      "h": 490,
+      "h": 1256,
       "title": "Hujjat namunasi",
       "page": "saas",
       "is_interactive": true,
@@ -1405,7 +1405,7 @@
     },
     "O-Tikla.dc.html": {
       "x": 7040,
-      "y": 15193,
+      "y": 16170,
       "w": 640,
       "h": 478,
       "title": "Nusxadan tiklash",
@@ -1417,7 +1417,7 @@
     },
     "O-Soat.dc.html": {
       "x": 4880,
-      "y": 16148,
+      "y": 17706,
       "w": 640,
       "h": 723,
       "title": "Ish soati",
@@ -1429,7 +1429,7 @@
     },
     "O-Tatil.dc.html": {
       "x": 5600,
-      "y": 16148,
+      "y": 17706,
       "w": 640,
       "h": 641,
       "title": "Ta’til yoki dam olish",
@@ -1441,7 +1441,7 @@
     },
     "O-Lavozim.dc.html": {
       "x": 6320,
-      "y": 16148,
+      "y": 17706,
       "w": 640,
       "h": 645,
       "title": "Yangi lavozim",
@@ -1454,9 +1454,9 @@
     },
     "O-Klinika.dc.html": {
       "x": 7040,
-      "y": 16148,
+      "y": 17706,
       "w": 640,
-      "h": 829,
+      "h": 929,
       "title": "Klinika ma’lumotlari",
       "page": "saas",
       "is_interactive": true,
@@ -1466,7 +1466,7 @@
     },
     "O-Toifa.dc.html": {
       "x": 7760,
-      "y": 16148,
+      "y": 17706,
       "w": 640,
       "h": 518,
       "title": "Xizmat toifalari",
@@ -1478,7 +1478,7 @@
     },
     "O-Filialnarx.dc.html": {
       "x": 4880,
-      "y": 17077,
+      "y": 18735,
       "w": 640,
       "h": 538,
       "title": "Filial narxi",
@@ -1490,7 +1490,7 @@
     },
     "O-Xabarmatn.dc.html": {
       "x": 5600,
-      "y": 17077,
+      "y": 18735,
       "w": 640,
       "h": 781,
       "title": "Eslatma matni va vaqti",
@@ -1503,7 +1503,7 @@
     },
     "O-Qoida.dc.html": {
       "x": 6320,
-      "y": 17077,
+      "y": 18735,
       "w": 640,
       "h": 483,
       "title": "Yozilish qoidalari",
@@ -1515,7 +1515,7 @@
     },
     "O-Kassaq.dc.html": {
       "x": 7040,
-      "y": 17077,
+      "y": 18735,
       "w": 640,
       "h": 483,
       "title": "Kassa qoidalari",
@@ -1527,7 +1527,7 @@
     },
     "O-Zaxira.dc.html": {
       "x": 5600,
-      "y": 17894,
+      "y": 19552,
       "w": 640,
       "h": 538,
       "title": "Zaxira nusxa",
@@ -1539,7 +1539,7 @@
     },
     "O-Jurnal.dc.html": {
       "x": 6320,
-      "y": 17894,
+      "y": 19552,
       "w": 640,
       "h": 578,
       "title": "Kim nima qildi",
@@ -1551,7 +1551,7 @@
     },
     "O-Litsenziya.dc.html": {
       "x": 7040,
-      "y": 17894,
+      "y": 19552,
       "w": 640,
       "h": 408,
       "title": "Dastur litsenziyasi",
@@ -1563,7 +1563,7 @@
     },
     "O-Egasi.dc.html": {
       "x": 7760,
-      "y": 17894,
+      "y": 19552,
       "w": 640,
       "h": 549,
       "title": "Klinikani boshqa egaga berish",
@@ -2223,7 +2223,7 @@
     },
     "O-Kutish.dc.html": {
       "x": 4880,
-      "y": 18688,
+      "y": 20346,
       "w": 640,
       "h": 775,
       "title": "Kutish ro‘yxati",
@@ -2235,7 +2235,7 @@
     },
     "O-Versiya.dc.html": {
       "x": 5600,
-      "y": 18688,
+      "y": 20346,
       "w": 640,
       "h": 675,
       "title": "Yozuv o‘zgarishlari",
@@ -2247,7 +2247,7 @@
     },
     "O-Tolov.dc.html": {
       "x": 6320,
-      "y": 18688,
+      "y": 20346,
       "w": 640,
       "h": 592,
       "title": "To‘lov",
@@ -2615,7 +2615,7 @@
     },
     "O-Sinov.dc.html": {
       "x": 7040,
-      "y": 18688,
+      "y": 20346,
       "w": 640,
       "h": 450,
       "title": "Sinov xabari",
@@ -2627,7 +2627,7 @@
     },
     "O-Uzish.dc.html": {
       "x": 7760,
-      "y": 18688,
+      "y": 20346,
       "w": 640,
       "h": 339,
       "title": "Telegramni uzish",
@@ -2639,7 +2639,7 @@
     },
     "O-XabarTarix.dc.html": {
       "x": 4880,
-      "y": 19543,
+      "y": 21201,
       "w": 640,
       "h": 646,
       "title": "Xabarlar tarixi",
@@ -2651,7 +2651,7 @@
     },
     "O-LavozimOchir.dc.html": {
       "x": 5600,
-      "y": 19543,
+      "y": 21201,
       "w": 640,
       "h": 562,
       "title": "Lavozimni o‘chirish",
@@ -2695,7 +2695,7 @@
     },
     "O-Ornat.dc.html": {
       "x": 6320,
-      "y": 19543,
+      "y": 21201,
       "w": 640,
       "h": 488,
       "title": "Ilovani o‘rnatish",
@@ -2707,7 +2707,7 @@
     },
     "O-Labfayl.dc.html": {
       "x": 7040,
-      "y": 19543,
+      "y": 21201,
       "w": 640,
       "h": 646,
       "title": "Laboratoriya fayli",
@@ -2759,6 +2759,42 @@
       "is_interactive": true,
       "links": [
         "task:ui-boshliqlar"
+      ]
+    },
+    "O-Rad.dc.html": {
+      "x": 6320,
+      "y": 3823,
+      "w": 640,
+      "h": 526,
+      "title": "So‘rovni rad etish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-klinika-fikrlari"
+      ]
+    },
+    "O-Bajarilgan.dc.html": {
+      "x": 5600,
+      "y": 10164,
+      "w": 640,
+      "h": 720,
+      "title": "Bajarilgan ishni yozish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-klinika-fikrlari"
+      ]
+    },
+    "DVaraq.dc.html": {
+      "x": 39844,
+      "y": 0,
+      "w": 520,
+      "h": 520,
+      "title": "D: hujjat varag‘i",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-klinika-fikrlari"
       ]
     }
   },
@@ -3012,7 +3048,10 @@
     "P-Bot.dc.html",
     "O-Ornat.dc.html",
     "O-Labfayl.dc.html",
-    "DBotXabar.dc.html"
+    "DBotXabar.dc.html",
+    "O-Rad.dc.html",
+    "O-Bajarilgan.dc.html",
+    "DVaraq.dc.html"
   ],
   "notes": {
     "tD": {
@@ -3122,7 +3161,7 @@
     "gO3": {
       "kind": "title1",
       "x": 4880,
-      "y": 7259,
+      "y": 7933,
       "text": "Bemor kartasi, qo‘shimcha",
       "maxW": 1200,
       "page": "saas"
@@ -3130,7 +3169,7 @@
     "gO4": {
       "kind": "title1",
       "x": 4880,
-      "y": 10067,
+      "y": 11044,
       "text": "Kassa, ombor va xarajat",
       "maxW": 1200,
       "page": "saas"
@@ -3138,7 +3177,7 @@
     "gO5": {
       "kind": "title1",
       "x": 4880,
-      "y": 13571,
+      "y": 14548,
       "text": "Xodimlar, hisobot va sozlamalar",
       "maxW": 1200,
       "page": "saas"
@@ -3146,7 +3185,7 @@
     "gO6": {
       "kind": "title1",
       "x": 4880,
-      "y": 16028,
+      "y": 17586,
       "text": "Xodimlar va sozlamalar, qo‘shimcha",
       "maxW": 1200,
       "page": "saas"
@@ -3170,7 +3209,7 @@
     "gO7": {
       "kind": "title1",
       "x": 4880,
-      "y": 18568,
+      "y": 20226,
       "text": "Kalendar, qabul va to‘lovlar, qo‘shimcha",
       "maxW": 1200,
       "page": "saas"
