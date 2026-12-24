@@ -3,12 +3,12 @@
 <body>
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
-<div class="hf"><div class="hf-i"><div class="hf-r hf-h"><span>Xodim</span><sc-for list="{{ kunlar }}" as="k" hint-placeholder-count="6"><span>{{ k }}</span></sc-for></div><sc-for list="{{ qatorlar }}" as="q" hint-placeholder-count="3"><div class="hf-r"><div class="hf-n"><b>{{ q.ism }}</b><span>{{ q.izoh }}</span></div><sc-for list="{{ q.k }}" as="k" hint-placeholder-count="6"><button type="button" class="{{ k.cls }}" name="{{ k.kod }}" aria-label="{{ k.aria }}" data-layout-id="cell-{{ k.kod }}"><b>{{ k.v }}</b><span>{{ k.i }}</span></button></sc-for></div></sc-for></div></div>
+<div class="hf"><div class="hf-i"><div class="hf-r hf-h"><span>Xodim</span><sc-for list="{{ kunlar }}" as="k" hint-placeholder-count="6"><span>{{ k }}</span></sc-for></div><sc-for list="{{ qatorlar }}" as="q" hint-placeholder-count="3"><div class="hf-r"><div class="hf-n"><b>{{ q.ism }}</b><span>{{ q.izoh }}</span></div><sc-for list="{{ q.k }}" as="k" hint-placeholder-count="6"><button type="button" class="{{ k.cls }}" disabled="{{ ochirilgan }}" name="{{ k.kod }}" aria-label="{{ k.aria }}" data-layout-id="cell-{{ k.kod }}"><b>{{ k.v }}</b><span>{{ k.i }}</span></button></sc-for></div></sc-for></div></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kunlar":{"default":["Du","Se","Ch","Pa","Ju","Sh"]},"qatorlar":{"default":[{"ism":"Dilshod Karimov","izoh":"Terapevt","k":[{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"Dam","i":"","tur":"dam"}]}]},"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kunlar":{"default":["Du","Se","Ch","Pa","Ju","Sh"]},"qatorlar":{"default":[{"ism":"Dilshod Karimov","izoh":"Terapevt","k":[{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"09–18","i":"","tur":"ish"},{"v":"Dam","i":"","tur":"dam"}]}]},"ochirilgan":{"editor":"boolean","default":false,"label":"O‘zgartirib bo‘lmaydi"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const K = this.props.kunlar ?? []; return { kunlar: K, qatorlar: (this.props.qatorlar ?? []).map((q, r) => ({ ...q, k: q.k.map((k, i) => ({ ...k, kod: r + '-' + i, cls: 'hf-' + k.tur, aria: q.ism + ', ' + K[i] + ': ' + k.v + ' ' + k.i })) })) };
+    const K = this.props.kunlar ?? []; return { ochirilgan: this.props.ochirilgan === true || this.props.ochirilgan === 'true', kunlar: K, qatorlar: (this.props.qatorlar ?? []).map((q, r) => ({ ...q, k: q.k.map((k, i) => ({ ...k, kod: r + '-' + i, cls: 'hf-' + k.tur, aria: q.ism + ', ' + K[i] + ': ' + k.v + ' ' + k.i })) })) };
   }
 }
 </script>
