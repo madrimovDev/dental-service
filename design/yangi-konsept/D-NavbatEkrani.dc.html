@@ -6,14 +6,28 @@
 .tv{min-height:100vh;display:grid;grid-template-columns:1fr 30%;background:var(--rail);color:var(--white);font-family:var(--font);font-size:var(--fs-tv);line-height:1.2}
 </style></helmet>
 <div class="k-d tv" style="{{ root }}">
-<dc-import name="DNavbat" raqam="{{ raqam }}" shifokor="{{ shifokor }}" bosh="{{ bosh }}" data-layout-id="called"></dc-import><dc-import name="DNavbatRoyxat" soat="10:40" keyingi="{{ keyingi }}" bosh="{{ bosh }}" data-layout-id="next"></dc-import>
+<dc-import name="DNavbat" til="{{ til }}" raqam="{{ raqam }}" shifokor="{{ shifokor }}" bosh="{{ bosh }}" data-layout-id="called"></dc-import><dc-import name="DNavbatRoyxat" til="{{ til }}" soat="10:40" keyingi="{{ keyingi }}" bosh="{{ bosh }}" data-layout-id="next"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"raqam":{"editor":"range","default":5,"min":1,"max":60,"step":1,"section":"Navbat","label":"Chaqirilgan raqam"},"shifokor":{"editor":"enum","default":"Dilshod Karimov","options":["Dilshod Karimov","Nigora Aliyeva","Sardor Rahimov"],"section":"Navbat","label":"Shifokor"},"holat":{"editor":"enum","default":"filled","options":["filled","empty"],"section":"Holat","label":"Ekran holati"},"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":1920,"height":1080},"$states":{"filled":{},"empty":{"holat":"empty"}},"$data":{"entities":{"Ticket":{"id":"string","number":"string"}},"bind":{"keyingi":"Ticket[]"},"actions":{}}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"section":"Holat","label":"Dastur tili"},"raqam":{"editor":"range","default":5,"min":1,"max":60,"step":1,"section":"Navbat","label":"Chaqirilgan raqam"},"shifokor":{"editor":"enum","default":"Dilshod Karimov","options":["Dilshod Karimov","Nigora Aliyeva","Sardor Rahimov"],"section":"Navbat","label":"Shifokor"},"holat":{"editor":"enum","default":"filled","options":["filled","empty"],"section":"Holat","label":"Ekran holati"},"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":1920,"height":1080},"$states":{"filled":{},"empty":{"holat":"empty"},"ruscha":{"til":"ru"}},"$data":{"entities":{"Ticket":{"id":"string","number":"string"}},"bind":{"keyingi":"Ticket[]"},"actions":{}}}'>
 class Component extends DCLogic {
   renderVals() {
     const root = '--scale:' + (this.props.scale ?? 1) + ';--accent:' + (this.props.accent ?? '#0b6a8f');
-    const b = this.props.holat === 'empty', r = Number(this.props.raqam ?? 5); return { root, bosh: b, chaq: !b, raqam: r, shifokor: this.props.shifokor ?? 'Dilshod Karimov', keyingi: [1, 2].map((i) => ({ id: String(i), number: String(r + i) })) };
+    const b = this.props.holat === 'empty', r = Number(this.props.raqam ?? 5);
+    const til = this.props.til ?? 'uz', ru = til === 'ru', RU = { Shifokor: 'Врач', Holat: 'Статус', 'Sh {}': 'Сб {}' };
+    const QOLIP = ru ? Object.keys(RU).filter((k) => k.includes('{}')).sort((a, b) => b.length - a.length).map((k) => [new RegExp('^' + k.replace(/[.+?()|[\]\\]/g, '\\$&').split('{}').join('((?:(?!\\. ).)+?)') + '$'), RU[k]]) : [], OYR = { yanvar: 'января', fevral: 'февраля', mart: 'марта', aprel: 'апреля', may: 'мая', iyun: 'июня', iyul: 'июля', avgust: 'августа', sentabr: 'сентября', oktabr: 'октября', noyabr: 'ноября', dekabr: 'декабря' };
+    const kunR = (n) => n + (/(^|[^1])1$/.test(n) ? ' день' : /(^|[^1])[2-4]$/.test(n) ? ' дня' : ' дней'), kichik = (q) => /^[А-ЯЁ][а-яё ]/.test(q) ? q[0].toLowerCase() + q.slice(1) : q;
+    const tr = (q, ich) => {
+      if (!ru || typeof q !== 'string' || !/[a-z]/i.test(q)) return q;
+      const bosh = q[0].toUpperCase() + q.slice(1), bor = RU[q] ?? RU[q + '.']?.slice(0, -1) ?? (RU[bosh] && kichik(RU[bosh]));
+      if (bor !== undefined) return bor;
+      for (const [r, t] of QOLIP) { const g = q.match(r); if (g) { let i = 0; return t.replace(/\{(\d?)\}/g, (z, n, o) => tr(g[n ? Number(n) : ++i], o > 0)); } }
+      if (/[^.]\.$/.test(q)) return tr(q.slice(0, -1), ich) + '.';
+      for (const b of ['. ', '; ', ': ', ', ']) if (q.includes(b)) return q.split(b).map((k, i) => tr(k, b !== '. ' && (ich || i > 0))).join(b);
+      return q.replace(/ mln so‘m/g, ' млн сум').replace(/ so‘m/g, ' сум').replace(/(\d+)-(yanvar|fevral|mart|aprel|may|iyun|iyul|avgust|sentabr|oktabr|noyabr|dekabr)(?![a-z])/g, (z, n, o) => n + ' ' + OYR[o]).replace(/(\d+)-tish(?![a-z])/g, (z, n, o) => (o || ich ? 'зуб ' : 'Зуб ') + n).replace(/(\d+) daqiqa/g, '$1 мин').replace(/(\d+) soat/g, '$1 ч').replace(/(\d+) kun(?![a-z])/g, (z, n) => kunR(n)).replace(/(\d+) ta(?![a-z])/g, '$1');
+    };
+    const XOM = ['bosh', 'holat', 'id', 'raqam', 'shifokor'], ay = (x) => typeof x === 'string' ? tr(x) : Array.isArray(x) ? x.map((q) => ay(q)) : x?.constructor === Object ? { ...Object.fromEntries(Object.entries(x).map(([a, b]) => [a, XOM.includes(a) ? b : a.startsWith('ustun') ? b.map((u) => [u[0], tr(u[1]), ...u.slice(2)]) : ay(b)])), uz: x } : x;
+    return ay({ til, nomlar: ru ? RU : {}, root, bosh: b, chaq: !b, raqam: r, shifokor: this.props.shifokor ?? 'Dilshod Karimov', keyingi: [1, 2].map((i) => ({ id: String(i), number: String(r + i) })) });
   }
 }
 </script>
