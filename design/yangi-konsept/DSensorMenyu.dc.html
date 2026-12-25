@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: sensorli ekran menyusi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
+<nav class="{{ cls }}" aria-label="{{ nom }}"><sc-for list="{{ m }}" as="x" hint-placeholder-count="4"><a href="{{ x.h }}" class="{{ x.c }}" data-layout-id="nav-{{ x.b }}"><dc-import name="Belgi" nom="{{ x.b }}" olcham="24"></dc-import><span>{{ x.n }}</span><sc-if value="{{ x.s }}" hint-placeholder-val="{{ false }}"><em class="{{ x.r }}">{{ x.s }}</em></sc-if></a></sc-for></nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"joy":{"editor":"enum","default":"yon","options":["yon","tepa"],"label":"Joyi"},"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ru = this.props.til === 'ru';
+    return { nom: ru ? 'Главное меню' : 'Asosiy menyu', cls: 'sm sm-' + (this.props.joy ?? 'yon'), m: [['Bugun', 'Сегодня', 'uy', undefined, '', '', 'on'], ['Kalendar', 'Календарь', 'kalendar', 'D-Kalendar.dc.html', '10', '', ''], ['Bemorlar', 'Пациенты', 'bemorlar', 'D-Bemorlar.dc.html', '', '', ''], ['Kassa', 'Касса', 'kassa', 'D-Kassa.dc.html', '1', 'qizil', '']].map(([u, r, b, h, s, k, c]) => ({ n: ru ? r : u, b, h, s, r: k, c })) };
+  }
+}
+</script>
+</body></html>

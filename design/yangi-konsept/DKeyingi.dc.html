@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: keyingi bemor</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="ky"><dc-import name="DAvatar" ism="{{ ism }}" katta="true" rasm="{{ rasm }}"></dc-import><div><span class="ky-m">{{ keyingi }} {{ vaqt }}</span><h2>{{ ism }}, {{ yosh }}</h2><p>{{ ish }}</p><p class="{{ mcls }}">{{ yana }}</p><sc-if value="{{ allergiya }}" hint-placeholder-val="{{ true }}"><div class="ky-a"><dc-import name="DAllergiya" nima="{{ allergiya }}" til="{{ til }}"></dc-import></div></sc-if></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"ism":{"editor":"text","default":"Malika Yusupova","label":"Ism"},"yosh":{"editor":"text","default":"34","label":"Yosh"},"vaqt":{"editor":"text","default":"11:00","label":"Vaqt"},"ish":{"editor":"text","default":"36-tish: kanal davolash","label":"Asosiy ish"},"yana":{"editor":"text","default":"Shu tashrifda yana: rentgen surati. 60 daqiqa.","label":"Yana"},"allergiya":{"editor":"text","default":"Penitsillin","label":"Allergiya"},"rasm":{"editor":"text","default":"","label":"Rasmi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, ru = p.til === 'ru', y = String(p.yosh ?? '34'); return { til: p.til ?? 'uz', keyingi: ru ? 'Следующий пациент, в' : 'Keyingi bemor, soat', rasm: p.rasm || '', ism: p.ism ?? 'Malika Yusupova', yosh: y + (!ru ? ' yosh' : /(^|[^1])1$/.test(y) ? ' год' : /(^|[^1])[2-4]$/.test(y) ? ' года' : ' лет'), vaqt: p.vaqt ?? '11:00', ish: p.ish ?? '', yana: p.yana ?? '', allergiya: p.allergiya ?? '', mcls: 'ky-y' };
+  }
+}
+</script>
+</body></html>

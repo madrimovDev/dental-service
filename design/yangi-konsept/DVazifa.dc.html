@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: qo‘shimcha ish</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
+<button type="button" class="{{ cls }}" name="{{ kod }}" data-layout-id="{{ lid }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="26"></dc-import><div><b>{{ nom }}</b><span>{{ izoh }}</span></div></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"belgi":{"editor":"text","default":"kassa","label":"Belgi"},"nom":{"editor":"text","default":"410 000 so‘m","label":"Nomi"},"izoh":{"editor":"text","default":"Rustam Ergashev","label":"Izoh"},"tur":{"editor":"enum","default":"pul","options":["","pul","tg0"],"label":"Turi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return { cls: 'vf ' + (p.tur ?? 'pul'), belgi: p.belgi ?? 'kassa', nom: p.nom ?? '410 000 so‘m', izoh: p.izoh ?? 'Rustam Ergashev', kod: p.kod ?? '', lid: p.lid ?? 'task' };
+  }
+}
+</script>
+</body></html>

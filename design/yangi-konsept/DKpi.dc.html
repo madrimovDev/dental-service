@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: ko‘rsatkich</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<a class="dp" href="{{ havola }}" data-layout-id="{{ lid }}"><span class="dp-n">{{ nom }}</span><span class="{{ qcls }}">{{ qiymat }}<small>{{ birlik }}</small></span><span class="dp-i">{{ izoh }}</span></a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Tushum","label":"Nomi"},"qiymat":{"editor":"text","default":"17 450 000","label":"Qiymat"},"izoh":{"editor":"text","default":"Kecha 5 700 000","label":"Izoh"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { lid: p.lid ?? 'kpi-' + (p.nom ?? 'Tushum'), nom: p.nom ?? 'Tushum', qiymat: p.qiymat ?? '17 450 000', birlik: p.birlik ?? '', izoh: p.izoh ?? 'Kecha 5 700 000', havola: p.havola || undefined, qcls: 'dp-q' + (p.rang === 'pay' ? ' dp-r' : '') };
+  }
+}
+</script>
+</body></html>

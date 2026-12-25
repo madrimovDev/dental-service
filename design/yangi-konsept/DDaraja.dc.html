@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: ruxsat darajasi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="ddr" data-layout-id="level-row"><span>{{ nom }}</span><dc-import name="DTanlash" bandlar="{{ b }}" faol="{{ faol }}" nomlar="{{ nomlar }}" guruh="{{ guruh }}"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"nom":{"editor":"text","default":"Bemorlar","label":"Bo‘lim nomi"},"daraja":{"editor":"enum","default":"1","options":["0","1","2"],"label":"Daraja"},"faqat":{"editor":"boolean","default":false,"label":"Faqat ko‘rish mumkin"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, B = ['Yo‘q', 'Ko‘radi', 'O‘zgartiradi'], f = p.faqat === true || p.faqat === 'true';
+    return { nomlar: p.til === 'ru' ? { 'Yo‘q': 'Нет', 'Ko‘radi': 'Видит', 'O‘zgartiradi': 'Изменяет' } : {}, guruh: p.lid ?? p.nom ?? 'Bemorlar', nom: p.nom ?? 'Bemorlar', b: f ? B.slice(0, 2) : B, faol: B[Number(p.daraja ?? 1)] };
+  }
+}
+</script>
+</body></html>

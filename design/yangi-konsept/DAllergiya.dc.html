@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: allergiya ogohlantirishi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="{{ cls }}"><dc-import name="Belgi" nom="diqqat" olcham="{{ s }}"></dc-import>{{ nom }} {{ nima }}</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"nima":{"editor":"text","default":"Penitsillin","label":"Nimaga"},"tur":{"editor":"enum","default":"belgi","options":["belgi","kichik","tasma"],"label":"Ko‘rinishi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const u = p.tur ?? 'belgi'; return { nom: p.til === 'ru' ? 'Аллергия:' : 'Allergiya:', nima: p.nima ?? (p.til === 'ru' ? 'Пенициллин' : 'Penitsillin'), s: u === 'kichik' ? 18 : 20, cls: 'al al-' + u };
+  }
+}
+</script>
+</body></html>

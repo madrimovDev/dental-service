@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: bemorlar ro‘yxati</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div><div class="bl-f"><div class="bl-q"><dc-import name="Qidiruv" joy="{{ joy }}" ixcham="true" kod="patient-filter" qiymat="{{ q }}" yoz="{{ yoz }}"></dc-import></div><dc-import name="DTanlash" bandlar="{{ bandlar }}" faol="{{ faol }}" nomlar="{{ nomlar }}" guruh="segment"></dc-import></div><dc-import name="DJadval" ustun="{{ ustun }}" qator="{{ topildi }}" zich="{{ zich }}" eni="600" til="{{ til }}" havola="D-Karta.dc.html"></dc-import><div class="bl-o">{{ jami }}</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"qator":{"default":[{"id":"1","name":"Malika Yusupova","phone":"+998 90 123 45 67"},{"id":"2","name":"Bobur Ismoilov","phone":"+998 94 612 75 31"}]},"ustun":{"default":[["name","Bemor","minmax(0,1.5fr)","ism"],["phone","Telefon","minmax(150px,1fr)"]]},"bandlar":{"default":["Hammasi","Qarzdorlar"]},"faol":{"editor":"text","default":"Hammasi","label":"Tanlangan"},"zich":{"editor":"range","default":52,"min":40,"max":60,"step":2,"unit":"px","label":"Qator balandligi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, ru = p.til === 'ru', q = this.state?.q ?? '', topildi = (p.qator ?? []).filter((x) => (x.name + x.phone).toLowerCase().includes(q.trim().toLowerCase())); return { til: p.til ?? 'uz', nomlar: p.nomlar ?? {}, joy: ru ? 'Имя или телефон' : 'Ism yoki telefon', q, topildi, ustun: p.ustun ?? [], bandlar: p.bandlar ?? [], faol: p.faol ?? 'Hammasi', zich: p.zich ?? 52, yoz: (e) => this.setState({ q: e.target.value }), jami: topildi.length ? (ru ? 'Пациентов: ' + topildi.length : topildi.length + ' ta bemor') : ru ? 'Такого пациента нет. Проверьте имя или телефон.' : 'Bunday bemor topilmadi. Ism yoki telefonni tekshiring.' };
+  }
+}
+</script>
+</body></html>

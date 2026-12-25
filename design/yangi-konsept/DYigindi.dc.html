@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: kunlik tushum</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="yg"><sc-for list="{{ q }}" as="x" hint-placeholder-count="3"><div><span class="yg-n">{{ x.n }}</span><b><dc-import name="Narx" son="{{ x.s }}" til="{{ til }}"></dc-import></b></div></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"jami":{"default":4250000},"naqd":{"default":1650000},"karta":{"default":2600000},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { til: p.til ?? 'uz', q: (p.nomlar ?? (p.til === 'ru' ? [['Всего', p.jami], ['Наличные', p.naqd], ['Карта, Click, Payme', p.karta]] : [['Jami', p.jami], ['Naqd', p.naqd], ['Karta, Click, Payme', p.karta]])).map(([n, s]) => ({ n, s: s ?? 0 })) };
+  }
+}
+</script>
+</body></html>

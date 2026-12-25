@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: bemor chiptasi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
+<article class="{{ cls }}" data-bemor="{{ tort }}" data-layout-id="ticket-{{ id }}"><div class="sc-h"><strong class="sc-v">{{ vaqt }}</strong><b>{{ ism }}</b><span>{{ izoh }}</span></div><div class="sc-b"><sc-if value="{{ ikki }}" hint-placeholder-val="{{ false }}"><button type="button" name="{{ kod2 }}" data-layout-id="ticket-{{ id }}-second">{{ ikki }}</button></sc-if><sc-if value="{{ amal }}" hint-placeholder-val="{{ true }}"><button type="button" name="{{ kod }}" class="{{ asos }}" data-layout-id="ticket-{{ id }}-main">{{ amal }}</button></sc-if><sc-if value="{{ hav }}" hint-placeholder-val="{{ false }}"><a href="{{ hav }}" data-layout-id="ticket-{{ id }}-link">{{ havm }}</a></sc-if><sc-if value="{{ yozuv }}" hint-placeholder-val="{{ false }}"><p>{{ yozuv }}</p></sc-if></div></article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tur":{"editor":"enum","default":"kut","options":["kut","kel","pul","tg"],"label":"Turi"},"vaqt":{"editor":"text","default":"5 daqiqa","label":"Katta yozuv"},"ism":{"editor":"text","default":"Bobur Ismoilov","label":"Bemor"},"izoh":{"editor":"text","default":"Maslahat","label":"Izoh"},"amal":{"editor":"text","default":"3-xonaga chaqirish","label":"Tugma"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, t = p.tur ?? 'kut';
+    return { cls: 'sc sc-' + t + (p.tort ? ' tort' : ''), id: p.id ?? '6', tort: p.tort || undefined, vaqt: p.vaqt ?? '5 daqiqa', ism: p.ism ?? 'Bobur Ismoilov', izoh: p.izoh ?? 'Maslahat', amal: p.amal ?? '3-xonaga chaqirish', kod: p.kod ?? '', ikki: p.ikki ?? '', kod2: p.kod2 ?? '', hav: p.hav ?? '', havm: p.havm ?? '', yozuv: p.yozuv ?? '', asos: t === 'kut' ? 'asosiy' : '' };
+  }
+}
+</script>
+</body></html>

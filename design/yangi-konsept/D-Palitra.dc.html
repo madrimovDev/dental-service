@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D. Ranglar</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><style>body{margin:0}
+.d{display:flex;min-height:100vh;background:var(--bg);font-family:var(--font);font-size:var(--fs-m);line-height:1.4;color:var(--ink)}
+.d-main{flex:1;min-width:0;display:flex;flex-direction:column}.d-p{flex:1;display:flex;flex-direction:column;gap:var(--s4);padding:var(--s5) var(--s6)}
+.d h1{font-size:var(--fs-xl);font-weight:650;letter-spacing:-.015em;line-height:1.25}.d h2{font-size:var(--fs-l);font-weight:600;line-height:1.3}
+.d-hd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}.d-hd>h1,.d-hd>h2{margin-right:auto}
+.d-k{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);min-width:0}.d-k>.d-hd{padding:var(--s3) var(--s4);min-height:60px}
+.d-row{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:flex-start}.d-l{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:var(--s4)}.d-r{flex:0 1 328px;min-width:300px;display:flex;flex-direction:column;gap:var(--s4)}
+.d-m{color:var(--ink-2);font-size:var(--fs-s)}.d-c{display:contents}
+@media(max-width:1200px){.d-row>.d-r{flex:1 1 100%}.d-p{padding:var(--s4)}}
+.pl{display:grid;gap:var(--s5) var(--s6);padding:var(--s2) var(--s4) var(--s5)}@media(max-width:1200px){.pl{grid-template-columns:1fr 1fr!important}}
+</style></helmet>
+<div class="k-d d {{ tema }}" style="{{ root }}">
+<main class="d-p"><div class="d-hd"><dc-import name="DSarlavha" daraja="sahifa" nom="Ranglar: har biriga bitta vazifa"></dc-import></div><sc-for list="{{ qism }}" as="q" hint-placeholder-count="4"><section class="d-k"><div class="d-hd"><dc-import name="DSarlavha" daraja="bolim" nom="{{ q.n }}"></dc-import></div><div class="pl" style="{{ eni }}"><sc-for list="{{ q.r }}" as="x" hint-placeholder-count="3"><dc-import name="DRang" nom="{{ x.n }}" izoh="{{ x.i }}" rang="{{ x.r }}" fon="{{ x.f }}"></dc-import></sc-for></div></section></sc-for></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ustun":{"editor":"range","default":3,"min":2,"max":4,"step":1,"section":"Raskladka","label":"Ustunlar"},"tema":{"editor":"enum","default":"kunduz","options":["kunduz","tungi"],"section":"Tema","label":"Yorug‘ yoki qorong‘i"},"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":1440,"height":900},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const root = '--scale:' + (this.props.scale ?? 1) + ';--accent-0:' + (this.props.accent ?? '#0b6a8f') + ';--accent:' + (this.props.accent ?? '#0b6a8f');
+    const q = (n, r) => ({ n, r: r.map(([n, i, r, f]) => ({ n, i, r, f: f ?? '' })) });
+    return { tema: this.props.tema ?? 'kunduz', root, eni: 'grid-template-columns:repeat(' + (this.props.ustun ?? 3) + ',minmax(0,1fr))', qism: [
+      q('Asosiy rang', [['Dentdo ko‘ki', 'Asosiy tugma, tanlangan narsa, grafik', 'accent', 'accent-soft'], ['Menyu', 'Oq menyu va undagi ochiq bo‘lim', 'surface', 'accent-soft'], ['To‘q fon', 'Navbat ekrani, rasm oynasi, pastdagi xabar', 'rail-mix', 'rail'], ['Hozirgi vaqt', 'Kalendardagi chiziq, bosh matn', 'ink']]),
+      q('Holatlar', [['Yozilgan, rejada', 'Hali boshlanmagan ish', 'plan', 'plan-bg'], ['Kutmoqda', 'Sizdan harakat kutyapti: chaqirish, buyurtma', 'wait', 'wait-bg'], ['Qabulda, to‘langan', 'Ish ketyapti yoki yaxshi tugadi', 'chair', 'chair-bg'], ['Qarz va allergiya', 'Faqat pul yoki sog‘liq xavfi', 'pay', 'pay-bg'], ['Tugadi', 'Endi e’tibor kerak emas', 'done', 'done-bg']]),
+      q('Tish kartasi', [['Davolash kerak', 'Muammo topilgan tish', 't-bad', 't-bad-bg'], ['Rejada', 'Muolaja yozilgan tish', 't-plan', 't-plan-bg'], ['Davolangan', 'Plomba yoki toj qo‘yilgan tish', 't-done', 't-done-bg']]),
+      q('Fon va matn', [['Sahifa va karta foni', 'Karta oq, sahifa och kulrang-ko‘k', 'bg', 'surface'], ['Matn', 'Asosiy va yordamchi matn', 'ink', 'ink-2'], ['Chiziqlar', 'Qatorlar orasi va maydon chegarasi', 'line', 'line-2']])] };
+  }
+}
+</script>
+</body></html>

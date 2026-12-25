@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: yoqish-o‘chirish</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<button type="button" class="{{ cls }}" disabled="{{ ochirilgan }}" name="{{ kod }}" role="switch" aria-checked="{{ bor }}" data-layout-id="switch-{{ kod }}"><div><b>{{ nom }}</b><span>{{ izoh }}</span></div><em>{{ soz }}</em><i></i></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"nom":{"editor":"text","default":"Qabuldan bir kun oldin eslatish","label":"Nomi"},"izoh":{"editor":"text","default":"Bemorga Telegram yoki SMS boradi","label":"Izoh"},"yoniq":{"editor":"boolean","default":true,"label":"Yoqilgan"},"ochirilgan":{"editor":"boolean","default":false,"label":"O‘zgartirib bo‘lmaydi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const on = (v) => v === true || v === 'true'; const b = on(p.yoniq ?? true); return { nom: p.nom ?? (p.til === 'ru' ? 'Напоминать за день до приёма' : 'Qabuldan bir kun oldin eslatish'), izoh: p.izoh ?? '', kod: String(p.kod ?? '1'), bor: String(b), ochirilgan: on(p.ochirilgan), soz: p.til === 'ru' ? b ? 'Включено' : 'Выключено' : b ? 'Yoqilgan' : 'O‘chirilgan', cls: 'oq' + (b ? ' on' : '') };
+  }
+}
+</script>
+</body></html>

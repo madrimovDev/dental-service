@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: jami narx</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="jm"><span>{{ nom }}</span><b><dc-import name="Narx" son="{{ son }}" til="{{ til }}"></dc-import></b></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"nom":{"editor":"text","default":"Qolgan muolajalar narxi","label":"Nomi"},"son":{"default":1850000},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { til: p.til ?? 'uz', nom: p.nom ?? (p.til === 'ru' ? 'Стоимость оставшихся процедур' : 'Qolgan muolajalar narxi'), son: p.son ?? 0 };
+  }
+}
+</script>
+</body></html>

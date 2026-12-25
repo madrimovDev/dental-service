@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: xabar va izoh</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div><sc-if value="{{ nom }}" hint-placeholder-val="{{ false }}"><span class="xb-n">{{ nom }}</span></sc-if><p class="{{ cls }}" role="{{ rol }}">{{ matn }}<sc-if value="{{ urgu }}" hint-placeholder-val="{{ false }}"><b>{{ urgu }}</b></sc-if></p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"matn":{"editor":"text","default":"Hisob kassaga yuborildi","label":"Matn"},"tur":{"editor":"enum","default":"togri","options":["togri","ogoh","xato","malumot","matn","sokin","yol","izoh","bosh","qator","maydon","tasma","hujjat"],"label":"Turi"},"urgu":{"editor":"text","default":"","label":"Ajratilgan qator"},"nom":{"editor":"text","default":"","label":"Ustidagi nom"},"rol":{"editor":"enum","default":"yo‘q","options":["yo‘q","status","alert"],"label":"Kimga aytiladi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { matn: p.matn ?? 'Hisob kassaga yuborildi', nom: p.nom ?? '', urgu: p.urgu ?? '', rol: p.rol === 'status' || p.rol === 'alert' ? p.rol : undefined, cls: 'xb xb-' + (p.tur ?? 'togri') };
+  }
+}
+</script>
+</body></html>

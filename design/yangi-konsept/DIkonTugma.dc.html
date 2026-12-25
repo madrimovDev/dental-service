@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: belgili tugma</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
+<button type="button" class="{{ cls }}" name="{{ kod }}" aria-label="{{ etiket }}" data-layout-id="{{ lid }}"><sc-if value="{{ belgi }}" hint-placeholder-val="{{ true }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="24"></dc-import></sc-if><sc-if value="{{ matn }}" hint-placeholder-val="{{ false }}"><b>{{ matn }}</b></sc-if><sc-if value="{{ nuqta }}" hint-placeholder-val="{{ false }}"><i></i></sc-if></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"belgi":{"editor":"text","default":"qongiroq","label":"Belgi"},"etiket":{"editor":"text","default":"Bildirishnomalar","label":"Ekran o‘quvchi uchun nomi"},"nuqta":{"editor":"boolean","default":true,"label":"Yangisi bor"},"och":{"editor":"boolean","default":false,"label":"Och fonda"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, on = (v) => v === true || v === 'true', bor = p.belgi || p.matn;
+    return { cls: 'sb' + (on(p.och) ? ' sb-och' : ''), belgi: p.belgi ?? (bor ? '' : 'qongiroq'), matn: p.matn ?? '', nuqta: on(p.nuqta ?? !bor), etiket: p.etiket ?? 'Bildirishnomalar', kod: p.kod ?? '', lid: p.lid ?? 'icon-button' };
+  }
+}
+</script>
+</body></html>

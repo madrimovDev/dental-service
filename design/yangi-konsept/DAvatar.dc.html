@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: bosh harflar</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<span class="{{ cls }}" aria-hidden="true"><sc-if value="{{ rasm }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 26a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM6 48c0-11 8-18 18-18s18 7 18 18z"></path></svg></sc-if><sc-if value="{{ rasmsiz }}" hint-placeholder-val="{{ true }}">{{ harf }}</sc-if></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ism":{"editor":"text","default":"Malika Yusupova","label":"Ism"},"katta":{"editor":"boolean","default":false,"label":"Katta"},"rasm":{"editor":"text","default":"","label":"Rasmi (bo‘sh bo‘lsa, bosh harflar)"},"yirik":{"editor":"boolean","default":false,"label":"Yirik"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const k = this.props.katta === true || this.props.katta === 'true'; const r = !!this.props.rasm, y = this.props.yirik === true || this.props.yirik === 'true'; return { rasm: r, rasmsiz: !r, cls: 'da' + (y ? ' da-yirik' : k ? ' da-katta' : '') + (r ? ' da-r' : ''), harf: (this.props.ism ?? 'Malika Yusupova').split(' ').map((x) => x[0]).join('').slice(0, 2) };
+  }
+}
+</script>
+</body></html>

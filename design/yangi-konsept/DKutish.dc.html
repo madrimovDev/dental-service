@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: kutish ro‘yxati</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<section class="d-k kq"><div class="kq-h"><h2>{{ m.nom }}</h2><dc-import name="Tugma" matn="{{ m.qosh }}" lid="tugma-Qo‘shish-oy:kutish" tur="yengil" kichik="true" kod="oy:kutish"></dc-import></div><sc-if value="{{ yoq }}" hint-placeholder-val="{{ false }}"><p>{{ m.yoq }}</p></sc-if><sc-for list="{{ qator }}" as="q" hint-placeholder-count="3"><button type="button" class="kq-q" name="{{ q.kod }}" data-layout-id="wait-{{ q.id }}"><b>{{ q.ism }}</b><span>{{ q.ish }}</span><span>{{ q.istak }}</span><em>{{ q.taklif }}</em></button></sc-for></section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"$preview": {"width": 256, "height": 420}, "$data": {"entities": {"WaitlistEntry": {"id": "string", "ism": "string", "ish": "string", "istak": "string", "shifokor": "string?", "vaqt": "string?", "kod": "string?", "taklif": "string?"}}, "bind": {"qator": "WaitlistEntry[]"}, "actions": {"bookFromWaitlist": {"params": {"entryId": "string", "doctorId": "string", "time": "string"}}}}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ru = this.props.til === 'ru', q = this.props.qator ?? [{ id: 'w1', ism: 'Madina Yo‘ldosheva', istak: ru ? 'На этой неделе, после обеда' : 'Shu hafta, tushdan keyin', ish: ru ? 'Пломба, зуб 24' : 'Plomba, 24-tish', shifokor: 'Dilshod Karimov', vaqt: '15:00' }];
+    return { m: ru ? { nom: 'Лист ожидания', qosh: 'Добавить', yoq: 'Сейчас никто не ждёт.' } : { nom: 'Kutish ro‘yxati', qosh: 'Qo‘shish', yoq: 'Hozir hech kim kutmayapti.' }, yoq: !q.length, qator: q.map((x) => ({ ...x, kod: 'oy:yozilish|' + x.shifokor + '|' + x.vaqt + '|', taklif: ru ? 'Сегодня свободно в ' + x.vaqt : 'Bugun ' + x.vaqt + ' bo‘sh' })) };
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Tugma</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<sc-if value="{{ link }}" hint-placeholder-val="{{ false }}"><a class="{{ cls }}" data-layout-id="{{ lid }}" href="{{ href }}"><sc-if value="{{ belgi }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="{{ bo }}"></dc-import></sc-if>{{ matn }}</a></sc-if><sc-if value="{{ btn }}" hint-placeholder-val="{{ true }}"><button type="button" class="{{ cls }}" disabled="{{ ochirilgan }}" name="{{ kod }}" data-layout-id="{{ lid }}"><sc-if value="{{ belgi }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="{{ bo }}"></dc-import></sc-if>{{ matn }}</button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"matn":{"editor":"text","default":"Qabulga chaqirish"},"tur":{"editor":"enum","default":"asosiy","options":["asosiy","oddiy","yengil"],"label":"Tur"},"katta":{"editor":"boolean","default":false,"label":"Katta"},"keng":{"editor":"boolean","default":false,"label":"To‘liq kenglik"},"ochirilgan":{"editor":"boolean","default":false,"label":"O‘chirilgan"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, on = (v) => v === true || v === 'true';
+    return { bo: on(p.kichik) ? 18 : 22, link: !!p.href, btn: !p.href, ochirilgan: on(p.ochirilgan), href: p.href, matn: p.matn ?? 'Qabulga chaqirish', belgi: p.belgi, kod: p.kod ?? '', lid: p.lid ?? 'tugma-' + (p.matn ?? '') + (p.kod ? '-' + p.kod : ''), cls: 'tg tg-' + (p.tur ?? 'asosiy') + (on(p.katta) ? ' tg-katta' : '') + (on(p.keng) ? ' tg-keng' : '') + (on(p.kichik) ? ' tg-kichik' : '') };
+  }
+}
+</script>
+</body></html>

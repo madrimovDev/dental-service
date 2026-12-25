@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: ustunli grafik</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="uf" role="img" aria-label="{{ aria }}"><div class="uf-x" style="{{ boy }}"><sc-for list="{{ ustun }}" as="u" hint-placeholder-count="6"><div class="{{ u.cls }}" title="{{ u.t }}"><b>{{ u.v }}</b><i style="{{ u.st }}"></i></div></sc-for></div><div class="uf-n"><sc-for list="{{ ustun }}" as="u" hint-placeholder-count="6"><span class="{{ u.ncls }}">{{ u.n }}</span></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"qator":{"default":[["Iyul",17.2],["Avgust",18.9],["Sentabr",20.1],["Oktabr",19.6],["Noyabr",21.4],["Dekabr",23.7]]},"faol":{"editor":"range","default":5,"min":-1,"max":6,"step":1,"label":"Ajratilgan ustun (-1: hammasi)"},"birlik":{"editor":"text","default":"mln so‘m","label":"Birlik"},"baland":{"editor":"range","default":180,"min":120,"max":260,"step":10,"unit":"px","label":"Balandlik"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, Q = p.qator ?? [], f = Number(p.faol ?? 5), B = Number(p.baland ?? 180), M = Math.max(1, ...Q.map((q) => q[1])), s = (v) => String(v).replace('.', ','), b = p.birlik ?? ''; return { boy: 'height:' + B + 'px', aria: Q.map(([n, v]) => n + ' ' + s(v) + ' ' + b).join(', '), ustun: Q.map(([n, v], i) => ({ n, v: s(v), t: n + ': ' + s(v) + ' ' + b, st: 'height:' + Math.round(v / M * (B - 34)) + 'px', cls: 'uf-d' + (i === f || f < 0 ? ' on' : ''), ncls: i === f ? 'on' : '' })) };
+  }
+}
+</script>
+</body></html>

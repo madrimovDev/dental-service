@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: tish kartasi, uch tomondan</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="dc"><div class="dc-i"><sc-for list="{{ jag }}" as="j" hint-placeholder-count="2"><sc-if value="{{ j.past }}" hint-placeholder-val="{{ false }}"><div class="dc-h"></div></sc-if><div class="dc-r"><div class="dc-y"><sc-for list="{{ j.yon }}" as="y" hint-placeholder-count="4"><span style="{{ y.st }}">{{ y.n }}</span></sc-for></div><sc-for list="{{ j.t }}" as="t" hint-placeholder-count="16"><sc-if value="{{ t.orta }}" hint-placeholder-val="{{ false }}"><span class="dc-x"></span></sc-if><button type="button" class="{{ t.cls }}" style="{{ t.eni }}" name="{{ t.n }}" aria-label="{{ t.aria }}" aria-pressed="{{ t.on }}" data-layout-id="tooth-{{ t.n }}"><sc-if value="{{ j.tepa }}"><span class="dc-n">{{ t.n }}</span></sc-if><sc-for list="{{ t.k }}" as="k" hint-placeholder-count="3"><svg viewBox="{{ k.vb }}" height="{{ k.h }}" aria-hidden="true"><g transform="{{ k.tr }}" stroke="{{ t.st }}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{{ t.dash }}"><path d="{{ k.a }}" fill="{{ k.fa }}"></path><path d="{{ k.b }}" fill="{{ k.fb }}"></path><path d="{{ k.c }}" fill="none" opacity="0.6"></path></g></svg></sc-for><sc-if value="{{ j.past }}" hint-placeholder-val="{{ false }}"><span class="dc-n">{{ t.n }}</span></sc-if></button></sc-for></div></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"baland":{"editor":"range","default":96,"min":76,"max":130,"step":2,"unit":"px","label":"Tish balandligi"},"tur":{"editor":"enum","default":"doimiy","options":["doimiy","sut"],"label":"Doimiy yoki sut tishlari"},"belgilar":{"default":{"14":"plan","16":"done","18":"gone","25":"done","36":"bad","46":"done","48":"gone"}},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = {
+      m: [42, 'M5 57C2 42 4 20 9 8 11 3 15 5 15 12 15 26 16 35 21 42 26 35 27 26 27 12 27 5 31 3 33 8 38 20 40 42 37 57Z', 'M5 57C1 66 3 80 8 85 12 89 16 85 21 86 26 85 30 89 34 85 39 80 41 66 37 57 28 52 14 52 5 57Z', 'M12 68C14 74 13 78 12 81M21 66V80M30 68C28 74 29 78 30 81'],
+      p: [30, 'M5 57C4 40 9 18 12 7 13 3 17 3 18 7 21 18 26 40 25 57Z', 'M5 57C1 66 3 78 8 84 11 88 13 84 15 84 17 84 19 88 22 84 27 78 29 66 25 57 19 53 11 53 5 57Z', 'M15 68V79'],
+      c: [28, 'M5 56C4 36 8 14 11 4 12 0 16 0 17 4 20 14 24 36 23 56Z', 'M5 56C1 66 3 77 8 82L14 90 20 82C25 77 27 66 23 56 17 52 11 52 5 56Z', 'M14 66V80'],
+      i: [28, 'M6 57C6 40 9 22 12 11 13 7 15 7 16 11 19 22 22 40 22 57Z', 'M6 57C3 66 2 76 3 84 4 88 24 88 25 84 26 76 25 66 22 57 17 53 11 53 6 57Z', 'M10 72V82M18 72V82'] };
+    const O = { m: ['M-13-17C-6-20-3-16 0-16 3-16 6-20 13-17 20-14 18-6 17 0 18 6 20 14 13 17 6 20 3 16 0 16-3 16-6 20-13 17-20 14-18 6-17 0-18-6-20-14-13-17Z', 'M-9-8C-5-3 5-3 9-8M-9 8C-5 3 5 3 9 8M0-5V5'], p: ['M0-16C9-16 13-9 13 0 13 9 9 16 0 16-9 16-13 9-13 0-13-9-9-16 0-16Z', 'M-6 0H6M-6-3V3M6-3V3'] };
+    const ru = this.props.til === 'ru', K = [null, 'i', 'i', 'c', ...(this.props.tur === 'sut' ? ['m', 'm'] : ['p', 'p']), 'm', 'm', 'm'], N = ru ? { bad: 'нужно лечить', done: 'вылечен', plan: 'в плане', gone: 'нет' } : { bad: 'davolash kerak', done: 'davolangan', plan: 'rejada', gone: 'yo‘q' };
+    const C = { bad: ['var(--t-bad)', 'var(--t-bad-bg)'], done: ['var(--t-done)', 'var(--t-done-bg)'], plan: ['var(--t-plan)', 'var(--t-plan-bg)'], gone: ['var(--t-gone)', 'transparent'] };
+    const B = this.props.belgilar ?? {}, sut = this.props.tur === 'sut', T = this.props.tanlangan ?? 36, sel = (Array.isArray(T) ? T : [T]).map(Number), H = Number(this.props.baland ?? 96), z = H / 92, h1 = H, h2 = 42 * z, h3 = 44 * z;
+    const jag = (a, up) => { const yon = [['', 26], [ru ? 'Наружная' : 'Tashqi', h1], [ru ? 'Жевательная' : 'Chaynov', h2], [ru ? 'Внутренняя' : 'Ichki', h3]].map(([n, h]) => ({ n, st: 'height:' + h + 'px' })); return { tepa: up, past: !up, yon: up ? yon : [...yon].reverse(), t: a.map((n, i) => { const s = S[K[n % 10]], o = O[K[n % 10]], b = B[n], c = C[b] ?? ['var(--t-line)', 'var(--surface)'], w = s[0], f = b && b !== 'gone' ? c[1] : 'transparent', tr = up ? '' : 'translate(0 92) scale(1 -1)';
+      const k = [{ vb: '0 0 ' + w + ' 92', h: h1, tr, a: s[1], fa: f, b: s[2], fb: c[1], c: s[3] }, { vb: -w / 2 + ' -21 ' + w + ' 42', h: h2, tr: '', a: o ? o[0] : '', fa: c[1], b: '', fb: 'none', c: o && b !== 'gone' ? o[1] : '' }, { vb: up ? '0 50 ' + w + ' 44' : '0 -2 ' + w + ' 44', h: h3, tr, a: s[2], fa: c[1], b: '', fb: 'none', c: '' }];
+      return { n, orta: i === a.length / 2, on: String(sel.includes(n)), eni: 'flex-grow:' + w / 30, cls: 'dc-t' + (b ? ' dc-' + b : '') + (sel.includes(n) ? ' on' : ''), aria: (ru ? (sut ? 'Молочный зуб ' : 'Зуб ') + n : n + (sut ? '-sut tishi' : '-tish')) + (b ? ', ' + N[b] : ''), st: c[0], dash: b === 'gone' ? '3 4' : '0', k: up ? k : k.reverse() }; }) }; };
+    return { jag: sut ? [jag([55, 54, 53, 52, 51, 61, 62, 63, 64, 65], true), jag([85, 84, 83, 82, 81, 71, 72, 73, 74, 75], false)] : [jag([18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28], true), jag([48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38], false)] };
+  }
+}
+</script>
+</body></html>

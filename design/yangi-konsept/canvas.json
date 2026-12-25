@@ -1,0 +1,3283 @@
+{
+  "v": 3,
+  "title": "Yangi konsept",
+  "launch": {
+    "view": "canvas",
+    "page": "saas"
+  },
+  "pages": [
+    {
+      "id": "saas",
+      "name": "Asosiy konsept"
+    },
+    {
+      "id": "components",
+      "name": "Komponentlar"
+    },
+    {
+      "id": "variants-D-Bugun",
+      "name": "Vizual variantlar"
+    },
+    {
+      "id": "variants-planshet",
+      "name": "Planshet va sensorli ekran"
+    }
+  ],
+  "widths": [
+    375,
+    820,
+    1024,
+    1440
+  ],
+  "boards": {
+    "D-Boshqaruv.dc.html": {
+      "x": 0,
+      "y": 250,
+      "w": 1440,
+      "h": 900,
+      "title": "Boshqaruv",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Bugun.dc.html": {
+      "x": 1520,
+      "y": 250,
+      "w": 1440,
+      "h": 900,
+      "title": "Bugun",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-MeningKunim.dc.html": {
+      "x": 3040,
+      "y": 250,
+      "w": 1440,
+      "h": 900,
+      "title": "Mening kunim",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Kalendar.dc.html": {
+      "x": 0,
+      "y": 1250,
+      "w": 1440,
+      "h": 934,
+      "title": "Kalendar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Bemorlar.dc.html": {
+      "x": 1520,
+      "y": 1250,
+      "w": 1440,
+      "h": 900,
+      "title": "Bemorlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Karta.dc.html": {
+      "x": 3040,
+      "y": 1250,
+      "w": 1440,
+      "h": 1262,
+      "title": "Bemor kartasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Qabul.dc.html": {
+      "x": 0,
+      "y": 2552,
+      "w": 1440,
+      "h": 980,
+      "title": "Qabul",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Kassa.dc.html": {
+      "x": 1520,
+      "y": 2552,
+      "w": 1440,
+      "h": 900,
+      "title": "Kassa",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Laboratoriya.dc.html": {
+      "x": 0,
+      "y": 5142,
+      "w": 1440,
+      "h": 900,
+      "title": "Laboratoriya",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Ombor.dc.html": {
+      "x": 1520,
+      "y": 5142,
+      "w": 1440,
+      "h": 900,
+      "title": "Ombor",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Xarajatlar.dc.html": {
+      "x": 3040,
+      "y": 5142,
+      "w": 1440,
+      "h": 900,
+      "title": "Xarajatlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Xodimlar.dc.html": {
+      "x": 0,
+      "y": 6142,
+      "w": 1440,
+      "h": 900,
+      "title": "Xodimlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept",
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "D-Hisobotlar.dc.html": {
+      "x": 1520,
+      "y": 6142,
+      "w": 1440,
+      "h": 900,
+      "title": "Hisobotlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Sozlamalar.dc.html": {
+      "x": 3040,
+      "y": 6142,
+      "w": 1440,
+      "h": 900,
+      "title": "Sozlamalar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept",
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "D-Kirish.dc.html": {
+      "x": 0,
+      "y": 7322,
+      "w": 1440,
+      "h": 900,
+      "title": "Kirish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-KlinikaOchish.dc.html": {
+      "x": 1520,
+      "y": 7322,
+      "w": 1440,
+      "h": 900,
+      "title": "Klinika ochish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Litsenziya.dc.html": {
+      "x": 3040,
+      "y": 7322,
+      "w": 1440,
+      "h": 900,
+      "title": "Litsenziya",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-NavbatEkrani.dc.html": {
+      "x": 0,
+      "y": 8322,
+      "w": 1920,
+      "h": 1080,
+      "title": "Navbat ekrani (televizor)",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Bron.dc.html": {
+      "x": 0,
+      "y": 9682,
+      "w": 1440,
+      "h": 934,
+      "title": "Yozilish oynasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Palitra.dc.html": {
+      "x": 1520,
+      "y": 9682,
+      "w": 1440,
+      "h": 900,
+      "title": "D. Ranglar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Royxat.dc.html": {
+      "x": 8800,
+      "y": 130,
+      "w": 1440,
+      "h": 1607,
+      "title": "Ekranlar ro‘yxati",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Oynalar.dc.html": {
+      "x": 10320,
+      "y": 130,
+      "w": 1440,
+      "h": 1648,
+      "title": "Oynalar va menyu",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Boshqaruv.dc.html": {
+      "x": 8800,
+      "y": 2014,
+      "w": 680,
+      "h": 720,
+      "title": "01. Boshqaruv",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Bugun.dc.html": {
+      "x": 9560,
+      "y": 2014,
+      "w": 680,
+      "h": 721,
+      "title": "02. Bugun",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-MeningKunim.dc.html": {
+      "x": 10320,
+      "y": 2014,
+      "w": 680,
+      "h": 668,
+      "title": "03. Mening kunim",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Kalendar.dc.html": {
+      "x": 11080,
+      "y": 2014,
+      "w": 680,
+      "h": 721,
+      "title": "04. Kalendar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Bemorlar.dc.html": {
+      "x": 8800,
+      "y": 2815,
+      "w": 680,
+      "h": 720,
+      "title": "05. Bemorlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Karta.dc.html": {
+      "x": 9560,
+      "y": 2815,
+      "w": 680,
+      "h": 899,
+      "title": "06. Bemor kartasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Qabul.dc.html": {
+      "x": 10320,
+      "y": 2815,
+      "w": 680,
+      "h": 772,
+      "title": "07. Qabul",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Kassa.dc.html": {
+      "x": 11080,
+      "y": 2815,
+      "w": 680,
+      "h": 907,
+      "title": "08. Kassa",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Laboratoriya.dc.html": {
+      "x": 8800,
+      "y": 3888,
+      "w": 680,
+      "h": 742,
+      "title": "09. Laboratoriya",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Ombor.dc.html": {
+      "x": 9560,
+      "y": 3888,
+      "w": 680,
+      "h": 660,
+      "title": "10. Ombor",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Xarajatlar.dc.html": {
+      "x": 10320,
+      "y": 3888,
+      "w": 680,
+      "h": 665,
+      "title": "11. Xarajatlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Xodimlar.dc.html": {
+      "x": 11080,
+      "y": 3888,
+      "w": 680,
+      "h": 720,
+      "title": "12. Xodimlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Hisobotlar.dc.html": {
+      "x": 8800,
+      "y": 4650,
+      "w": 680,
+      "h": 721,
+      "title": "13. Hisobotlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Sozlamalar.dc.html": {
+      "x": 9560,
+      "y": 4650,
+      "w": 680,
+      "h": 721,
+      "title": "14. Sozlamalar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Kirish.dc.html": {
+      "x": 8800,
+      "y": 5631,
+      "w": 680,
+      "h": 643,
+      "title": "15. Kirish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-KlinikaOchish.dc.html": {
+      "x": 9560,
+      "y": 5631,
+      "w": 680,
+      "h": 599,
+      "title": "16. Klinika ochish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Litsenziya.dc.html": {
+      "x": 10320,
+      "y": 5631,
+      "w": 680,
+      "h": 578,
+      "title": "17. Litsenziya",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-NavbatEkrani.dc.html": {
+      "x": 11080,
+      "y": 5631,
+      "w": 680,
+      "h": 529,
+      "title": "18. Navbat ekrani",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Xabar.dc.html": {
+      "x": 4880,
+      "y": 250,
+      "w": 640,
+      "h": 426,
+      "title": "Bildirishnomalar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Joy.dc.html": {
+      "x": 5600,
+      "y": 250,
+      "w": 640,
+      "h": 306,
+      "title": "Filialni tanlash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Profil.dc.html": {
+      "x": 6320,
+      "y": 250,
+      "w": 640,
+      "h": 496,
+      "title": "Profil",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Parol.dc.html": {
+      "x": 7040,
+      "y": 250,
+      "w": 640,
+      "h": 495,
+      "title": "Parolni almashtirish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Taklif.dc.html": {
+      "x": 7760,
+      "y": 250,
+      "w": 640,
+      "h": 408,
+      "title": "Klinikaga taklif",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Vendorkod.dc.html": {
+      "x": 4880,
+      "y": 846,
+      "w": 640,
+      "h": 554,
+      "title": "Egasi parolini tiklash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Yozilish.dc.html": {
+      "x": 4880,
+      "y": 1680,
+      "w": 640,
+      "h": 858,
+      "title": "Yangi yozilish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Kochir.dc.html": {
+      "x": 5600,
+      "y": 1680,
+      "w": 640,
+      "h": 584,
+      "title": "Vaqtini ko‘chirish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Bekor.dc.html": {
+      "x": 6320,
+      "y": 1680,
+      "w": 640,
+      "h": 446,
+      "title": "Yozilishni bekor qilish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Ish.dc.html": {
+      "x": 7040,
+      "y": 1680,
+      "w": 640,
+      "h": 798,
+      "title": "Bu tashrifda nima qilinadi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Navbatsiz.dc.html": {
+      "x": 7760,
+      "y": 1680,
+      "w": 640,
+      "h": 733,
+      "title": "Yozilmasdan kelgan bemor",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Kelmadi.dc.html": {
+      "x": 4880,
+      "y": 2638,
+      "w": 640,
+      "h": 547,
+      "title": "Bemor kelmadi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Bemor.dc.html": {
+      "x": 5600,
+      "y": 2638,
+      "w": 640,
+      "h": 715,
+      "title": "Yangi bemor",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Malumot.dc.html": {
+      "x": 6320,
+      "y": 2638,
+      "w": 640,
+      "h": 1085,
+      "title": "Bemor ma’lumotlari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Excelol.dc.html": {
+      "x": 7040,
+      "y": 2638,
+      "w": 640,
+      "h": 360,
+      "title": "Bemorlarni Exceldan yuklash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Qongiroq.dc.html": {
+      "x": 7760,
+      "y": 2638,
+      "w": 640,
+      "h": 541,
+      "title": "Qo‘ng‘iroq natijasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Arxivl.dc.html": {
+      "x": 4880,
+      "y": 3823,
+      "w": 640,
+      "h": 450,
+      "title": "Arxivdagi bemorlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Yana.dc.html": {
+      "x": 5600,
+      "y": 3823,
+      "w": 640,
+      "h": 682,
+      "title": "Yana nima qilish mumkin",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Hujjat.dc.html": {
+      "x": 4880,
+      "y": 4785,
+      "w": 640,
+      "h": 1270,
+      "title": "Yangi hujjat",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Surat.dc.html": {
+      "x": 5600,
+      "y": 4785,
+      "w": 640,
+      "h": 503,
+      "title": "Surat qo‘shish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Koru.dc.html": {
+      "x": 6320,
+      "y": 4785,
+      "w": 640,
+      "h": 596,
+      "title": "Rentgen, 36-tish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tashrif.dc.html": {
+      "x": 7040,
+      "y": 4785,
+      "w": 640,
+      "h": 523,
+      "title": "Tashrif, 10-dekabr",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Retsept.dc.html": {
+      "x": 7760,
+      "y": 4785,
+      "w": 640,
+      "h": 512,
+      "title": "Retsept",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Retseptk.dc.html": {
+      "x": 4880,
+      "y": 6155,
+      "w": 640,
+      "h": 662,
+      "title": "Retsept, 24-dekabr 2026",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Sana.dc.html": {
+      "x": 5600,
+      "y": 6155,
+      "w": 640,
+      "h": 906,
+      "title": "Keyingi tashrif",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Labish.dc.html": {
+      "x": 6320,
+      "y": 6155,
+      "w": 640,
+      "h": 965,
+      "title": "Laboratoriyaga buyurtma",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Labyoz.dc.html": {
+      "x": 7040,
+      "y": 6155,
+      "w": 640,
+      "h": 504,
+      "title": "Laboratoriyaga yozish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Qayta.dc.html": {
+      "x": 7760,
+      "y": 6155,
+      "w": 640,
+      "h": 645,
+      "title": "Qayta ishlashga yuborish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Shablon.dc.html": {
+      "x": 4880,
+      "y": 7220,
+      "w": 640,
+      "h": 428,
+      "title": "Tayyor matn",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tuzat.dc.html": {
+      "x": 6320,
+      "y": 7220,
+      "w": 640,
+      "h": 553,
+      "title": "Imzolangan yozuvga qo‘shimcha",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Reja.dc.html": {
+      "x": 4880,
+      "y": 8053,
+      "w": 640,
+      "h": 913,
+      "title": "Yangi davolash rejasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Smeta.dc.html": {
+      "x": 5600,
+      "y": 8053,
+      "w": 640,
+      "h": 664,
+      "title": "Narx hisobi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Bosqich.dc.html": {
+      "x": 6320,
+      "y": 8053,
+      "w": 640,
+      "h": 604,
+      "title": "Bosqichni yakunlash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tish.dc.html": {
+      "x": 7040,
+      "y": 8053,
+      "w": 640,
+      "h": 1256,
+      "title": "Tishlar tarixi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tishh.dc.html": {
+      "x": 7760,
+      "y": 8053,
+      "w": 640,
+      "h": 447,
+      "title": "36-tish holati",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Anketa.dc.html": {
+      "x": 4880,
+      "y": 9409,
+      "w": 640,
+      "h": 655,
+      "title": "Sog‘liq anketasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Oila.dc.html": {
+      "x": 5600,
+      "y": 9409,
+      "w": 640,
+      "h": 567,
+      "title": "Oila va doimiy chegirma",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tg.dc.html": {
+      "x": 6320,
+      "y": 9409,
+      "w": 640,
+      "h": 379,
+      "title": "Bemorni Telegramga ulash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Chaqir.dc.html": {
+      "x": 7040,
+      "y": 9409,
+      "w": 640,
+      "h": 535,
+      "title": "Qayta chaqirish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Rasmb.dc.html": {
+      "x": 7760,
+      "y": 9409,
+      "w": 640,
+      "h": 350,
+      "title": "Bemor rasmi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Arxiv.dc.html": {
+      "x": 4880,
+      "y": 10164,
+      "w": 640,
+      "h": 417,
+      "title": "Bemorni arxivga olish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Chegirma.dc.html": {
+      "x": 4880,
+      "y": 11164,
+      "w": 640,
+      "h": 547,
+      "title": "Chegirma",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Qaytar.dc.html": {
+      "x": 5600,
+      "y": 11164,
+      "w": 640,
+      "h": 640,
+      "title": "Pulni qaytarish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Chek.dc.html": {
+      "x": 6320,
+      "y": 11164,
+      "w": 640,
+      "h": 505,
+      "title": "Chek",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Kassa.dc.html": {
+      "x": 7040,
+      "y": 11164,
+      "w": 640,
+      "h": 412,
+      "title": "Kassani yopish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Mahsulot.dc.html": {
+      "x": 7760,
+      "y": 11164,
+      "w": 640,
+      "h": 675,
+      "title": "Yangi mahsulot",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Xarajat.dc.html": {
+      "x": 4880,
+      "y": 11939,
+      "w": 640,
+      "h": 827,
+      "title": "Xarajat",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Haq.dc.html": {
+      "x": 5600,
+      "y": 11939,
+      "w": 640,
+      "h": 575,
+      "title": "Ish haqi berish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Oy.dc.html": {
+      "x": 6320,
+      "y": 11939,
+      "w": 640,
+      "h": 395,
+      "title": "Oyni yopish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Aralash.dc.html": {
+      "x": 7040,
+      "y": 11939,
+      "w": 640,
+      "h": 551,
+      "title": "Bo‘lib to‘lash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Avans.dc.html": {
+      "x": 7760,
+      "y": 11939,
+      "w": 640,
+      "h": 809,
+      "title": "Oldindan to‘lov",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Erkin.dc.html": {
+      "x": 4880,
+      "y": 12866,
+      "w": 640,
+      "h": 863,
+      "title": "Boshqa to‘lov",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Chekrasm.dc.html": {
+      "x": 5600,
+      "y": 12866,
+      "w": 640,
+      "h": 461,
+      "title": "To‘lov rasmi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Labhisob.dc.html": {
+      "x": 6320,
+      "y": 12866,
+      "w": 640,
+      "h": 588,
+      "title": "Laboratoriya bilan hisob",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Labnarx.dc.html": {
+      "x": 7040,
+      "y": 12866,
+      "w": 640,
+      "h": 675,
+      "title": "Laboratoriya narxlari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Partiya.dc.html": {
+      "x": 7760,
+      "y": 12866,
+      "w": 640,
+      "h": 464,
+      "title": "Partiyalar va muddati",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Chiqim.dc.html": {
+      "x": 4880,
+      "y": 13809,
+      "w": 640,
+      "h": 487,
+      "title": "Hisobdan chiqarish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Sanoq.dc.html": {
+      "x": 5600,
+      "y": 13809,
+      "w": 640,
+      "h": 533,
+      "title": "Omborni sanash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Sarf.dc.html": {
+      "x": 6320,
+      "y": 13809,
+      "w": 640,
+      "h": 577,
+      "title": "Muolajaga ketadigan mahsulotlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Mukofot.dc.html": {
+      "x": 7040,
+      "y": 13809,
+      "w": 640,
+      "h": 579,
+      "title": "Mukofot yoki jarima",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Doimiy.dc.html": {
+      "x": 7760,
+      "y": 13809,
+      "w": 640,
+      "h": 495,
+      "title": "Har oy takrorlanadigan xarajat",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Xodim.dc.html": {
+      "x": 4880,
+      "y": 14668,
+      "w": 640,
+      "h": 723,
+      "title": "Yangi xodim",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Huquq.dc.html": {
+      "x": 5600,
+      "y": 14668,
+      "w": 640,
+      "h": 557,
+      "title": "Nimalarni ko‘ra oladi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept",
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-Parolt.dc.html": {
+      "x": 6320,
+      "y": 14668,
+      "w": 640,
+      "h": 328,
+      "title": "Parolni tiklash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Boshat.dc.html": {
+      "x": 7040,
+      "y": 14668,
+      "w": 640,
+      "h": 487,
+      "title": "Ishdan bo‘shatish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Excel.dc.html": {
+      "x": 7760,
+      "y": 14668,
+      "w": 640,
+      "h": 357,
+      "title": "Excelga chiqarish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Bir.dc.html": {
+      "x": 4880,
+      "y": 15491,
+      "w": 640,
+      "h": 484,
+      "title": "1C uchun fayl",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Davr.dc.html": {
+      "x": 5600,
+      "y": 15491,
+      "w": 640,
+      "h": 403,
+      "title": "Boshqa davr",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Xizmat.dc.html": {
+      "x": 6320,
+      "y": 15491,
+      "w": 640,
+      "h": 579,
+      "title": "Yangi xizmat",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Labyangi.dc.html": {
+      "x": 7040,
+      "y": 15491,
+      "w": 640,
+      "h": 462,
+      "title": "Laboratoriya qo‘shish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Sms.dc.html": {
+      "x": 7760,
+      "y": 15491,
+      "w": 640,
+      "h": 533,
+      "title": "SMS ulash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept",
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-Telegram.dc.html": {
+      "x": 4880,
+      "y": 16170,
+      "w": 640,
+      "h": 386,
+      "title": "Telegram botni ulash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept",
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-Filial.dc.html": {
+      "x": 5600,
+      "y": 16170,
+      "w": 640,
+      "h": 675,
+      "title": "Yangi filial",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Namuna.dc.html": {
+      "x": 6320,
+      "y": 16170,
+      "w": 640,
+      "h": 1256,
+      "title": "Hujjat namunasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tikla.dc.html": {
+      "x": 7040,
+      "y": 16170,
+      "w": 640,
+      "h": 478,
+      "title": "Nusxadan tiklash",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Soat.dc.html": {
+      "x": 4880,
+      "y": 17706,
+      "w": 640,
+      "h": 723,
+      "title": "Ish soati",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tatil.dc.html": {
+      "x": 5600,
+      "y": 17706,
+      "w": 640,
+      "h": 641,
+      "title": "Ta’til yoki dam olish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Lavozim.dc.html": {
+      "x": 6320,
+      "y": 17706,
+      "w": 640,
+      "h": 645,
+      "title": "Yangi lavozim",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept",
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-Klinika.dc.html": {
+      "x": 7040,
+      "y": 17706,
+      "w": 640,
+      "h": 929,
+      "title": "Klinika ma’lumotlari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Toifa.dc.html": {
+      "x": 7760,
+      "y": 17706,
+      "w": 640,
+      "h": 518,
+      "title": "Xizmat toifalari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Filialnarx.dc.html": {
+      "x": 4880,
+      "y": 18735,
+      "w": 640,
+      "h": 538,
+      "title": "Filial narxi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Xabarmatn.dc.html": {
+      "x": 5600,
+      "y": 18735,
+      "w": 640,
+      "h": 781,
+      "title": "Eslatma matni va vaqti",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept",
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-Qoida.dc.html": {
+      "x": 6320,
+      "y": 18735,
+      "w": 640,
+      "h": 483,
+      "title": "Yozilish qoidalari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Kassaq.dc.html": {
+      "x": 7040,
+      "y": 18735,
+      "w": 640,
+      "h": 483,
+      "title": "Kassa qoidalari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Zaxira.dc.html": {
+      "x": 5600,
+      "y": 19552,
+      "w": 640,
+      "h": 538,
+      "title": "Zaxira nusxa",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Jurnal.dc.html": {
+      "x": 6320,
+      "y": 19552,
+      "w": 640,
+      "h": 578,
+      "title": "Kim nima qildi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Litsenziya.dc.html": {
+      "x": 7040,
+      "y": 19552,
+      "w": 640,
+      "h": 408,
+      "title": "Dastur litsenziyasi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Egasi.dc.html": {
+      "x": 7760,
+      "y": 19552,
+      "w": 640,
+      "h": 549,
+      "title": "Klinikani boshqa egaga berish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "Belgi.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 120,
+      "h": 120,
+      "title": "Belgi",
+      "page": "components"
+    },
+    "Tugma.dc.html": {
+      "x": 200,
+      "y": 0,
+      "w": 320,
+      "h": 120,
+      "title": "Tugma",
+      "page": "components"
+    },
+    "BoshHolat.dc.html": {
+      "x": 600,
+      "y": 0,
+      "w": 420,
+      "h": 240,
+      "title": "Bo‘sh, yuklanmoqda, xato",
+      "page": "components"
+    },
+    "TishYoy.dc.html": {
+      "x": 1100,
+      "y": 0,
+      "w": 480,
+      "h": 720,
+      "title": "Tishlar, og‘iz ko‘rinishi",
+      "page": "components"
+    },
+    "TishIzoh.dc.html": {
+      "x": 1660,
+      "y": 0,
+      "w": 640,
+      "h": 80,
+      "title": "Tish ranglari izohi",
+      "page": "components"
+    },
+    "Narx.dc.html": {
+      "x": 2380,
+      "y": 0,
+      "w": 200,
+      "h": 60,
+      "title": "Narx",
+      "page": "components"
+    },
+    "Qidiruv.dc.html": {
+      "x": 2660,
+      "y": 0,
+      "w": 460,
+      "h": 100,
+      "title": "Qidiruv maydoni",
+      "page": "components"
+    },
+    "Usul.dc.html": {
+      "x": 3200,
+      "y": 0,
+      "w": 260,
+      "h": 160,
+      "title": "To‘lov usuli",
+      "page": "components"
+    },
+    "DMenyu.dc.html": {
+      "x": 3540,
+      "y": 0,
+      "w": 224,
+      "h": 900,
+      "title": "D: yon menyu",
+      "page": "components"
+    },
+    "DTepa.dc.html": {
+      "x": 3844,
+      "y": 0,
+      "w": 1216,
+      "h": 64,
+      "title": "D: yuqori qator",
+      "page": "components"
+    },
+    "DAvatar.dc.html": {
+      "x": 5140,
+      "y": 0,
+      "w": 80,
+      "h": 80,
+      "title": "D: bosh harflar",
+      "page": "components"
+    },
+    "DHolat.dc.html": {
+      "x": 5300,
+      "y": 0,
+      "w": 200,
+      "h": 60,
+      "title": "D: holat",
+      "page": "components"
+    },
+    "DMaydon.dc.html": {
+      "x": 5580,
+      "y": 0,
+      "w": 260,
+      "h": 90,
+      "title": "D: tanlash maydoni",
+      "page": "components"
+    },
+    "DVaqt.dc.html": {
+      "x": 5920,
+      "y": 0,
+      "w": 260,
+      "h": 70,
+      "title": "D: oldingi va keyingi davr",
+      "page": "components"
+    },
+    "DTanlash.dc.html": {
+      "x": 6260,
+      "y": 0,
+      "w": 420,
+      "h": 70,
+      "title": "D: bo‘lim tanlash",
+      "page": "components"
+    },
+    "DKpi.dc.html": {
+      "x": 6760,
+      "y": 0,
+      "w": 300,
+      "h": 140,
+      "title": "D: ko‘rsatkich",
+      "page": "components"
+    },
+    "DTushum.dc.html": {
+      "x": 7140,
+      "y": 0,
+      "w": 760,
+      "h": 300,
+      "title": "D: tushum grafigi",
+      "page": "components"
+    },
+    "DEslatma.dc.html": {
+      "x": 7980,
+      "y": 0,
+      "w": 328,
+      "h": 80,
+      "title": "D: e’tibor kerak",
+      "page": "components"
+    },
+    "DBand.dc.html": {
+      "x": 8388,
+      "y": 0,
+      "w": 328,
+      "h": 70,
+      "title": "D: shifokor bandligi",
+      "page": "components"
+    },
+    "DJadval.dc.html": {
+      "x": 8796,
+      "y": 0,
+      "w": 900,
+      "h": 300,
+      "title": "D: jadval",
+      "page": "components"
+    },
+    "DOy.dc.html": {
+      "x": 9776,
+      "y": 0,
+      "w": 256,
+      "h": 290,
+      "title": "D: oy kalendari",
+      "page": "components"
+    },
+    "DKun.dc.html": {
+      "x": 10112,
+      "y": 0,
+      "w": 900,
+      "h": 780,
+      "title": "D: kun jadvali",
+      "page": "components"
+    },
+    "DKalendar.dc.html": {
+      "x": 11092,
+      "y": 0,
+      "w": 1168,
+      "h": 820,
+      "title": "D: kalendar",
+      "page": "components"
+    },
+    "DTish.dc.html": {
+      "x": 12340,
+      "y": 0,
+      "w": 900,
+      "h": 480,
+      "title": "D: tish kartasi, uch tomondan",
+      "page": "components"
+    },
+    "DMuolaja.dc.html": {
+      "x": 13320,
+      "y": 0,
+      "w": 300,
+      "h": 60,
+      "title": "D: muolaja tanlash",
+      "page": "components"
+    },
+    "DRang.dc.html": {
+      "x": 13700,
+      "y": 0,
+      "w": 420,
+      "h": 80,
+      "title": "D: rang va vazifasi",
+      "page": "components"
+    },
+    "DPasport.dc.html": {
+      "x": 14200,
+      "y": 0,
+      "w": 680,
+      "h": 640,
+      "title": "D: ekran pasporti",
+      "page": "components"
+    },
+    "DSatr.dc.html": {
+      "x": 14960,
+      "y": 0,
+      "w": 328,
+      "h": 60,
+      "title": "D: nom va qiymat",
+      "page": "components"
+    },
+    "DKirit.dc.html": {
+      "x": 15368,
+      "y": 0,
+      "w": 360,
+      "h": 100,
+      "title": "D: yozish maydoni",
+      "page": "components"
+    },
+    "DRoyxat.dc.html": {
+      "x": 15808,
+      "y": 0,
+      "w": 560,
+      "h": 200,
+      "title": "D: ro‘yxat",
+      "page": "components"
+    },
+    "DBajar.dc.html": {
+      "x": 16448,
+      "y": 0,
+      "w": 460,
+      "h": 70,
+      "title": "D: bajarildi belgisi",
+      "page": "components"
+    },
+    "DTashxis.dc.html": {
+      "x": 16988,
+      "y": 0,
+      "w": 460,
+      "h": 260,
+      "title": "D: tashxis qidirish",
+      "page": "components"
+    },
+    "DHafta.dc.html": {
+      "x": 17528,
+      "y": 0,
+      "w": 900,
+      "h": 260,
+      "title": "D: hafta jadvali",
+      "page": "components"
+    },
+    "DUstun.dc.html": {
+      "x": 18508,
+      "y": 0,
+      "w": 760,
+      "h": 280,
+      "title": "D: ustunli grafik",
+      "page": "components"
+    },
+    "DOchiq.dc.html": {
+      "x": 19348,
+      "y": 0,
+      "w": 560,
+      "h": 80,
+      "title": "D: yoqish-o‘chirish",
+      "page": "components"
+    },
+    "DSavol.dc.html": {
+      "x": 19988,
+      "y": 0,
+      "w": 300,
+      "h": 70,
+      "title": "D: bo‘lim bandi",
+      "page": "components"
+    },
+    "DLogo.dc.html": {
+      "x": 20368,
+      "y": 0,
+      "w": 240,
+      "h": 70,
+      "title": "D: logotip",
+      "page": "components"
+    },
+    "DBemorlar.dc.html": {
+      "x": 20688,
+      "y": 0,
+      "w": 900,
+      "h": 360,
+      "title": "D: bemorlar ro‘yxati",
+      "page": "components"
+    },
+    "DSarlavha.dc.html": {
+      "x": 21668,
+      "y": 0,
+      "w": 460,
+      "h": 110,
+      "title": "D: sarlavha",
+      "page": "components"
+    },
+    "DXabar.dc.html": {
+      "x": 22208,
+      "y": 0,
+      "w": 460,
+      "h": 90,
+      "title": "D: xabar va izoh",
+      "page": "components"
+    },
+    "DShaxs.dc.html": {
+      "x": 22748,
+      "y": 0,
+      "w": 460,
+      "h": 90,
+      "title": "D: bemor ismi va rasmi",
+      "page": "components"
+    },
+    "DAllergiya.dc.html": {
+      "x": 23288,
+      "y": 0,
+      "w": 320,
+      "h": 80,
+      "title": "D: allergiya ogohlantirishi",
+      "page": "components"
+    },
+    "DKeyingi.dc.html": {
+      "x": 23688,
+      "y": 0,
+      "w": 640,
+      "h": 220,
+      "title": "D: keyingi bemor",
+      "page": "components"
+    },
+    "DQiymat.dc.html": {
+      "x": 24408,
+      "y": 0,
+      "w": 240,
+      "h": 80,
+      "title": "D: kichik nom va qiymat",
+      "page": "components"
+    },
+    "DJami.dc.html": {
+      "x": 24728,
+      "y": 0,
+      "w": 460,
+      "h": 80,
+      "title": "D: jami narx",
+      "page": "components"
+    },
+    "DYigindi.dc.html": {
+      "x": 25268,
+      "y": 0,
+      "w": 640,
+      "h": 100,
+      "title": "D: kunlik tushum",
+      "page": "components"
+    },
+    "DNatija.dc.html": {
+      "x": 25988,
+      "y": 0,
+      "w": 460,
+      "h": 100,
+      "title": "D: hisobot natijasi",
+      "page": "components"
+    },
+    "DIshlar.dc.html": {
+      "x": 26528,
+      "y": 0,
+      "w": 560,
+      "h": 200,
+      "title": "D: tashrifda qilinadigan ishlar",
+      "page": "components"
+    },
+    "DHavola.dc.html": {
+      "x": 27168,
+      "y": 0,
+      "w": 360,
+      "h": 70,
+      "title": "D: havola",
+      "page": "components"
+    },
+    "DTanlov.dc.html": {
+      "x": 27608,
+      "y": 0,
+      "w": 460,
+      "h": 120,
+      "title": "D: tanlash tugmalari",
+      "page": "components"
+    },
+    "DFayl.dc.html": {
+      "x": 28148,
+      "y": 0,
+      "w": 460,
+      "h": 130,
+      "title": "D: fayl yoki imzo joyi",
+      "page": "components"
+    },
+    "DRasm.dc.html": {
+      "x": 28688,
+      "y": 0,
+      "w": 520,
+      "h": 320,
+      "title": "D: bemor rasmini olish",
+      "page": "components"
+    },
+    "DRetsept.dc.html": {
+      "x": 29288,
+      "y": 0,
+      "w": 520,
+      "h": 520,
+      "title": "D: retsept varag‘i",
+      "page": "components"
+    },
+    "DTayyor.dc.html": {
+      "x": 29888,
+      "y": 0,
+      "w": 460,
+      "h": 220,
+      "title": "D: ish bajarildi",
+      "page": "components"
+    },
+    "DNavbat.dc.html": {
+      "x": 30428,
+      "y": 0,
+      "w": 900,
+      "h": 520,
+      "title": "D: televizordagi raqam",
+      "page": "components"
+    },
+    "DNavbatRoyxat.dc.html": {
+      "x": 31408,
+      "y": 0,
+      "w": 420,
+      "h": 520,
+      "title": "D: televizordagi keyingilar",
+      "page": "components"
+    },
+    "DOyna.dc.html": {
+      "x": 31908,
+      "y": 0,
+      "w": 640,
+      "h": 620,
+      "title": "D: ustida ochiladigan oyna",
+      "page": "components"
+    },
+    "D-Tolovlar.dc.html": {
+      "x": 3040,
+      "y": 2552,
+      "w": 1440,
+      "h": 1180,
+      "title": "To‘lovlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Hamshira.dc.html": {
+      "x": 0,
+      "y": 10950,
+      "w": 1440,
+      "h": 900,
+      "title": "Tayyorgarlik (hamshira)",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Buxgalter.dc.html": {
+      "x": 1520,
+      "y": 10950,
+      "w": 1440,
+      "h": 960,
+      "title": "Pul (buxgalter)",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Texnik.dc.html": {
+      "x": 3040,
+      "y": 10950,
+      "w": 1440,
+      "h": 900,
+      "title": "Buyurtmalar (texnik)",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Rejalar.dc.html": {
+      "x": 0,
+      "y": 11990,
+      "w": 1440,
+      "h": 900,
+      "title": "Rejalar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Retseptlar.dc.html": {
+      "x": 1520,
+      "y": 11990,
+      "w": 1440,
+      "h": 900,
+      "title": "Retseptlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Ruxsat.dc.html": {
+      "x": 3040,
+      "y": 11990,
+      "w": 1440,
+      "h": 900,
+      "title": "Ruxsat yo‘q",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Server.dc.html": {
+      "x": 0,
+      "y": 12970,
+      "w": 1440,
+      "h": 900,
+      "title": "Asosiy kompyuter topilmadi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Tolovlar.dc.html": {
+      "x": 8800,
+      "y": 6514,
+      "w": 680,
+      "h": 586,
+      "title": "19. To‘lovlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Rejalar.dc.html": {
+      "x": 9560,
+      "y": 6514,
+      "w": 680,
+      "h": 607,
+      "title": "20. Rejalar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Retseptlar.dc.html": {
+      "x": 10320,
+      "y": 6514,
+      "w": 680,
+      "h": 525,
+      "title": "21. Retseptlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Hamshira.dc.html": {
+      "x": 11080,
+      "y": 6514,
+      "w": 680,
+      "h": 607,
+      "title": "22. Tayyorgarlik",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Buxgalter.dc.html": {
+      "x": 8800,
+      "y": 7201,
+      "w": 680,
+      "h": 668,
+      "title": "23. Pul",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Texnik.dc.html": {
+      "x": 9560,
+      "y": 7201,
+      "w": 680,
+      "h": 547,
+      "title": "24. Buyurtmalar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Server.dc.html": {
+      "x": 10320,
+      "y": 7201,
+      "w": 680,
+      "h": 525,
+      "title": "25. Asosiy kompyuter topilmadi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "P-Ruxsat.dc.html": {
+      "x": 11080,
+      "y": 7201,
+      "w": 680,
+      "h": 525,
+      "title": "26. Ruxsat yo‘q",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Kutish.dc.html": {
+      "x": 4880,
+      "y": 20346,
+      "w": 640,
+      "h": 775,
+      "title": "Kutish ro‘yxati",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Versiya.dc.html": {
+      "x": 5600,
+      "y": 20346,
+      "w": 640,
+      "h": 675,
+      "title": "Yozuv o‘zgarishlari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "O-Tolov.dc.html": {
+      "x": 6320,
+      "y": 20346,
+      "w": 640,
+      "h": 592,
+      "title": "To‘lov",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "DQaytar.dc.html": {
+      "x": 32628,
+      "y": 0,
+      "w": 480,
+      "h": 80,
+      "title": "D: qaytarish xabari",
+      "page": "components"
+    },
+    "DKutish.dc.html": {
+      "x": 33188,
+      "y": 0,
+      "w": 256,
+      "h": 420,
+      "title": "D: kutish ro‘yxati",
+      "page": "components"
+    },
+    "D-Bugun-v1.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Bugun 1. Chinni: oq menyu, yumshoq soya",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Bugun-v2.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Bugun 2. Aniq: rangli menyu, tiniq chiziq",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Bugun-v3.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Bugun 3. Yalpiz: yashil, yumaloq",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Boshqaruv-v1.dc.html": {
+      "x": 0,
+      "y": 1000,
+      "w": 1440,
+      "h": 900,
+      "title": "Boshqaruv 1. Chinni: oq menyu, yumshoq soya",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Boshqaruv-v2.dc.html": {
+      "x": 1520,
+      "y": 1000,
+      "w": 1440,
+      "h": 900,
+      "title": "Boshqaruv 2. Aniq: rangli menyu, tiniq chiziq",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Boshqaruv-v3.dc.html": {
+      "x": 3040,
+      "y": 1000,
+      "w": 1440,
+      "h": 900,
+      "title": "Boshqaruv 3. Yalpiz: yashil, yumaloq",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Karta-v1.dc.html": {
+      "x": 0,
+      "y": 2000,
+      "w": 1440,
+      "h": 1262,
+      "title": "Bemor kartasi 1. Chinni: oq menyu, yumshoq soya",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Karta-v2.dc.html": {
+      "x": 1520,
+      "y": 2000,
+      "w": 1440,
+      "h": 1262,
+      "title": "Bemor kartasi 2. Aniq: rangli menyu, tiniq chiziq",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Karta-v3.dc.html": {
+      "x": 3040,
+      "y": 2000,
+      "w": 1440,
+      "h": 1262,
+      "title": "Bemor kartasi 3. Yalpiz: yashil, yumaloq",
+      "page": "variants-D-Bugun",
+      "is_interactive": true,
+      "links": [
+        "task:ui-yangi-konsept"
+      ]
+    },
+    "D-Bugun-v4.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 768,
+      "title": "Bugun: 1-variant, pastki panel",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "D-Qabul-v1.dc.html": {
+      "x": 1104,
+      "y": 0,
+      "w": 1024,
+      "h": 768,
+      "title": "Qabul: 1-variant, pastki panel",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "D-Kassa-v1.dc.html": {
+      "x": 2208,
+      "y": 0,
+      "w": 1024,
+      "h": 768,
+      "title": "Kassa: 1-variant, pastki panel",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "D-Bugun-v5.dc.html": {
+      "x": 0,
+      "y": 1240,
+      "w": 1024,
+      "h": 768,
+      "title": "Bugun: 2-variant, ikki panel",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "D-Qabul-v2.dc.html": {
+      "x": 1104,
+      "y": 1240,
+      "w": 1024,
+      "h": 768,
+      "title": "Qabul: 2-variant, ikki panel",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "D-Kassa-v2.dc.html": {
+      "x": 2208,
+      "y": 1240,
+      "w": 1024,
+      "h": 768,
+      "title": "Kassa: 2-variant, ikki panel",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "DBolak.dc.html": {
+      "x": 33524,
+      "y": 0,
+      "w": 360,
+      "h": 64,
+      "title": "DBolak",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "DQator.dc.html": {
+      "x": 33964,
+      "y": 0,
+      "w": 360,
+      "h": 80,
+      "title": "DQator",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "DKatak.dc.html": {
+      "x": 34404,
+      "y": 0,
+      "w": 360,
+      "h": 96,
+      "title": "DKatak",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "DRaqam.dc.html": {
+      "x": 34844,
+      "y": 0,
+      "w": 360,
+      "h": 260,
+      "title": "DRaqam",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "D-Bugun-v6.dc.html": {
+      "x": 0,
+      "y": 2480,
+      "w": 1024,
+      "h": 768,
+      "title": "Bugun: 3-variant, xonalar",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "D-Bugun-v7.dc.html": {
+      "x": 1104,
+      "y": 2480,
+      "w": 1024,
+      "h": 768,
+      "title": "Bugun: 4-variant, kun lentasi",
+      "page": "variants-planshet",
+      "is_interactive": true,
+      "links": [
+        "task:ui-planshet-touch"
+      ]
+    },
+    "DTishShakl.dc.html": {
+      "x": 35284,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Tish shakli",
+      "page": "components"
+    },
+    "DSensorMenyu.dc.html": {
+      "x": 35724,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Sensorli menyu",
+      "page": "components"
+    },
+    "DXona.dc.html": {
+      "x": 36164,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Davolash xonasi",
+      "page": "components"
+    },
+    "DChipta.dc.html": {
+      "x": 36604,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Bemor chiptasi",
+      "page": "components"
+    },
+    "DLentaBlok.dc.html": {
+      "x": 37044,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Lentadagi qabul",
+      "page": "components"
+    },
+    "DQaytarish.dc.html": {
+      "x": 37484,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Qaytarish xabari",
+      "page": "components"
+    },
+    "DIkonTugma.dc.html": {
+      "x": 37924,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Belgili tugma",
+      "page": "components"
+    },
+    "DVazifa.dc.html": {
+      "x": 38364,
+      "y": 0,
+      "w": 360,
+      "h": 360,
+      "title": "Qo‘shimcha ish",
+      "page": "components"
+    },
+    "D-Xabarlar.dc.html": {
+      "x": 1520,
+      "y": 12970,
+      "w": 1440,
+      "h": 1060,
+      "title": "Telegram va SMS",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "D-Lavozimlar.dc.html": {
+      "x": 3040,
+      "y": 12970,
+      "w": 1440,
+      "h": 1400,
+      "title": "Lavozimlar va ruxsatlar",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-Sinov.dc.html": {
+      "x": 7040,
+      "y": 20346,
+      "w": 640,
+      "h": 450,
+      "title": "Sinov xabari",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-Uzish.dc.html": {
+      "x": 7760,
+      "y": 20346,
+      "w": 640,
+      "h": 339,
+      "title": "Telegramni uzish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-XabarTarix.dc.html": {
+      "x": 4880,
+      "y": 21201,
+      "w": 640,
+      "h": 646,
+      "title": "Xabarlar tarixi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "O-LavozimOchir.dc.html": {
+      "x": 5600,
+      "y": 21201,
+      "w": 640,
+      "h": 562,
+      "title": "Lavozimni o‘chirish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-xabar-rollar"
+      ]
+    },
+    "DDaraja.dc.html": {
+      "x": 38804,
+      "y": 0,
+      "w": 420,
+      "h": 120,
+      "title": "Ruxsat darajasi",
+      "page": "components"
+    },
+    "D-Bot.dc.html": {
+      "x": 0,
+      "y": 14570,
+      "w": 480,
+      "h": 900,
+      "title": "Bemor boti (Telegram)",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-boshliqlar"
+      ]
+    },
+    "P-Bot.dc.html": {
+      "x": 8800,
+      "y": 7949,
+      "w": 680,
+      "h": 699,
+      "title": "27. Bemor boti",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-boshliqlar"
+      ]
+    },
+    "O-Ornat.dc.html": {
+      "x": 6320,
+      "y": 21201,
+      "w": 640,
+      "h": 488,
+      "title": "Ilovani o‘rnatish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-boshliqlar"
+      ]
+    },
+    "O-Labfayl.dc.html": {
+      "x": 7040,
+      "y": 21201,
+      "w": 640,
+      "h": 646,
+      "title": "Laboratoriya fayli",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-boshliqlar"
+      ]
+    },
+    "DBotXabar.dc.html": {
+      "x": 39304,
+      "y": 0,
+      "w": 460,
+      "h": 220,
+      "title": "D: bot xabari",
+      "page": "components"
+    },
+    "D-KassaKamera.dc.html": {
+      "x": 0,
+      "y": 3812,
+      "w": 1440,
+      "h": 1000,
+      "title": "Kassa: karta to‘lovida kamera",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-boshliqlar"
+      ]
+    },
+    "D-KassaSurat.dc.html": {
+      "x": 1520,
+      "y": 3812,
+      "w": 1440,
+      "h": 1000,
+      "title": "Kassa: chek surati olindi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-boshliqlar"
+      ]
+    },
+    "D-KassaKamerasiz.dc.html": {
+      "x": 3040,
+      "y": 3812,
+      "w": 1440,
+      "h": 1130,
+      "title": "Kassa: kamera topilmadi",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-boshliqlar"
+      ]
+    },
+    "O-Rad.dc.html": {
+      "x": 6320,
+      "y": 3823,
+      "w": 640,
+      "h": 526,
+      "title": "So‘rovni rad etish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-klinika-fikrlari"
+      ]
+    },
+    "O-Bajarilgan.dc.html": {
+      "x": 5600,
+      "y": 10164,
+      "w": 640,
+      "h": 720,
+      "title": "Bajarilgan ishni yozish",
+      "page": "saas",
+      "is_interactive": true,
+      "links": [
+        "task:ui-klinika-fikrlari"
+      ]
+    },
+    "DVaraq.dc.html": {
+      "x": 39844,
+      "y": 0,
+      "w": 520,
+      "h": 520,
+      "title": "D: hujjat varag‘i",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-klinika-fikrlari"
+      ]
+    }
+  },
+  "order": [
+    "D-Boshqaruv.dc.html",
+    "D-Bugun.dc.html",
+    "D-MeningKunim.dc.html",
+    "D-Kalendar.dc.html",
+    "D-Bemorlar.dc.html",
+    "D-Karta.dc.html",
+    "D-Qabul.dc.html",
+    "D-Kassa.dc.html",
+    "D-KassaKamera.dc.html",
+    "D-KassaSurat.dc.html",
+    "D-KassaKamerasiz.dc.html",
+    "D-Laboratoriya.dc.html",
+    "D-Ombor.dc.html",
+    "D-Xarajatlar.dc.html",
+    "D-Xodimlar.dc.html",
+    "D-Hisobotlar.dc.html",
+    "D-Sozlamalar.dc.html",
+    "D-Kirish.dc.html",
+    "D-KlinikaOchish.dc.html",
+    "D-Litsenziya.dc.html",
+    "D-NavbatEkrani.dc.html",
+    "D-Bron.dc.html",
+    "D-Palitra.dc.html",
+    "P-Royxat.dc.html",
+    "P-Oynalar.dc.html",
+    "P-Boshqaruv.dc.html",
+    "P-Bugun.dc.html",
+    "P-MeningKunim.dc.html",
+    "P-Kalendar.dc.html",
+    "P-Bemorlar.dc.html",
+    "P-Karta.dc.html",
+    "P-Qabul.dc.html",
+    "P-Kassa.dc.html",
+    "P-Laboratoriya.dc.html",
+    "P-Ombor.dc.html",
+    "P-Xarajatlar.dc.html",
+    "P-Xodimlar.dc.html",
+    "P-Hisobotlar.dc.html",
+    "P-Sozlamalar.dc.html",
+    "P-Kirish.dc.html",
+    "P-KlinikaOchish.dc.html",
+    "P-Litsenziya.dc.html",
+    "P-NavbatEkrani.dc.html",
+    "O-Xabar.dc.html",
+    "O-Joy.dc.html",
+    "O-Profil.dc.html",
+    "O-Parol.dc.html",
+    "O-Taklif.dc.html",
+    "O-Vendorkod.dc.html",
+    "O-Yozilish.dc.html",
+    "O-Kochir.dc.html",
+    "O-Bekor.dc.html",
+    "O-Ish.dc.html",
+    "O-Navbatsiz.dc.html",
+    "O-Kelmadi.dc.html",
+    "O-Bemor.dc.html",
+    "O-Malumot.dc.html",
+    "O-Excelol.dc.html",
+    "O-Qongiroq.dc.html",
+    "O-Arxivl.dc.html",
+    "O-Yana.dc.html",
+    "O-Hujjat.dc.html",
+    "O-Surat.dc.html",
+    "O-Koru.dc.html",
+    "O-Tashrif.dc.html",
+    "O-Retsept.dc.html",
+    "O-Retseptk.dc.html",
+    "O-Sana.dc.html",
+    "O-Labish.dc.html",
+    "O-Labyoz.dc.html",
+    "O-Qayta.dc.html",
+    "O-Shablon.dc.html",
+    "O-Tuzat.dc.html",
+    "O-Reja.dc.html",
+    "O-Smeta.dc.html",
+    "O-Bosqich.dc.html",
+    "O-Tish.dc.html",
+    "O-Tishh.dc.html",
+    "O-Anketa.dc.html",
+    "O-Oila.dc.html",
+    "O-Tg.dc.html",
+    "O-Chaqir.dc.html",
+    "O-Rasmb.dc.html",
+    "O-Arxiv.dc.html",
+    "O-Chegirma.dc.html",
+    "O-Qaytar.dc.html",
+    "O-Chek.dc.html",
+    "O-Kassa.dc.html",
+    "O-Mahsulot.dc.html",
+    "O-Xarajat.dc.html",
+    "O-Haq.dc.html",
+    "O-Oy.dc.html",
+    "O-Aralash.dc.html",
+    "O-Avans.dc.html",
+    "O-Erkin.dc.html",
+    "O-Chekrasm.dc.html",
+    "O-Labhisob.dc.html",
+    "O-Labnarx.dc.html",
+    "O-Partiya.dc.html",
+    "O-Chiqim.dc.html",
+    "O-Sanoq.dc.html",
+    "O-Sarf.dc.html",
+    "O-Mukofot.dc.html",
+    "O-Doimiy.dc.html",
+    "O-Xodim.dc.html",
+    "O-Huquq.dc.html",
+    "O-Parolt.dc.html",
+    "O-Boshat.dc.html",
+    "O-Excel.dc.html",
+    "O-Bir.dc.html",
+    "O-Davr.dc.html",
+    "O-Xizmat.dc.html",
+    "O-Labyangi.dc.html",
+    "O-Sms.dc.html",
+    "O-Telegram.dc.html",
+    "O-Filial.dc.html",
+    "O-Namuna.dc.html",
+    "O-Tikla.dc.html",
+    "O-Soat.dc.html",
+    "O-Tatil.dc.html",
+    "O-Lavozim.dc.html",
+    "O-Klinika.dc.html",
+    "O-Toifa.dc.html",
+    "O-Filialnarx.dc.html",
+    "O-Xabarmatn.dc.html",
+    "O-Qoida.dc.html",
+    "O-Kassaq.dc.html",
+    "O-Zaxira.dc.html",
+    "O-Jurnal.dc.html",
+    "O-Litsenziya.dc.html",
+    "O-Egasi.dc.html",
+    "Belgi.dc.html",
+    "Tugma.dc.html",
+    "BoshHolat.dc.html",
+    "TishYoy.dc.html",
+    "TishIzoh.dc.html",
+    "Narx.dc.html",
+    "Qidiruv.dc.html",
+    "Usul.dc.html",
+    "DMenyu.dc.html",
+    "DTepa.dc.html",
+    "DAvatar.dc.html",
+    "DHolat.dc.html",
+    "DMaydon.dc.html",
+    "DVaqt.dc.html",
+    "DTanlash.dc.html",
+    "DKpi.dc.html",
+    "DTushum.dc.html",
+    "DEslatma.dc.html",
+    "DBand.dc.html",
+    "DJadval.dc.html",
+    "DOy.dc.html",
+    "DKun.dc.html",
+    "DKalendar.dc.html",
+    "DTish.dc.html",
+    "DMuolaja.dc.html",
+    "DRang.dc.html",
+    "DPasport.dc.html",
+    "DSatr.dc.html",
+    "DKirit.dc.html",
+    "DRoyxat.dc.html",
+    "DBajar.dc.html",
+    "DTashxis.dc.html",
+    "DHafta.dc.html",
+    "DUstun.dc.html",
+    "DOchiq.dc.html",
+    "DSavol.dc.html",
+    "DLogo.dc.html",
+    "DBemorlar.dc.html",
+    "DSarlavha.dc.html",
+    "DXabar.dc.html",
+    "DShaxs.dc.html",
+    "DAllergiya.dc.html",
+    "DKeyingi.dc.html",
+    "DQiymat.dc.html",
+    "DJami.dc.html",
+    "DYigindi.dc.html",
+    "DNatija.dc.html",
+    "DIshlar.dc.html",
+    "DHavola.dc.html",
+    "DTanlov.dc.html",
+    "DFayl.dc.html",
+    "DRasm.dc.html",
+    "DRetsept.dc.html",
+    "DTayyor.dc.html",
+    "DNavbat.dc.html",
+    "DNavbatRoyxat.dc.html",
+    "DOyna.dc.html",
+    "D-Tolovlar.dc.html",
+    "D-Hamshira.dc.html",
+    "D-Buxgalter.dc.html",
+    "D-Texnik.dc.html",
+    "D-Rejalar.dc.html",
+    "D-Retseptlar.dc.html",
+    "D-Ruxsat.dc.html",
+    "D-Server.dc.html",
+    "P-Tolovlar.dc.html",
+    "P-Rejalar.dc.html",
+    "P-Retseptlar.dc.html",
+    "P-Hamshira.dc.html",
+    "P-Buxgalter.dc.html",
+    "P-Texnik.dc.html",
+    "P-Server.dc.html",
+    "P-Ruxsat.dc.html",
+    "O-Kutish.dc.html",
+    "O-Versiya.dc.html",
+    "O-Tolov.dc.html",
+    "DQaytar.dc.html",
+    "DKutish.dc.html",
+    "D-Bugun-v1.dc.html",
+    "D-Bugun-v2.dc.html",
+    "D-Bugun-v3.dc.html",
+    "D-Boshqaruv-v1.dc.html",
+    "D-Boshqaruv-v2.dc.html",
+    "D-Boshqaruv-v3.dc.html",
+    "D-Karta-v1.dc.html",
+    "D-Karta-v2.dc.html",
+    "D-Karta-v3.dc.html",
+    "D-Bugun-v4.dc.html",
+    "D-Qabul-v1.dc.html",
+    "D-Kassa-v1.dc.html",
+    "D-Bugun-v5.dc.html",
+    "D-Qabul-v2.dc.html",
+    "D-Kassa-v2.dc.html",
+    "DBolak.dc.html",
+    "DQator.dc.html",
+    "DKatak.dc.html",
+    "DRaqam.dc.html",
+    "D-Bugun-v6.dc.html",
+    "D-Bugun-v7.dc.html",
+    "DTishShakl.dc.html",
+    "DSensorMenyu.dc.html",
+    "DXona.dc.html",
+    "DChipta.dc.html",
+    "DLentaBlok.dc.html",
+    "DQaytarish.dc.html",
+    "DIkonTugma.dc.html",
+    "DVazifa.dc.html",
+    "D-Xabarlar.dc.html",
+    "D-Lavozimlar.dc.html",
+    "O-Sinov.dc.html",
+    "O-Uzish.dc.html",
+    "O-XabarTarix.dc.html",
+    "O-LavozimOchir.dc.html",
+    "DDaraja.dc.html",
+    "D-Bot.dc.html",
+    "P-Bot.dc.html",
+    "O-Ornat.dc.html",
+    "O-Labfayl.dc.html",
+    "DBotXabar.dc.html",
+    "O-Rad.dc.html",
+    "O-Bajarilgan.dc.html",
+    "DVaraq.dc.html"
+  ],
+  "notes": {
+    "tD": {
+      "kind": "title1",
+      "x": 0,
+      "y": 0,
+      "text": "Ekranlar",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gD0": {
+      "kind": "title1",
+      "x": 0,
+      "y": 130,
+      "text": "Kundalik ish",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gD1": {
+      "kind": "title1",
+      "x": 0,
+      "y": 5022,
+      "text": "Boshqaruv",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gD2": {
+      "kind": "title1",
+      "x": 0,
+      "y": 7202,
+      "text": "Kirish va xizmat",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gD3": {
+      "kind": "title1",
+      "x": 0,
+      "y": 9562,
+      "text": "Ustida ochiladigan oyna va ranglar",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "tP": {
+      "kind": "title1",
+      "x": 8800,
+      "y": 0,
+      "text": "Ekranlar pasporti",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gP0": {
+      "kind": "title1",
+      "x": 8800,
+      "y": 1894,
+      "text": "Kundalik ish",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gP1": {
+      "kind": "title1",
+      "x": 8800,
+      "y": 3768,
+      "text": "Boshqaruv",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gP2": {
+      "kind": "title1",
+      "x": 8800,
+      "y": 5511,
+      "text": "Kirish va xizmat",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "tO": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 0,
+      "text": "Tugma ortidagi oynalar",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO0": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 130,
+      "text": "Yuqori qator, har bir ekranda",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO1": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 1560,
+      "text": "Yozilish va bemorlar",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO2": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 4665,
+      "text": "Bemor kartasi va qabul",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO3": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 7933,
+      "text": "Bemor kartasi, qo‘shimcha",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO4": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 11044,
+      "text": "Kassa, ombor va xarajat",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO5": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 14548,
+      "text": "Xodimlar, hisobot va sozlamalar",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO6": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 17586,
+      "text": "Xodimlar va sozlamalar, qo‘shimcha",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gD4": {
+      "kind": "title1",
+      "x": 0,
+      "y": 10830,
+      "text": "Lavozim ekranlari va ro‘yxatlar",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gP3": {
+      "kind": "title1",
+      "x": 8800,
+      "y": 6394,
+      "text": "Lavozim ekranlari va ro‘yxatlar",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "gO7": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 20226,
+      "text": "Kalendar, qabul va to‘lovlar, qo‘shimcha",
+      "maxW": 1200,
+      "page": "saas"
+    },
+    "planshet-1": {
+      "kind": "title1",
+      "x": 0,
+      "y": -120,
+      "text": "1-variant: pastki panel",
+      "maxW": 1400,
+      "page": "variants-planshet"
+    },
+    "planshet-2": {
+      "kind": "title1",
+      "x": 0,
+      "y": 1120,
+      "text": "2-variant: ikki panel",
+      "maxW": 1400,
+      "page": "variants-planshet"
+    },
+    "planshet-1k": {
+      "kind": "card",
+      "x": 0,
+      "y": 808,
+      "text": "Menyu va asosiy tugma pastda, bosh barmoq yetadigan joyda. Ekranda bir vaqtda bitta ish turadi, qolgani tepadagi bo‘limlarda. Qo‘lda ushlab ishlanadigan planshet uchun.",
+      "maxW": 900,
+      "page": "variants-planshet"
+    },
+    "planshet-2k": {
+      "kind": "card",
+      "x": 0,
+      "y": 2048,
+      "text": "Chapda ro‘yxat, o‘ngda tanlangan bemor va uning tugmalari. Hammasi bir ekranda ko‘rinadi, Kassada raqamlar paneli bor. Stolda turadigan sensorli monitor uchun.",
+      "maxW": 900,
+      "page": "variants-planshet"
+    },
+    "planshet-3": {
+      "kind": "title1",
+      "x": 0,
+      "y": 2360,
+      "text": "Yangi yo‘nalishlar: xonalar va kun lentasi",
+      "maxW": 1800,
+      "page": "variants-planshet"
+    },
+    "planshet-3k": {
+      "kind": "card",
+      "x": 0,
+      "y": 3288,
+      "text": "Ekran klinikaning o‘ziga o‘xshaydi: tepada uchta xona, pastda bemorlar. Bemorni bo‘sh xonaga surib olib boriladi yoki tugma bosiladi. Tish rasmi qabul davomida to‘lib boradi.",
+      "maxW": 900,
+      "page": "variants-planshet"
+    },
+    "planshet-4k": {
+      "kind": "card",
+      "x": 1104,
+      "y": 3288,
+      "text": "Butun kun bitta lentada, qizil chiziq hozirgi vaqt. Qabulga bosilsa, tepadagi katta maydonda shu bemor va keyingi ish chiqadi.",
+      "maxW": 900,
+      "page": "variants-planshet"
+    },
+    "gBot": {
+      "kind": "title1",
+      "x": 0,
+      "y": 14450,
+      "text": "Bemor uchun",
+      "maxW": 1200,
+      "page": "saas"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: tish shakli, to‘lib boradi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
+<span class="tsh" style="{{ st }}"><svg aria-hidden="true" style="{{ st }}" viewBox="0 0 42 92"><g transform="translate(0 92) scale(1 -1)"><path d="M5 57C2 42 4 20 9 8 11 3 15 5 15 12 15 26 16 35 21 42 26 35 27 26 27 12 27 5 31 3 33 8 38 20 40 42 37 57 28 52 14 52 5 57Z" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="M5 57C1 66 3 80 8 85 12 89 16 85 21 86 26 85 30 89 34 85 39 80 41 66 37 57 28 52 14 52 5 57Z" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></g></svg><span class="tsh-t" style="{{ ft }}"><svg aria-hidden="true" style="{{ st }}" viewBox="0 0 42 92"><g transform="translate(0 92) scale(1 -1)"><path d="M5 57C2 42 4 20 9 8 11 3 15 5 15 12 15 26 16 35 21 42 26 35 27 26 27 12 27 5 31 3 33 8 38 20 40 42 37 57 28 52 14 52 5 57Z" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="M5 57C1 66 3 80 8 85 12 89 16 85 21 86 26 85 30 89 34 85 39 80 41 66 37 57 28 52 14 52 5 57Z" fill="currentColor" fill-opacity=".9" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></g></svg></span></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"baland":{"editor":"range","default":150,"min":40,"max":300,"step":10,"unit":"px","label":"Balandligi"},"foiz":{"editor":"range","default":60,"min":0,"max":100,"step":5,"unit":"%","label":"Qancha qismi bajarildi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const h = Number(this.props.baland ?? 150), w = Math.round(h * 42 / 92);
+    return { st: 'width:' + w + 'px;height:' + h + 'px', ft: 'height:' + Math.max(0, Math.min(100, Number(this.props.foiz ?? 60))) + '%' };
+  }
+}
+</script>
+</body></html>

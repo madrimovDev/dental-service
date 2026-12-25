@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: oldingi va keyingi davr</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="dv"><button type="button" name="{{ o }}" aria-label="{{ a1 }}" data-layout-id="prev"><dc-import name="Belgi" nom="orqaga" olcham="16"></dc-import></button><button type="button" name="{{ nk }}" data-layout-id="now">{{ nom }}</button><button type="button" name="{{ k }}" aria-label="{{ a2 }}" data-layout-id="next"><dc-import name="Belgi" nom="oldinga" olcham="16"></dc-import></button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"nom":{"editor":"text","default":"Bugun","label":"Yozuv"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, ru = p.til === 'ru'; return { a1: ru ? 'Назад' : 'Oldingi', a2: ru ? 'Вперёд' : 'Keyingi', nom: p.nom ?? (ru ? 'Сегодня' : 'Bugun'), o: p.oldingi ?? 'oldin', k: p.keyingi ?? 'keyin', nk: p.nomkod ?? 'hozir' };
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: ish bajarildi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="tyr" role="status"><i><dc-import name="Belgi" nom="belgi" olcham="28"></dc-import></i><b>{{ nom }}</b><p>{{ izoh }}</p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Yozildi","label":"Nima bo‘ldi"},"izoh":{"editor":"text","default":"Bemorga xabar yuborildi.","label":"Izoh"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { nom: p.nom ?? 'Yozildi', izoh: p.izoh ?? '' };
+  }
+}
+</script>
+</body></html>

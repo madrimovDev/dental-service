@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: shifokor bandligi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="db"><div><b>{{ ism }}</b><span>{{ soat }} {{ band }}</span></div><p><i style="{{ st }}"></i></p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = Number(this.props.soat ?? 4); return { band: this.props.til === 'ru' ? 'ч занято' : 'soat band', ism: this.props.ism ?? 'Dilshod Karimov', soat: String(s).replace('.', ',') + ' / 8', st: 'width:' + s / 8 * 100 + '%' };
+  }
+}
+</script>
+</body></html>

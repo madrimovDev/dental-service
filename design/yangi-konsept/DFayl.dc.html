@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: fayl yoki imzo joyi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<button type="button" class="fy" name="{{ kod }}" data-layout-id="{{ kod }}">{{ matn }}</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"matn":{"editor":"text","default":"Suratni tanlash","label":"Matn"},"kod":{"editor":"text","default":"fayl:Surat","label":"Tugma kodi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; return { matn: p.matn ?? 'Suratni tanlash', kod: p.kod ?? 'fayl:Surat' };
+  }
+}
+</script>
+</body></html>

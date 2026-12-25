@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: sarlavha</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<sc-if value="{{ sahifa }}" hint-placeholder-val="{{ true }}"><h1 class="sl sl-1">{{ nom }}</h1></sc-if><sc-if value="{{ bolim }}" hint-placeholder-val="{{ false }}"><h2 class="sl sl-2">{{ nom }}</h2></sc-if><sc-if value="{{ guruh }}" hint-placeholder-val="{{ false }}"><h3 class="sl sl-3">{{ nom }}</h3></sc-if><sc-if value="{{ qator }}" hint-placeholder-val="{{ false }}"><b class="sl sl-4">{{ nom }}</b></sc-if><sc-if value="{{ kirish }}" hint-placeholder-val="{{ false }}"><div><h1 class="sl sl-5">{{ nom }}</h1><sc-if value="{{ izoh }}" hint-placeholder-val="{{ false }}"><p class="sl-i">{{ izoh }}</p></sc-if></div></sc-if><sc-if value="{{ yon }}" hint-placeholder-val="{{ false }}"><span class="sl-m">{{ izoh }}</span></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Bugun, 24-dekabr","label":"Matn"},"davomi":{"editor":"text","default":"","label":"Vergul bilan davomi"},"izoh":{"editor":"text","default":"","label":"Yonidagi izoh"},"daraja":{"editor":"enum","default":"sahifa","options":["sahifa","bolim","guruh","qator","kirish"],"label":"Daraja"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const d = p.daraja ?? 'sahifa', izoh = p.izoh ?? ''; return { nom: [p.nom ?? 'Bugun, 24-dekabr', p.davomi].filter(Boolean).join(', '), izoh, sahifa: d === 'sahifa', bolim: d === 'bolim', guruh: d === 'guruh', qator: d === 'qator', kirish: d === 'kirish', yon: !!izoh && d !== 'kirish' };
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Bo‘sh, yuklanmoqda, xato</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="bh" role="status" data-layout-id="holat" onClick="{{ qayta }}"><b>{{ sarlavha }}</b><span>{{ izoh }}</span><sc-if value="{{ tugma }}" hint-placeholder-val="{{ true }}"><dc-import name="Tugma" matn="{{ tugma }}" lid="{{ lid }}" tur="oddiy" kod="{{ kod }}"></dc-import></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tur":{"editor":"enum","default":"empty","options":["empty","loading","error"],"label":"Holat"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ru = this.props.til === 'ru', M = ru ? { empty: ['Сегодня пациентов нет', 'Запишите первого, он появится здесь.', 'Записать'], loading: ['Загружается', 'Подождите несколько секунд.', ''], error: ['Данные не открылись', 'Проверьте интернет и попробуйте ещё раз.', 'Повторить'] } : { empty: ['Bugun hali bemor yo‘q', 'Birinchi bemorni yozing, u shu yerda chiqadi.', 'Bemor yozish'], loading: ['Yuklanmoqda', 'Bir necha soniya kuting.', ''], error: ['Ma’lumot ochilmadi', 'Internetni tekshiring va qayta urining.', 'Qayta urinish'] };
+    const q = this.props.tur === 'error' && !!this.state?.q, m = q ? M.loading : M[this.props.tur ?? 'empty'] ?? M.empty;
+    const e = (this.props.tur ?? 'empty') === 'empty' && this.props.sarlavha, p = this.props;
+    return e ? { lid: p.lid ?? 'tugma-' + (p.amal ?? '') + (p.kod ? '-' + p.kod : ''), sarlavha: p.sarlavha, izoh: p.izoh ?? '', tugma: p.amal ?? '', kod: p.kod ?? '', qayta: () => {} } : { lid: this.props.tur === 'error' && !q ? 'tugma-Qayta urinish' : 'tugma-Bemor yozish', qayta: () => this.props.tur === 'error' && this.setState({ q: true }), sarlavha: m[0], izoh: m[1], tugma: m[2], kod: '' };
+  }
+}
+</script>
+</body></html>

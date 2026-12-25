@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: retsept varag‘i</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<article class="rv" aria-label="{{ m.varaq }}"><div class="rv-h"><div><b>{{ m.klinika }}</b><span>{{ m.manzil }}</span></div><span>{{ sana }}</span></div><b class="rv-t">{{ m.nom }}</b><div><b>{{ bemor }}</b><span>{{ m.tug }} {{ tugilgan }}</span></div><ol><sc-for list="{{ qator }}" as="d" hint-placeholder-count="2"><li><b>{{ d.nom }}</b><span>{{ d.ichish }}</span></li></sc-for></ol><sc-if value="{{ izoh }}" hint-placeholder-val="{{ false }}"><p>{{ izoh }}</p></sc-if><div class="rv-i"><div><span>{{ m.shifokor }}</span><b>{{ shifokor }}</b></div><i>{{ m.imzo }}</i></div></article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"sana":{"editor":"text","default":"24-dekabr 2026","label":"Sana"},"dorilar":{"editor":"text","default":"Ibuprofen 400 mg=Kuniga 2 mahal=3;Azitromitsin 500 mg=Kuniga 1 mahal=3","label":"Dorilar (nomi=ichish=kun;…)"},"izoh":{"editor":"text","default":"Ovqatdan keyin iching","label":"Bemorga izoh"},"bemor":{"editor":"text","default":"Malika Yusupova","label":"Bemor"},"tugilgan":{"editor":"text","default":"14.03.1992","label":"Tug‘ilgan sana"},"shifokor":{"editor":"text","default":"Dilshod Karimov","label":"Shifokor"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, ru = p.til === 'ru', KM = { 'Kuniga 1 mahal': '1 раз в день', 'Kuniga 2 mahal': '2 раза в день', 'Kuniga 3 mahal': '3 раза в день', 'Ovqatdan keyin': 'После еды', 'Og‘risa': 'При боли', 'Ibuprofen 400 mg': 'Ибупрофен 400 мг', 'Azitromitsin 500 mg': 'Азитромицин 500 мг', 'Amoksitsillin 500 mg': 'Амоксициллин 500 мг', 'Ovqatdan keyin iching': 'Принимайте после еды' }, kun = (k) => !ru ? k + ' kun' : k + (/(^|[^1])1$/.test(k) ? ' день' : /(^|[^1])[2-4]$/.test(k) ? ' дня' : ' дней'); return { m: ru ? { varaq: 'Лист рецепта', klinika: 'Клиника Oq Tish, филиал Чиланзар', manzil: 'Ташкент, Чиланзар, квартал 5. +998 71 200 10 20', nom: 'Рецепт', tug: 'Дата рождения:', shifokor: 'Врач', imzo: 'Подпись и печать' } : { varaq: 'Retsept varag‘i', klinika: 'Oq Tish klinikasi, Chilonzor filiali', manzil: 'Toshkent, Chilonzor, 5-daha. +998 71 200 10 20', nom: 'Retsept', tug: 'Tug‘ilgan sana:', shifokor: 'Shifokor', imzo: 'Imzo va muhr' }, sana: ru ? (p.sana ?? '24-dekabr 2026').replace('Bugun', 'Сегодня').replace('Kecha', 'Вчера').replace('-dekabr', ' декабря').replace('-yanvar', ' января') : p.sana ?? '24-dekabr 2026', bemor: p.bemor ?? 'Malika Yusupova', tugilgan: p.tugilgan ?? '14.03.1992', shifokor: p.shifokor ?? 'Dilshod Karimov', izoh: (ru && KM[p.izoh]) || p.izoh || '', qator: String(p.dorilar ?? '').split(';').filter(Boolean).map((q) => { const [nom, i, k] = q.split('='); return { nom: (ru && KM[nom]) || nom, ichish: ((ru && KM[i]) || i) + (k ? ', ' + kun(k) : '') }; }) };
+  }
+}
+</script>
+</body></html>

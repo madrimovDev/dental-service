@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: nom va qiymat</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="{{ cls }}"><span>{{ nom }}</span><b>{{ qiymat }}</b></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Vaqt","label":"Nomi"},"qiymat":{"editor":"text","default":"Bugun, 11:00–12:00","label":"Qiymat"},"katta":{"editor":"boolean","default":false,"label":"Katta"},"chiziq":{"editor":"boolean","default":false,"label":"Ostida chiziq"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const on = (v) => v === true || v === 'true'; return { nom: p.nom ?? 'Vaqt', qiymat: p.qiymat ?? 'Bugun, 11:00–12:00', cls: 'sr' + (on(p.katta) ? ' sr-k' : '') + (on(p.chiziq) ? ' sr-c' : '') };
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: raqam tugmalari</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="teginish.css"></helmet>
+<div class="rq" role="group" aria-label="{{ nom }}"><sc-for list="{{ r }}" as="x" hint-placeholder-count="12"><button type="button" name="{{ x.kod }}" aria-label="{{ x.a }}" data-layout-id="key-{{ x.kod }}"><sc-if value="{{ x.n }}" hint-placeholder-val="{{ true }}"><span>{{ x.n }}</span></sc-if><sc-if value="{{ x.b }}" hint-placeholder-val="{{ false }}"><dc-import name="Belgi" nom="orqaga" olcham="26"></dc-import></sc-if></button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ru = this.props.til === 'ru'; return { nom: ru ? 'Сумма' : 'Summa', r: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'ochir'].map((n) => ({ kod: 'raqam:' + n, n: n === 'ochir' ? '' : n, b: n === 'ochir', a: n === 'ochir' ? ru ? 'Стереть последнюю цифру' : 'Oxirgi raqamni o‘chirish' : n })) };
+  }
+}
+</script>
+</body></html>

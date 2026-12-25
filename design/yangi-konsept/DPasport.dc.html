@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: ekran pasporti</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<article class="pp"><div class="pp-h"><h2>{{ p.n }}</h2><span>{{ p.raqam }}</span></div><div><p class="pp-s">{{ p.savol }}</p><p class="pp-k">{{ p.kim }}</p></div><div class="pp-a"><span>Asosiy amal</span><b>{{ p.amal }}</b></div>
+<section><span class="pp-t">Darhol ko‘rinadi</span><dl><sc-for list="{{ bor }}" as="x" hint-placeholder-count="4"><div><dt>{{ x.n }}</dt><dd>{{ x.i }}</dd></div></sc-for></dl></section>
+<sc-if value="{{ och }}" hint-placeholder-val="{{ true }}"><section><span class="pp-t">Bosilganda ochiladi</span><ul><sc-for list="{{ ochiladi }}" as="x" hint-placeholder-count="2"><li>{{ x }}</li></sc-for></ul></section></sc-if>
+<section class="pp-y"><span class="pp-t">Bo‘lmasligi kerak</span><ul><sc-for list="{{ yoq }}" as="x" hint-placeholder-count="3"><li>{{ x }}</li></sc-for></ul></section></article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"p":{"default":null},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props.p ?? {"id":"Bemorlar","g":0,"n":"Bemorlar","kim":"Registrator, shifokor, rahbar","savol":"Kerakli bemor qayerda?","amal":"Ism yoki telefon bo‘yicha topish","bor":[["Qidiruv","ism yoki telefon"],["Saralash","hammasi, chaqirish kerak, qarzdorlar"],["Bemor","rasm, ism, telefon"],["Tashrif","oxirgi va keyingi sana"],["Qarz","faqat kassani ko‘ra oladigan xodimga"]],"ochiladi":["Qator bosilsa: Bemor kartasi","Chaqirish kerak: qo‘ng‘iroq natijasini yozish","Yana: qo‘ng‘iroq natijasi, Exceldan yuklash, Excelga chiqarish, arxiv"],"yoq":["Belgilash katakchalari","Shifokor va sana filtrlari","Manzil, pasport, tashxis"],"raqam":"05"};
+    return { p: { n: p.n, raqam: p.raqam, savol: p.savol, kim: p.kim, amal: p.amal }, bor: p.bor.map(([n, i]) => ({ n, i })), och: p.ochiladi.length > 0, ochiladi: p.ochiladi, yoq: p.yoq };
+  }
+}
+</script>
+</body></html>

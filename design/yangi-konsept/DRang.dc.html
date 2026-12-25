@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: rang va vazifasi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="dw"><i style="{{ st }}"></i><div><b>{{ nom }}</b><span>{{ izoh }}</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Asosiy","label":"Nomi"},"izoh":{"editor":"text","default":"Asosiy tugma va tanlangan narsa","label":"Vazifasi"},"rang":{"editor":"text","default":"accent","label":"Token"},"fon":{"editor":"text","default":"accent-soft","label":"Fon tokeni"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, r = 'var(--' + (p.rang ?? 'accent') + ')', f = p.fon ? 'var(--' + p.fon + ')' : r; return { nom: p.nom ?? 'Asosiy', izoh: p.izoh ?? 'Asosiy tugma va tanlangan narsa', st: 'background:linear-gradient(90deg,' + r + ' 50%,' + f + ' 50%)' };
+  }
+}
+</script>
+</body></html>

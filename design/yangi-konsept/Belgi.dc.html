@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Belgi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<svg aria-hidden="true" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="{{ d }}"></path></svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"enum","default":"tish","options":["tish","kalendar","bemor","kassa","soat","diqqat"],"label":"Belgi"},"olcham":{"editor":"range","default":24,"min":16,"max":64,"step":4,"unit":"px","label":"O‘lcham"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      menyu: 'M4 7h16M4 12h16M4 17h16', kalendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', bemorlar: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6.500 7-6.500s7 2.500 7 6.500M16 3.500a4 4 0 0 1 0 7M18 15c2.500.800 4 2.900 4 6',
+      kamera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z', bemor: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500', kassa: 'M3 7h18v12H3zM3 11h18M7 15h4', hisobot: 'M4 20V11M10 20V4M16 20v-7M21 20H3',
+      qidirish: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5', qoshish: 'M12 5v14M5 12h14', belgi: 'M5 12.500l4.500 4.500L19 7.500', soat: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',
+      telefon: 'M6 3h4l1.500 5-2.500 1.500a11 11 0 0 0 5.500 5.500l1.500-2.500 5 1.500v4c0 1-1 2-2 2C11 20 4 13 4 5c0-1 1-2 2-2z', diqqat: 'M12 4l9.500 16h-19zM12 10v4.500M12 17.300v.2',
+      tish: 'M8 3C5 3 4 5.500 4 8c0 3 1.500 4.500 2 7.500S7 21 8.500 21s1.500-6 3.500-6 2 6 3.500 6 2-2.500 2.500-5.500S20 11 20 8c0-2.500-1-5-4-5-2 0-2.500 1-4 1S10 3 8 3z',
+      ombor: 'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9', sozlama: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+      uy: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', yopish: 'M6 6l12 12M18 6L6 18', orqaga: 'M19 12H5M11 6l-6 6 6 6', oldinga: 'M9 5l7 7-7 7', keldi: 'M14 4h5v16h-5M4 12h11M11 8l4 4-4 4',
+      naqd: 'M2 7h20v11H2zM12 15.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', mobil: 'M7 2.500h10v19H7zM11 18.500h2', lab: 'M9 3h6M10 3v6L4.500 18.500c-.8 1.500 0 2.500 1.500 2.500h12c1.500 0 2.300-1 1.500-2.500L14 9V3M7.500 15h9', qongiroq: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', joy: 'M12 21c4.500-4.500 7-8 7-11a7 7 0 0 0-14 0c0 3 2.500 6.500 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', past: 'M6 9l6 6 6-6', yuklash: 'M12 4v11M7 11l5 5 5-5M4 20h16', xabar: 'M4 5h16v11H10l-5 4v-4H4z', hujjat: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', dori: 'M8.500 20a4.500 4.500 0 0 1-3.200-7.700l7-7a4.500 4.500 0 0 1 6.400 6.400l-7 7A4.500 4.500 0 0 1 8.500 20zM8.800 8.800l6.400 6.400', chop: 'M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z'
+    };
+    return { s: this.props.olcham ?? 24, d: P[this.props.nom ?? 'tish'] };
+  }
+}
+</script>
+</body></html>

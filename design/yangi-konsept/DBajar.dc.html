@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: bajarildi belgisi</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<button type="button" class="{{ cls }}" name="{{ kod }}" aria-pressed="{{ bor }}" data-layout-id="done-{{ kod }}"><i><dc-import name="Belgi" nom="belgi" olcham="18"></dc-import></i><b>{{ nom }}</b><span>{{ izoh }}</span></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Kanal davolash","label":"Nomi"},"izoh":{"editor":"text","default":"36-tish","label":"Izoh"},"belgilangan":{"editor":"boolean","default":true,"label":"Bajarildi"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const on = (v) => v === true || v === 'true'; const b = on(p.belgilangan ?? true); return { nom: p.nom ?? 'Kanal davolash', izoh: p.izoh ?? '', kod: String(p.kod ?? '1'), bor: String(b), cls: 'bj' + (b ? ' on' : '') };
+  }
+}
+</script>
+</body></html>
