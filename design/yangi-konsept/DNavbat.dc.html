@@ -3,12 +3,12 @@
 <body>
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
-<section class="nb" aria-live="polite"><sc-if value="{{ bor }}" hint-placeholder-val="{{ true }}"><span>Navbatingiz keldi</span><b>{{ raqam }}</b><sc-if value="{{ shifokor }}" hint-placeholder-val="{{ true }}"><strong>{{ shifokor }}</strong><span>qabuliga kiring</span></sc-if></sc-if><sc-if value="{{ bosh }}" hint-placeholder-val="{{ false }}"><strong>Xush kelibsiz</strong><span>Raqamingiz shu yerda chiqadi</span></sc-if></section>
+<section class="nb" aria-live="polite"><sc-if value="{{ bor }}" hint-placeholder-val="{{ true }}"><span>{{ m.keldi }}</span><b>{{ raqam }}</b><sc-if value="{{ shifokor }}" hint-placeholder-val="{{ true }}"><strong>{{ shifokor }}</strong><span>{{ m.kiring }}</span></sc-if></sc-if><sc-if value="{{ bosh }}" hint-placeholder-val="{{ false }}"><strong>{{ m.xush }}</strong><span>{{ m.raqam }}</span></sc-if></section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"raqam":{"editor":"text","default":"7","label":"Raqam"},"shifokor":{"editor":"text","default":"Dilshod Karimov","label":"Shifokor"},"bosh":{"editor":"boolean","default":false,"label":"Hali hech kim chaqirilmagan"},"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"raqam":{"editor":"text","default":"7","label":"Raqam"},"shifokor":{"editor":"text","default":"Dilshod Karimov","label":"Shifokor"},"bosh":{"editor":"boolean","default":false,"label":"Hali hech kim chaqirilmagan"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const p = this.props; const raqam = p.raqam ?? ''; return { raqam, shifokor: p.shifokor ?? '', bor: !p.bosh, bosh: !!p.bosh };
+    const p = this.props; const raqam = p.raqam ?? ''; return { m: p.til === 'ru' ? { keldi: 'Ваша очередь', kiring: 'ждёт вас на приём', xush: 'Добро пожаловать', raqam: 'Ваш номер появится здесь' } : { keldi: 'Navbatingiz keldi', kiring: 'qabuliga kiring', xush: 'Xush kelibsiz', raqam: 'Raqamingiz shu yerda chiqadi' }, raqam, shifokor: p.shifokor ?? '', bor: !p.bosh, bosh: !!p.bosh };
   }
 }
 </script>

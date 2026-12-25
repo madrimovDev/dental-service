@@ -5,10 +5,10 @@
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
 <label class="{{ cls }}"><dc-import name="Belgi" nom="qidirish" olcham="{{ s }}"></dc-import><input placeholder="{{ joy }}" aria-label="{{ joy }}" value="{{ qiymat }}" onInput="{{ yoz }}" data-layout-id="{{ kod }}"></label>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"joy":{"editor":"text","default":"Bemorni qidirish","label":"Yozuv"},"katta":{"editor":"boolean","default":false,"label":"Katta"},"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"joy":{"editor":"text","default":"Bemorni qidirish","label":"Yozuv"},"katta":{"editor":"boolean","default":false,"label":"Katta"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const k = this.props.katta === true || this.props.katta === 'true'; const x = this.props.ixcham === true || this.props.ixcham === 'true'; return { cls: 'qd' + (k ? ' qd-katta' : '') + (x ? ' qd-ixcham' : ''), s: k ? 30 : x ? 18 : 24, joy: this.props.joy ?? 'Bemorni qidirish', qiymat: this.props.qiymat, yoz: this.props.yoz, kod: this.props.kod ?? 'search-input' };
+    const k = this.props.katta === true || this.props.katta === 'true'; const x = this.props.ixcham === true || this.props.ixcham === 'true'; return { cls: 'qd' + (k ? ' qd-katta' : '') + (x ? ' qd-ixcham' : ''), s: k ? 30 : x ? 18 : 24, joy: this.props.joy ?? (this.props.til === 'ru' ? 'Поиск пациента' : 'Bemorni qidirish'), qiymat: this.props.qiymat, yoz: this.props.yoz, kod: this.props.kod ?? 'search-input' };
   }
 }
 </script>

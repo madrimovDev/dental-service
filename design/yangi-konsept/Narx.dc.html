@@ -5,10 +5,10 @@
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
 <span class="nx">{{ matn }}</span>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"son":{"editor":"range","default":350000,"min":0,"max":2000000,"step":10000,"label":"Summa"},"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"son":{"editor":"range","default":350000,"min":0,"max":2000000,"step":10000,"label":"Summa"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const som = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' so‘m';
+    const som = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + (this.props.til === 'ru' ? ' сум' : ' so‘m');
     return { matn: som(Number(this.props.son ?? 350000)) };
   }
 }

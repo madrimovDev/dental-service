@@ -5,10 +5,10 @@
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><link rel="stylesheet" href="sensor.css"></helmet>
 <div class="st" role="status" data-layout-id="undo-toast"><span>{{ matn }}</span><button type="button" name="qaytar" data-layout-id="undo-button">{{ tugma }}</button></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"matn":{"editor":"text","default":"Bobur Ismoilov 3-xonaga chaqirildi.","label":"Xabar"},"tugma":{"editor":"text","default":"Qaytarish","label":"Tugma"},"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"matn":{"editor":"text","default":"Bobur Ismoilov 3-xonaga chaqirildi.","label":"Xabar"},"tugma":{"editor":"text","default":"Qaytarish","label":"Tugma"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { matn: this.props.matn ?? 'Bobur Ismoilov 3-xonaga chaqirildi.', tugma: this.props.tugma ?? 'Qaytarish' };
+    const ru = this.props.til === 'ru'; return { matn: this.props.matn ?? (ru ? 'Bobur Ismoilov приглашён в кабинет 3.' : 'Bobur Ismoilov 3-xonaga chaqirildi.'), tugma: this.props.tugma ?? (ru ? 'Вернуть' : 'Qaytarish') };
   }
 }
 </script>

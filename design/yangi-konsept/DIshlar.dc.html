@@ -3,12 +3,12 @@
 <body>
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
-<div class="is"><div class="is-h"><b>Nima qilinadi</b><span>{{ davomi }}</span><dc-import name="Tugma" matn="O‘zgartirish" tur="oddiy" kichik="true" kod="{{ kod }}"></dc-import></div><ul><sc-for list="{{ ishlar }}" as="x" hint-placeholder-count="3"><li>{{ x.n }}</li></sc-for></ul><sc-if value="{{ izoh }}" hint-placeholder-val="{{ false }}"><p>Shifokorga izoh: {{ izoh }}</p></sc-if></div>
+<div class="is"><div class="is-h"><b>{{ m.nima }}</b><span>{{ davomi }}</span><dc-import name="Tugma" matn="{{ m.ozgar }}" lid="tugma-O‘zgartirish{{ q }}" tur="oddiy" kichik="true" kod="{{ kod }}"></dc-import></div><ul><sc-for list="{{ ishlar }}" as="x" hint-placeholder-count="3"><li>{{ x.n }}</li></sc-for></ul><sc-if value="{{ izoh }}" hint-placeholder-val="{{ false }}"><p>{{ m.izoh }}: {{ izoh }}</p></sc-if></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ishlar":{"default":[{"n":"36-tish: kanal davolash"},{"n":"Rentgen surati"}]},"davomi":{"editor":"text","default":"60 daqiqa","label":"Davomi"},"izoh":{"editor":"text","default":"","label":"Shifokorga izoh"},"kod":{"editor":"text","default":"","label":"Tugma kodi"},"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"ishlar":{"default":[{"n":"36-tish: kanal davolash"},{"n":"Rentgen surati"}]},"davomi":{"editor":"text","default":"60 daqiqa","label":"Davomi"},"izoh":{"editor":"text","default":"","label":"Shifokorga izoh"},"kod":{"editor":"text","default":"","label":"Tugma kodi"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const p = this.props; return { ishlar: p.ishlar ?? [], davomi: p.davomi ?? '', izoh: p.izoh ?? '', kod: p.kod ?? '' };
+    const p = this.props; return { m: p.til === 'ru' ? { nima: 'Что делаем', ozgar: 'Изменить', izoh: 'Заметка врачу' } : { nima: 'Nima qilinadi', ozgar: 'O‘zgartirish', izoh: 'Shifokorga izoh' }, q: p.kod ? '-' + p.kod : '', ishlar: p.ishlar ?? [], davomi: p.davomi ?? '', izoh: p.izoh ?? '', kod: p.kod ?? '' };
   }
 }
 </script>

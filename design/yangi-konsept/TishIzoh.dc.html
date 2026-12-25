@@ -5,10 +5,10 @@
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
 <div class="ti"><sc-for list="{{ r }}" as="x" hint-placeholder-count="4"><span><i style="{{ x.s }}"></i>{{ x.n }}</span></sc-for></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { r: [['Davolash kerak', 'bad'], ['Rejada', 'plan'], ['Davolangan', 'done'], ['Tish yo‘q', 'gone']].map(([n, k]) => ({ n, s: k === 'gone' ? 'border-style:dashed;border-color:var(--t-line)' : 'border-color:var(--t-' + k + ');background:var(--t-' + k + '-bg)' })) };
+    return { r: (this.props.til === 'ru' ? [['Нужно лечить', 'bad'], ['В плане', 'plan'], ['Вылечен', 'done'], ['Зуба нет', 'gone']] : [['Davolash kerak', 'bad'], ['Rejada', 'plan'], ['Davolangan', 'done'], ['Tish yo‘q', 'gone']]).map(([n, k]) => ({ n, s: k === 'gone' ? 'border-style:dashed;border-color:var(--t-line)' : 'border-color:var(--t-' + k + ');background:var(--t-' + k + '-bg)' })) };
   }
 }
 </script>

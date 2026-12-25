@@ -5,10 +5,10 @@
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
 <div class="qr" role="status"><span>{{ matn }}</span><button type="button" name="qaytar" data-layout-id="undo-button">{{ amal }}</button></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"matn": {"editor": "text", "default": "Jasur Abdullayev 15:00 ga ko‘chirildi"}, "amal": {"editor": "text", "default": "Qaytarish"}, "$preview": {"width": 480, "height": 80}, "$data": {}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"matn": {"editor": "text", "default": "Jasur Abdullayev 15:00 ga ko‘chirildi"}, "amal": {"editor": "text", "default": "Qaytarish"}, "$preview": {"width": 480, "height": 80}, "$data": {}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { matn: this.props.matn ?? 'Jasur Abdullayev 15:00 ga ko‘chirildi', amal: this.props.amal ?? 'Qaytarish' };
+    const ru = this.props.til === 'ru'; return { matn: this.props.matn ?? (ru ? 'Jasur Abdullayev: запись перенесена на 15:00' : 'Jasur Abdullayev 15:00 ga ko‘chirildi'), amal: this.props.amal ?? (ru ? 'Вернуть' : 'Qaytarish') };
   }
 }
 </script>

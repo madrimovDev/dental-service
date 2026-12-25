@@ -3,12 +3,12 @@
 <body>
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
-<button type="button" class="df" name="{{ kod }}" data-layout-id="field-{{ qiymat }}"><sc-if value="{{ belgi }}" hint-placeholder-val="{{ false }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="18"></dc-import></sc-if><sc-if value="{{ nom }}"><span>{{ nom }}</span></sc-if><b>{{ qiymat }}</b><dc-import name="Belgi" nom="past" olcham="16"></dc-import></button>
+<button type="button" class="df" name="{{ kod }}" data-layout-id="{{ lid }}"><sc-if value="{{ belgi }}" hint-placeholder-val="{{ false }}"><dc-import name="Belgi" nom="{{ belgi }}" olcham="18"></dc-import></sc-if><sc-if value="{{ nom }}"><span>{{ nom }}</span></sc-if><b>{{ qiymat }}</b><dc-import name="Belgi" nom="past" olcham="16"></dc-import></button>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"","label":"Nomi"},"qiymat":{"editor":"text","default":"Dilshod Karimov","label":"Qiymat"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { nom: this.props.nom ?? '', qiymat: this.props.qiymat ?? 'Dilshod Karimov', belgi: this.props.belgi ?? '', kod: this.props.kod ?? '' };
+    return { lid: this.props.lid ?? 'field-' + (this.props.qiymat ?? 'Dilshod Karimov'), nom: this.props.nom ?? '', qiymat: this.props.qiymat ?? 'Dilshod Karimov', belgi: this.props.belgi ?? '', kod: this.props.kod ?? '' };
   }
 }
 </script>

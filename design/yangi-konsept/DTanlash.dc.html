@@ -3,12 +3,12 @@
 <body>
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
-<div class="ds" role="group"><sc-for list="{{ b }}" as="x" hint-placeholder-count="3"><button type="button" class="{{ x.cls }}" name="{{ x.n }}" aria-pressed="{{ x.on }}" data-layout-id="opt-{{ g }}-{{ x.n }}">{{ x.n }}</button></sc-for></div>
+<div class="ds" role="group"><sc-for list="{{ b }}" as="x" hint-placeholder-count="3"><button type="button" class="{{ x.cls }}" name="{{ x.n }}" aria-pressed="{{ x.on }}" data-layout-id="opt-{{ g }}-{{ x.n }}">{{ x.t }}</button></sc-for></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"bandlar":{"default":["Bugun","Hafta","Oy"]},"faol":{"editor":"text","default":"Hafta","label":"Tanlangan"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const f = this.props.faol ?? 'Hafta'; return { g: this.props.guruh ?? 'tab', b: (this.props.bandlar ?? ['Bugun', 'Hafta', 'Oy']).map((n) => ({ n, on: String(n === f), cls: n === f ? 'on' : '' })) };
+    const f = this.props.faol ?? 'Hafta'; return { g: this.props.guruh ?? 'tab', b: (this.props.bandlar ?? ['Bugun', 'Hafta', 'Oy']).map((n) => ({ n, t: this.props.nomlar?.[n] ?? n, on: String(n === f), cls: n === f ? 'on' : '' })) };
   }
 }
 </script>

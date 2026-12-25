@@ -8,7 +8,7 @@
 <script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Telefon","label":"Nomi"},"qiymat":{"editor":"text","default":"+998 ","label":"Qiymat"},"joy":{"editor":"text","default":"","label":"Yo‘l-yo‘riq"},"birlik":{"editor":"text","default":"","label":"Birlik"},"tur":{"editor":"enum","default":"matn","options":["matn","parol","uzun"],"label":"Tur"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const p = this.props, k = !!this.state?.k, pr = p.tur === 'parol', K = p.til === 'ru' ? ['Показать', 'Скрыть'] : ['Ko‘rsatish', 'Yashirish']; return { nom: p.nom ?? 'Telefon', qiymat: p.kod ? p.qiymat ?? '' : this.state?.v ?? p.qiymat ?? '', kod: p.kod, id: p.kod ?? 'input-' + (p.nom ?? 'Telefon'), mcls: 'kt-m' + (p.xato ? ' kt-x' : ''), yoz: (e) => p.kod || this.setState({ v: e.target.value }), joy: p.joy ?? '', birlik: p.birlik ?? '', parol: pr, uzun: p.tur === 'uzun', qisqa: p.tur !== 'uzun', tip: pr && !k ? 'password' : p.tip ?? 'text', kmatn: k ? K[1] : K[0], korsat: (e) => { e.preventDefault(); this.setState({ k: !k }); } };
+    const p = this.props, k = !!this.state?.k, pr = p.tur === 'parol', K = p.til === 'ru' ? ['Показать', 'Скрыть'] : ['Ko‘rsatish', 'Yashirish']; return { nom: p.nom ?? 'Telefon', qiymat: p.kod ? p.qiymat ?? '' : this.state?.v ?? p.qiymat ?? '', kod: p.kod, id: p.lid ?? p.kod ?? 'input-' + (p.nom ?? 'Telefon'), mcls: 'kt-m' + (p.xato ? ' kt-x' : ''), yoz: (e) => p.kod || this.setState({ v: e.target.value }), joy: p.joy ?? '', birlik: p.birlik ?? '', parol: pr, uzun: p.tur === 'uzun', qisqa: p.tur !== 'uzun', tip: pr && !k ? 'password' : p.tip ?? 'text', kmatn: k ? K[1] : K[0], korsat: (e) => { e.preventDefault(); this.setState({ k: !k }); } };
   }
 }
 </script>
