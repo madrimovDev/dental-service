@@ -476,3 +476,9 @@ Loyihaga oid jonli hujjatlar:
 - `~/Документы/Obsidian Vault/Projects/dental-service/02-Savollar.md` — ochiq savollar, backlog
 
 Yangi qaror qabul qilinganda — `01-Qarorlar.md` ga qo'shing va shu fayl (CLAUDE.md) ham yangilang.
+
+<!-- startups-hub -->
+Задачи, документы и решения проекта — в Startups Hub (ws=startups-hub, p=dental-service), MCP-сервер startups-hub. Если в чате уже есть «Состояние проекта», вызывай get_brief только за подробностями. Иначе начни с get_brief. Коммит по задаче — с трейлером `Task: <id>`.
+Запись в хаб: работа — add_task, выбор и отказ от варианта — add_decision, замечание на потом — notes.md, возможность — add_feature, видение и требования — документ в files/. Новая идея, решение или требование по проекту из разговора — предложи «Записать в хаб?» и после согласия запиши. После правок хаба вызывай list_problems.
+Просьба сделать работу — сам найди или создай задачу хаба. План — в задачу хаба, не в docs/; UI — сначала доска в Studio. Ответ коротко; код без комментариев, пояснение — ссылкой на решение или задачу хаба; тесты — только по просьбе. Порядок — skill startups-hub-project.
+<!-- /startups-hub -->
