@@ -276,7 +276,7 @@
       "x": 8800,
       "y": 130,
       "w": 1440,
-      "h": 1607,
+      "h": 1987,
       "title": "Ekranlar ro‘yxati",
       "page": "saas",
       "is_interactive": true,
@@ -288,7 +288,7 @@
       "x": 10320,
       "y": 130,
       "w": 1440,
-      "h": 1648,
+      "h": 1692,
       "title": "Oynalar va menyu",
       "page": "saas",
       "is_interactive": true,
@@ -298,7 +298,7 @@
     },
     "P-Boshqaruv.dc.html": {
       "x": 8800,
-      "y": 2014,
+      "y": 2394,
       "w": 680,
       "h": 803,
       "title": "01. Boshqaruv",
@@ -310,7 +310,7 @@
     },
     "P-Bugun.dc.html": {
       "x": 9560,
-      "y": 2014,
+      "y": 2394,
       "w": 680,
       "h": 786,
       "title": "02. Bugun",
@@ -322,7 +322,7 @@
     },
     "P-MeningKunim.dc.html": {
       "x": 10320,
-      "y": 2014,
+      "y": 2394,
       "w": 680,
       "h": 668,
       "title": "03. Mening kunim",
@@ -334,7 +334,7 @@
     },
     "P-Kalendar.dc.html": {
       "x": 11080,
-      "y": 2014,
+      "y": 2394,
       "w": 680,
       "h": 721,
       "title": "04. Kalendar",
@@ -346,7 +346,7 @@
     },
     "P-Bemorlar.dc.html": {
       "x": 8800,
-      "y": 2898,
+      "y": 3278,
       "w": 680,
       "h": 720,
       "title": "05. Bemorlar",
@@ -358,7 +358,7 @@
     },
     "P-Karta.dc.html": {
       "x": 9560,
-      "y": 2880,
+      "y": 3260,
       "w": 680,
       "h": 965,
       "title": "06. Bemor kartasi",
@@ -370,7 +370,7 @@
     },
     "P-Qabul.dc.html": {
       "x": 10320,
-      "y": 2815,
+      "y": 3195,
       "w": 680,
       "h": 772,
       "title": "07. Qabul",
@@ -382,7 +382,7 @@
     },
     "P-Kassa.dc.html": {
       "x": 11080,
-      "y": 2815,
+      "y": 3195,
       "w": 680,
       "h": 951,
       "title": "08. Kassa",
@@ -394,7 +394,7 @@
     },
     "P-Laboratoriya.dc.html": {
       "x": 8800,
-      "y": 3971,
+      "y": 4351,
       "w": 680,
       "h": 781,
       "title": "09. Laboratoriya",
@@ -406,7 +406,7 @@
     },
     "P-Ombor.dc.html": {
       "x": 9560,
-      "y": 4019,
+      "y": 4399,
       "w": 680,
       "h": 682,
       "title": "10. Ombor",
@@ -418,7 +418,7 @@
     },
     "P-Xarajatlar.dc.html": {
       "x": 10320,
-      "y": 3888,
+      "y": 4268,
       "w": 680,
       "h": 665,
       "title": "11. Xarajatlar",
@@ -430,7 +430,7 @@
     },
     "P-Xodimlar.dc.html": {
       "x": 11080,
-      "y": 3932,
+      "y": 4312,
       "w": 680,
       "h": 764,
       "title": "12. Xodimlar",
@@ -442,7 +442,7 @@
     },
     "P-Hisobotlar.dc.html": {
       "x": 8800,
-      "y": 4772,
+      "y": 5152,
       "w": 680,
       "h": 721,
       "title": "13. Hisobotlar",
@@ -454,7 +454,7 @@
     },
     "P-Sozlamalar.dc.html": {
       "x": 9560,
-      "y": 4803,
+      "y": 5183,
       "w": 680,
       "h": 764,
       "title": "14. Sozlamalar",
@@ -466,7 +466,7 @@
     },
     "P-Kirish.dc.html": {
       "x": 8800,
-      "y": 5753,
+      "y": 6133,
       "w": 680,
       "h": 643,
       "title": "15. Kirish",
@@ -478,7 +478,7 @@
     },
     "P-KlinikaOchish.dc.html": {
       "x": 9560,
-      "y": 5827,
+      "y": 6207,
       "w": 680,
       "h": 643,
       "title": "16. Klinika ochish",
@@ -490,7 +490,7 @@
     },
     "P-Litsenziya.dc.html": {
       "x": 10320,
-      "y": 5631,
+      "y": 6011,
       "w": 680,
       "h": 639,
       "title": "17. Litsenziya",
@@ -502,7 +502,7 @@
     },
     "P-NavbatEkrani.dc.html": {
       "x": 11080,
-      "y": 5631,
+      "y": 6011,
       "w": 680,
       "h": 600,
       "title": "18. Navbat ekrani",
@@ -1597,14 +1597,6 @@
       "title": "Bo‘sh, yuklanmoqda, xato",
       "page": "components"
     },
-    "TishYoy.dc.html": {
-      "x": 1100,
-      "y": 0,
-      "w": 480,
-      "h": 720,
-      "title": "Tishlar, og‘iz ko‘rinishi",
-      "page": "components"
-    },
     "TishIzoh.dc.html": {
       "x": 1660,
       "y": 0,
@@ -2127,7 +2119,7 @@
     },
     "P-Tolovlar.dc.html": {
       "x": 8800,
-      "y": 6636,
+      "y": 7016,
       "w": 680,
       "h": 586,
       "title": "19. To‘lovlar",
@@ -2139,7 +2131,7 @@
     },
     "P-Rejalar.dc.html": {
       "x": 9560,
-      "y": 6754,
+      "y": 7134,
       "w": 680,
       "h": 607,
       "title": "20. Rejalar",
@@ -2151,7 +2143,7 @@
     },
     "P-Retseptlar.dc.html": {
       "x": 10320,
-      "y": 6575,
+      "y": 6955,
       "w": 680,
       "h": 525,
       "title": "21. Retseptlar",
@@ -2163,7 +2155,7 @@
     },
     "P-Hamshira.dc.html": {
       "x": 11080,
-      "y": 6585,
+      "y": 6965,
       "w": 680,
       "h": 607,
       "title": "22. Tayyorgarlik",
@@ -2175,7 +2167,7 @@
     },
     "P-Buxgalter.dc.html": {
       "x": 8800,
-      "y": 7323,
+      "y": 7703,
       "w": 680,
       "h": 668,
       "title": "23. Pul",
@@ -2187,7 +2179,7 @@
     },
     "P-Texnik.dc.html": {
       "x": 9560,
-      "y": 7441,
+      "y": 7821,
       "w": 680,
       "h": 547,
       "title": "24. Buyurtmalar",
@@ -2199,7 +2191,7 @@
     },
     "P-Server.dc.html": {
       "x": 10320,
-      "y": 7262,
+      "y": 7642,
       "w": 680,
       "h": 595,
       "title": "25. Asosiy kompyuter topilmadi",
@@ -2211,7 +2203,7 @@
     },
     "P-Ruxsat.dc.html": {
       "x": 11080,
-      "y": 7272,
+      "y": 7652,
       "w": 680,
       "h": 525,
       "title": "26. Ruxsat yo‘q",
@@ -2683,7 +2675,7 @@
     },
     "P-Bot.dc.html": {
       "x": 8800,
-      "y": 8071,
+      "y": 8451,
       "w": 680,
       "h": 699,
       "title": "27. Bemor boti",
@@ -2811,7 +2803,7 @@
     },
     "P-Topilmadi.dc.html": {
       "x": 9560,
-      "y": 8118,
+      "y": 8498,
       "w": 680,
       "h": 448,
       "title": "28. Sahifa topilmadi",
@@ -2957,7 +2949,6 @@
     "Belgi.dc.html",
     "Tugma.dc.html",
     "BoshHolat.dc.html",
-    "TishYoy.dc.html",
     "TishIzoh.dc.html",
     "Narx.dc.html",
     "Qidiruv.dc.html",
@@ -3131,7 +3122,7 @@
     "gP0": {
       "kind": "title1",
       "x": 8800,
-      "y": 1894,
+      "y": 2274,
       "text": "Kundalik ish",
       "maxW": 1200,
       "page": "saas"
@@ -3139,7 +3130,7 @@
     "gP1": {
       "kind": "title1",
       "x": 8800,
-      "y": 3768,
+      "y": 4148,
       "text": "Boshqaruv",
       "maxW": 1200,
       "page": "saas"
@@ -3147,7 +3138,7 @@
     "gP2": {
       "kind": "title1",
       "x": 8800,
-      "y": 5511,
+      "y": 5891,
       "text": "Kirish va xizmat",
       "maxW": 1200,
       "page": "saas"
@@ -3227,7 +3218,7 @@
     "gP3": {
       "kind": "title1",
       "x": 8800,
-      "y": 6394,
+      "y": 6774,
       "text": "Lavozim ekranlari va ro‘yxatlar",
       "maxW": 1200,
       "page": "saas"
