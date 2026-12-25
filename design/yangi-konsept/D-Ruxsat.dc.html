@@ -2,18 +2,7 @@
 <html lang="uz"><head><meta charset="utf-8"><title>Ruxsat yo‘q</title></head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><style>body{margin:0}
-.d{display:flex;min-height:100vh;background:var(--bg);font-family:var(--font);font-size:var(--fs-m);line-height:1.4;color:var(--ink)}
-.d-main{flex:1;min-width:0;display:flex;flex-direction:column}.d-p{flex:1;display:flex;flex-direction:column;gap:var(--s4);padding:var(--s5) var(--s6)}
-.d h1{font-size:var(--fs-xl);font-weight:650;letter-spacing:-.015em;line-height:1.25}.d h2{font-size:var(--fs-l);font-weight:600;line-height:1.3}
-.d-hd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}.d-hd>h1,.d-hd>h2{margin-right:auto}
-.d-k{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);min-width:0}.d-k>.d-hd{padding:var(--s3) var(--s4);min-height:60px}
-.d-row{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:flex-start}.d-l{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:var(--s4)}.d-r{flex:0 1 328px;min-width:300px;display:flex;flex-direction:column;gap:var(--s4)}
-.d-m{color:var(--ink-2);font-size:var(--fs-s)}.d-c{display:contents}
-@media(max-width:1200px){.d-row>.d-r{flex:1 1 100%}.d-p{padding:var(--s4)}}
-.e-p{display:flex;flex-direction:column;gap:var(--s3);padding:0 var(--s4) var(--s4)}.e-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start}.e-2>div{display:flex;flex-direction:column;gap:var(--s4);min-width:0}.e-t{padding:0 var(--s4) var(--s2)}
-@media(max-width:1000px){.e-2{grid-template-columns:1fr}}
-</style></helmet>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><style>body{margin:0}</style></helmet>
 <div class="k-d d {{ tema }}" style="{{ root }}">
 <div class="d-c" data-layout-id="window-scope" onClick="{{ och }}"><dc-import name="DMenyu" til="{{ til }}" faol="{{ bolim }}" rol="{{ rol }}"></dc-import><div class="d-main"><dc-import name="DTepa" til="{{ til }}" rol="{{ rol }}" aloqa="{{ aloqa }}" uzildi="{{ uzildi }}"></dc-import><main class="d-p">
 <section class="d-k" style="flex:1;display:grid;place-items:center" data-layout-id="no-access"><div class="e-p" style="padding:var(--s8) var(--s4);max-width:420px;text-align:center;align-items:center"><dc-import name="DSarlavha" daraja="kirish" nom="{{ m.buBolimSizga }}" izoh="{{ izoh }}"></dc-import><sc-if value="{{ soralmagan }}" hint-placeholder-val="{{ true }}"><div class="d-c" data-layout-id="ask-access" onClick="{{ sora }}"><dc-import name="Tugma" matn="{{ m.rahbardanSorash }}" lid="tugma-Rahbardan so‘rash" ochirilgan="{{ uzildi }}" keng="true"></dc-import></div></sc-if><sc-if value="{{ soralgan }}" hint-placeholder-val="{{ false }}"><dc-import name="DXabar" tur="togri" matn="{{ m.sorovLolaSattorovaga }}" rol="status"></dc-import></sc-if><dc-import name="Tugma" matn="{{ m.boshSahifagaQaytish }}" lid="tugma-Bosh sahifaga qaytish" tur="yengil" keng="true" href="{{ uy }}"></dc-import></div></section></main></div><sc-if value="{{ oy }}" hint-placeholder-val="{{ false }}"><dc-import name="DOyna" til="{{ til }}" tur="{{ oy }}" uzildi="{{ uzildi }}"></dc-import></sc-if></div>
