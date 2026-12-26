@@ -4,43 +4,146 @@
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><style>body{margin:0}.q{min-height:100vh;background:var(--soft)}</style></helmet>
 <div class="{{ kls }}" style="{{ root }}">
-<main class="bt" data-layout-id="bot-chat" onClick="{{ bos }}"><header class="bt-h" data-layout-id="bot-header"><dc-import name="DAvatar" ism="Oq Tish"></dc-import><div><b>{{ m.klinika }}</b><span>{{ yozmoqda }}</span></div></header>
+<main class="bt" data-layout-id="bot-chat" onClick="{{ bos }}"><header class="bt-h" data-layout-id="bot-header"><dc-import name="DAvatar" ism="Oq Tish"></dc-import><div><b>{{ m.klinika }}</b><span>{{ m.bot }}</span></div></header>
 <div class="bt-s" data-layout-id="bot-messages" ref="{{ oxir }}"><sc-for list="{{ xabarlar }}" as="x" hint-placeholder-count="3"><dc-import name="DBotXabar" kim="{{ x.kim }}" bosh="{{ x.bosh }}" matn="{{ x.matn }}" vaqt="{{ x.vaqt }}" tugmalar="{{ x.tugmalar }}"></dc-import></sc-for></div>
-<sc-if value="{{ menyu }}" hint-placeholder-val="{{ true }}"><nav class="bt-m" aria-label="{{ m.menyu }}" data-layout-id="bot-menu"><dc-import name="Tugma" matn="{{ m.yozil }}" lid="tugma-Qabulga yozilish-yozil" keng="true" kod="yozil"></dc-import><dc-import name="Tugma" matn="{{ m.yozilish }}" lid="tugma-Yozilishlarim-yozilish" tur="oddiy" keng="true" kod="yozilish"></dc-import><dc-import name="Tugma" matn="{{ m.qarz }}" lid="tugma-Qarzim-qarz" tur="oddiy" keng="true" kod="qarz"></dc-import><dc-import name="Tugma" matn="{{ m.chek }}" lid="tugma-Cheklarim-chek" tur="oddiy" keng="true" kod="chek"></dc-import><dc-import name="Tugma" matn="{{ m.hujjat }}" lid="tugma-Hujjatlarim-hujjat" tur="oddiy" keng="true" kod="hujjat"></dc-import></nav></sc-if><sc-if value="{{ telkerak }}" hint-placeholder-val="{{ false }}"><nav class="bt-m" aria-label="{{ m.raqam }}" data-layout-id="bot-phone"><dc-import name="Tugma" matn="{{ m.tel }}" lid="tugma-Telefon raqamimni yuborish-tel" keng="true" kod="tel"></dc-import></nav></sc-if></main>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="bt-t" role="status">{{ toast }}</div></sc-if><sc-if value="{{ menyu }}" hint-placeholder-val="{{ true }}"><nav class="bt-m" aria-label="{{ m.menyu }}" data-layout-id="bot-menu"><dc-import name="Tugma" matn="{{ m.yozil }}" lid="tugma-Yozilish-yozil" keng="true" kod="yozil"></dc-import><dc-import name="Tugma" matn="{{ m.anketa }}" lid="tugma-Anketa-anketa" tur="oddiy" keng="true" kod="anketa"></dc-import><dc-import name="Tugma" matn="{{ m.yozilish }}" lid="tugma-Mening yozilishlarim-yozilish" tur="oddiy" keng="true" kod="yozilish"></dc-import><dc-import name="Tugma" matn="{{ m.qarz }}" lid="tugma-Balans-qarz" tur="oddiy" keng="true" kod="qarz"></dc-import><dc-import name="Tugma" matn="{{ m.reja }}" lid="tugma-Davolash rejam-reja" tur="oddiy" keng="true" kod="reja"></dc-import><dc-import name="Tugma" matn="{{ m.retsept }}" lid="tugma-Oxirgi retsept-retsept" tur="oddiy" keng="true" kod="retsept"></dc-import><dc-import name="Tugma" matn="{{ m.til }}" lid="tugma-Til-til" tur="oddiy" keng="true" kod="til"></dc-import><sc-if value="{{ oila }}" hint-placeholder-val="{{ false }}"><dc-import name="Tugma" matn="{{ m.bemor }}" lid="tugma-Bemor-bemor" tur="oddiy" keng="true" kod="bemor"></dc-import></sc-if></nav></sc-if><sc-if value="{{ telkerak }}" hint-placeholder-val="{{ false }}"><nav class="bt-m" aria-label="{{ m.raqam }}" data-layout-id="bot-phone"><dc-import name="Tugma" matn="{{ m.tel }}" lid="tugma-Telefonni ulashish-tel" keng="true" kod="tel"></dc-import></nav></sc-if></main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"section":"Holat","label":"Bot tili"},"bolim":{"editor":"enum","default":"yozilish","options":["yozilish","qarz","chek","hujjat"],"section":"Holat","label":"Bosilgan tugma"},"holat":{"editor":"enum","default":"filled","options":["filled","empty","loading","error","tanimaydi"],"section":"Holat","label":"Suhbat holati"},"tema":{"editor":"enum","default":"kunduz","options":["kunduz","tungi"],"section":"Tema","label":"Yorug‘ yoki qorong‘i"},"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":480,"height":900},"$states":{"filled":{},"qarz":{"bolim":"qarz"},"chek":{"bolim":"chek"},"hujjat":{"bolim":"hujjat"},"tanimaydi":{"holat":"tanimaydi"},"empty":{"holat":"empty"},"loading":{"holat":"loading"},"error":{"holat":"error"},"ruscha":{"til":"ru"}},"$data":{"entities":{"BotMessage":{"id":"string","kim":"string","bosh":"string?","matn":"string","vaqt":"string","tugmalar":"BotButton[]?"},"BotButton":{"matn":"string","kod":"string"}},"bind":{"xabarlar":"BotMessage[]"},"actions":{"linkPatientPhone":{"params":{"phone":"string"}},"listMyAppointments":{"params":{},"returns":"BotMessage"},"requestAppointment":{"params":{"day":"string"}},"requestAppointmentChange":{"params":{"appointmentId":"string"}},"cancelMyAppointment":{"params":{"appointmentId":"string"}},"getMyDebt":{"params":{},"returns":"BotMessage"},"sendMyReceipt":{"params":{"receiptId":"string"}},"sendMyDocument":{"params":{"documentId":"string"}}}}}'>
+<script type="text/x-dc" data-dc-script data-props='{"til":{"editor":"enum","default":"uz","options":["uz","ru"],"section":"Holat","label":"Bot tili"},"bolim":{"editor":"enum","default":"yozilish","options":["yozil","yozilish","qarz","retsept","reja","anketa","til","bemor","eslatma","sorov","chek"],"section":"Holat","label":"Suhbat"},"holat":{"editor":"enum","default":"filled","options":["filled","empty","tanimaydi","ochirilgan","cheklov"],"section":"Holat","label":"Suhbat holati"},"natija":{"editor":"enum","default":"asosiy","options":["asosiy","xabar","balanceCredit","sessionExpired","alreadyPending","noSlots","noBranches","requestDeclined","declinedNoReason","requestExpired","reminderUnavailable","reminderFailed","reminderAlready","notFound","notYours","not_found","not_own_contact","not_private","already_linked"],"section":"Holat","label":"Bot javobi"},"tema":{"editor":"enum","default":"kunduz","options":["kunduz","tungi"],"section":"Tema","label":"Yorug‘ yoki qorong‘i"},"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":480,"height":900},"$states":{"filled":{},"yozil":{"bolim":"yozil"},"qarz":{"bolim":"qarz"},"retsept":{"bolim":"retsept"},"reja":{"bolim":"reja"},"anketa":{"bolim":"anketa"},"til":{"bolim":"til"},"bemor":{"bolim":"bemor"},"eslatma":{"bolim":"eslatma"},"sorov":{"bolim":"sorov"},"chek":{"bolim":"chek"},"retsept-xabar":{"bolim":"retsept","natija":"xabar"},"avans":{"bolim":"qarz","natija":"balanceCredit"},"eskirgan":{"bolim":"yozil","natija":"sessionExpired"},"kutilmoqda":{"bolim":"yozil","natija":"alreadyPending"},"vaqt-yoq":{"bolim":"yozil","natija":"noSlots"},"filial-yoq":{"bolim":"yozil","natija":"noBranches"},"rad":{"bolim":"sorov","natija":"requestDeclined"},"rad-sababsiz":{"bolim":"sorov","natija":"declinedNoReason"},"muddati-otdi":{"bolim":"sorov","natija":"requestExpired"},"bajarilmadi":{"bolim":"eslatma","natija":"reminderUnavailable"},"xatolik":{"bolim":"eslatma","natija":"reminderFailed"},"allaqachon":{"bolim":"eslatma","natija":"reminderAlready"},"topilmadi":{"bolim":"eslatma","natija":"notFound"},"begona":{"bolim":"eslatma","natija":"notYours"},"empty":{"holat":"empty"},"qarz-yoq":{"bolim":"qarz","holat":"empty"},"reja-yoq":{"bolim":"reja","holat":"empty"},"retsept-yoq":{"bolim":"retsept","holat":"empty"},"ochirilgan":{"holat":"ochirilgan"},"cheklov":{"holat":"cheklov"},"tanimaydi":{"holat":"tanimaydi"},"raqam-topilmadi":{"natija":"not_found","holat":"tanimaydi"},"oz-raqami-emas":{"natija":"not_own_contact","holat":"tanimaydi"},"shaxsiy-emas":{"natija":"not_private","holat":"tanimaydi"},"boshqa-hisob":{"natija":"already_linked","holat":"tanimaydi"},"ruscha":{"til":"ru"}},"$data":{"entities":{"BotMessage":{"id":"string","kim":"string","bosh":"string?","matn":"string","vaqt":"string","tugmalar":"BotButton[][]?"},"BotButton":{"matn":"string","kod":"string"}},"bind":{"xabarlar":"BotMessage[]"},"actions":{"linkPatientPhone":{"params":{"phone":"string"}},"selectPatient":{"params":{"patientId":"string"}},"setMyLanguage":{"params":{"lang":"string"}},"listMyAppointments":{"params":{},"returns":"BotMessage"},"requestAppointment":{"params":{"branchId":"string","doctorId":"string?","start":"string"}},"requestAppointmentChange":{"params":{"appointmentId":"string"}},"confirmMyAppointment":{"params":{"appointmentId":"string"}},"cancelMyAppointment":{"params":{"appointmentId":"string"}},"getMyDebt":{"params":{},"returns":"BotMessage"},"getMyPlan":{"params":{},"returns":"BotMessage"},"getMyPrescription":{"params":{},"returns":"BotMessage"},"saveMyQuestionnaire":{"params":{"answers":"object"}}}}}'>
 class Component extends DCLogic {
   renderVals() {
-    const p = this.props, h = p.holat ?? 'filled', s = this.state ?? {}, dark = p.tema === 'tungi', a = p.accent ?? '#0b6a8f';
+    const p = this.props, h = p.holat ?? 'filled', nat = p.natija ?? 'asosiy', s = this.state ?? {}, dark = p.tema === 'tungi', a = p.accent ?? '#0b6a8f';
     const root = '--scale:' + (p.scale ?? 1) + ';--accent-0:' + a + ';--accent:' + a;
-    const RU = { 'Qabulga yozilish': 'Записаться на приём', Yozilishlarim: 'Мои записи', Qarzim: 'Мой долг', Cheklarim: 'Мои чеки', Hujjatlarim: 'Мои документы', 'Telefon raqamimni yuborish': 'Отправить мой номер', 'Bot menyusi': 'Меню бота', 'Telefon raqami': 'Номер телефона', 'Oq Tish klinikasi': 'Клиника Oq Tish', 'yozmoqda…': 'печатает…', bot: 'бот', 'Qaysi kuni kelmoqchisiz?': 'В какой день хотите прийти?', 'Ertaga, 25-dekabr': 'Завтра, 25 декабря', 'Shanba, 26-dekabr': 'Суббота, 26 декабря', 'Boshqa kun': 'Другой день', '25-dekabr': '25 декабря', '26-dekabr': '26 декабря', 'Hozircha yozilishingiz yo‘q.': 'Записей пока нет.', 'Shifokor Dilshod Karimov\nChilonzor filiali\n36-tish: plomba': 'Врач Dilshod Karimov\nФилиал Чиланзар\nЗуб 36: пломба', 'Boshqa vaqt so‘rash': 'Попросить другое время', 'Bekor qilish': 'Отменить', '29-dekabr, 10:00': '29 декабря, 10:00', 'Qarzingiz yo‘q.': 'Долга нет.', 'Kanal davolash: 600 000 so‘m\nOldindan to‘laganingiz: 200 000 so‘m\nKlinikada naqd yoki karta bilan to‘laysiz.': 'Лечение каналов: 600 000 сум\nВы уже оплатили: 200 000 сум\nОплатить можно в клинике, наличными или картой.', 'Qarzingiz 400 000 so‘m': 'Ваш долг 400 000 сум', 'Hali to‘lovingiz yo‘q.': 'Оплат пока нет.', 'Qaysi chekni yuboray?': 'Какой чек отправить?', '20-dekabr, 200 000 so‘m': '20 декабря, 200 000 сум', '10-dekabr, 90 000 so‘m': '10 декабря, 90 000 сум', 'Hali hujjatingiz yo‘q.': 'Документов пока нет.', 'Qaysi hujjatni yuboray?': 'Какой документ отправить?', 'Shartnoma, 10-dekabr': 'Договор, 10 декабря', 'Retsept, 10-dekabr': 'Рецепт, 10 декабря', 'Chek, 20-dekabr.pdf': 'Чек, 20 декабря.pdf', 'Chek, 10-dekabr.pdf': 'Чек, 10 декабря.pdf', 'Xizmat ko‘rsatish shartnomasi.pdf': 'Договор на оказание услуг.pdf', 'Retsept, 10-dekabr.pdf': 'Рецепт, 10 декабря.pdf', 'PDF fayl': 'Файл PDF', 'Assalomu alaykum! Klinikadagi ma’lumotlaringizni ko‘rish uchun telefon raqamingizni yuboring.': 'Здравствуйте! Чтобы увидеть свои данные в клинике, отправьте номер телефона.', 'Hozir javob bera olmadim. Birozdan keyin qayta urinib ko‘ring.': 'Не получилось ответить. Попробуйте чуть позже.', 'Qayta urinish': 'Повторить', 'Assalomu alaykum, Malika! Nimani ko‘rmoqchisiz?': 'Здравствуйте, Malika! Что хотите посмотреть?', 'So‘rovingiz klinikaga yuborildi. Vaqti tasdiqlansa, shu yerga xabar keladi.': 'Запрос отправлен в клинику. Когда время подтвердят, сюда придёт сообщение.', 'So‘rovingiz yuborildi. Yangi vaqt tasdiqlanguncha 29-dekabr, 10:00 saqlanib turadi.': 'Запрос отправлен. Пока новое время не подтвердят, запись на 29 декабря, 10:00 сохраняется.', '29-dekabr, 10:00 dagi yozilish bekor qilinsinmi?': 'Отменить запись на 29 декабря, 10:00?', 'Ha, bekor qilinsin': 'Да, отменить', 'Yo‘q, qolsin': 'Нет, оставить', 'Bu yozilish allaqachon bekor qilingan.': 'Эта запись уже отменена.', 'Yozilish bekor qilindi.': 'Запись отменена.', 'Yaxshi, sizni 29-dekabr, 10:00 da kutamiz.': 'Хорошо, ждём вас 29 декабря в 10:00.', 'Rahmat, Malika! Endi pastdagi tugmalardan foydalanishingiz mumkin.': 'Спасибо, Malika! Теперь можно пользоваться кнопками ниже.' }, tr = (q) => p.til === 'ru' ? RU[q] ?? q : q;
-    const B = (matn, tugmalar = [], bosh = '') => ({ kim: 'bot', bosh: tr(bosh), matn: tr(matn), tugmalar: tugmalar.map(([matn, kod]) => ({ matn: tr(matn), kod, lid: 'tugma-' + matn + '-' + kod })) }), Men = (matn) => ({ kim: 'men', bosh: '', matn: tr(matn), tugmalar: [] });
-    const bekor = !!s.bekor, bosh = h === 'empty', nom = { yozil: 'Qabulga yozilish', yozilish: 'Yozilishlarim', qarz: 'Qarzim', chek: 'Cheklarim', hujjat: 'Hujjatlarim' };
+    const RU = {
+      '📅 Yozilish': '📅 Записаться', '📋 Anketa': '📋 Анкета', '🌐 Til': '🌐 Язык', '👤 Bemor': '👤 Пациент', '📅 Mening yozilishlarim': '📅 Мои записи', '💳 Balans': '💳 Баланс', '🦷 Davolash rejam': '🦷 План лечения', '💊 Oxirgi retsept': '💊 Последний рецепт',
+      'Bot menyusi': 'Меню бота', 'Telefon raqami': 'Номер телефона', 'Oq Tish klinikasi': 'Клиника Oq Tish', bot: 'бот',
+      'Kerakli bo‘limni tanlang:': 'Выберите раздел:', 'Kimning nomidan davom etamiz?': 'От чьего имени продолжим?', '✅ Endi {} nomidan ishlaymiz.': '✅ Теперь действуем от имени: {}.',
+      'Qaysi filialga yozilmoqchisiz?': 'В какой филиал хотите записаться?', 'Shifokorni tanlang:': 'Выберите врача:', 'Farqi yo‘q': 'Не важно', 'Qaysi kun qulay?': 'Какой день удобен?', 'Bo‘sh vaqtni tanlang:': 'Выберите свободное время:',
+      'Bu kunga bo‘sh vaqt yo‘q. Boshqa kunni tanlang.': 'На этот день нет свободного времени. Выберите другой день.', 'Hozircha onlayn yozilish mavjud emas. Klinikaga murojaat qiling.': 'Онлайн-запись пока недоступна. Обратитесь в клинику.',
+      '⬅️ Orqaga': '⬅️ Назад', '✖️ Bekor qilish': '✖️ Отмена', 'Bekor qilindi.': 'Отменено.', 'Suhbat eskirdi. Qaytadan boshlang.': 'Диалог устарел. Начните заново.', 'Sizning so‘rovingiz ko‘rib chiqilmoqda. Registrator javobini kuting.': 'Ваша заявка уже рассматривается. Дождитесь ответа регистратора.',
+      '✅ So‘rov yuborildi: {}. Registrator tasdiqlagach, sizga xabar beramiz.': '✅ Заявка отправлена: {}. Мы сообщим, когда регистратор подтвердит.',
+      '✅ Boshqa vaqt so‘rovi yuborildi: {}. Registrator tasdiqlagach, xabar beramiz.': '✅ Заявка на другое время отправлена: {}. Мы сообщим, когда регистратор подтвердит.',
+      '✅ Yozilishingiz tasdiqlandi: {}.': '✅ Ваша запись подтверждена: {}.',
+      '❌ Afsuski, so‘rov rad etildi (Shifokor band). Boshqa vaqtni tanlab ko‘ring.': '❌ К сожалению, заявка отклонена (Врач занят). Попробуйте выбрать другое время.',
+      '❌ Afsuski, so‘rov rad etildi. Boshqa vaqtni tanlab ko‘ring.': '❌ К сожалению, заявка отклонена. Попробуйте выбрать другое время.',
+      '⌛ So‘rovingiz ({}) muddati o‘tdi va tasdiqlanmadi. Iltimos, boshqa vaqtni tanlab, qayta so‘rov yuboring.': '⌛ Срок вашей заявки ({}) истек, она не была подтверждена. Пожалуйста, выберите другое время и отправьте заявку заново.',
+      'Yozilish eslatmasi — Bemor: Malika Yusupova, {}': 'Напоминание о приёме — Пациент: Malika Yusupova, {}',
+      '✅ Kelaman': '✅ Приду', '🕒 Boshqa vaqt': '🕒 Другое время', '❌ Bekor': '❌ Отменить', '✅ Rahmat! Sizni kutamiz.': '✅ Спасибо! Ждём вас.', 'Yozilish bekor qilindi.': 'Запись отменена.', 'Allaqachon qayd etildi.': 'Уже учтено.',
+      "Hozir amalni bajarib bo'lmadi. Klinika siz bilan bog'lanadi.": 'Сейчас не удалось выполнить действие. Клиника свяжется с вами.', "Xatolik yuz berdi, amal bajarilmadi. Birozdan keyin qayta urinib ko'ring.": 'Произошла ошибка, действие не выполнено. Попробуйте ещё раз чуть позже.',
+      'Bu amal siz uchun mavjud emas.': 'Это действие вам недоступно.', 'Yozilish topilmadi.': 'Запись не найдена.',
+      '📅 Kelgusi yozilishlaringiz:': '📅 Ваши предстоящие записи:', 'Kelgusi yozilishlaringiz yo‘q. Yozilish uchun «📅 Yozilish» tugmasini bosing.': 'Предстоящих записей нет. Чтобы записаться, нажмите «📅 Записаться».', '❌ Bekor: {}': '❌ Отменить: {}',
+      '💳 Qarzingiz: 400 000 so‘m': '💳 Ваш долг: 400 000 сум', '💳 Avans (oldindan to‘lov): 200 000 so‘m': '💳 Аванс (предоплата): 200 000 сум', '💳 Qarzingiz yo‘q.': '💳 Долга нет.',
+      '🦷 Davolash rejangiz: Chap pastki tishlar\n✅ Kanal davolash\n🔄 Plomba\n⏳ Koronka\n➖ Tish tozalash\nJami: 1 800 000 so‘m': '🦷 Ваш план лечения: Chap pastki tishlar\n✅ Kanal davolash\n🔄 Plomba\n⏳ Koronka\n➖ Tish tozalash\nИтого: 1 800 000 сум', 'Hozircha faol davolash rejangiz yo‘q.': 'Активного плана лечения пока нет.',
+      '💊 Retsept (20.12.2026 12:30)\n• Amoksitsillin — 500 mg, kuniga 3 marta, 5 kun\n• Ibuprofen — 400 mg, og‘riqda, 3 kun': '💊 Рецепт (20.12.2026 12:30)\n• Amoksitsillin — 500 mg, 3 раза в день, 5 дн.\n• Ibuprofen — 400 mg, при боли, 3 дн.', 'Retseptlaringiz yo‘q.': 'Рецептов нет.',
+      '🧾 To‘lov qabul qilindi\nSumma: 200 000 so‘m\nSana: 20.12.2026 12:30\nChek: R-20261220-4F9A1C2B': '🧾 Оплата принята\nСумма: 200 000 сум\nДата: 20.12.2026 12:30\nЧек: R-20261220-4F9A1C2B',
+      'Bu ma‘lumotlar botda hozircha mavjud emas. Iltimos, klinikaga murojaat qiling.': 'Эти данные в боте сейчас недоступны. Пожалуйста, обратитесь в клинику.', 'Juda ko‘p so‘rov yubordingiz. Iltimos, bir daqiqadan keyin qayta urinib ko‘ring.': 'Слишком много запросов. Пожалуйста, повторите через минуту.',
+      'Shifokor uchun qisqa anketa (5 ta savol). Javoblar tibbiy kartaga qoralama sifatida tushadi.': 'Короткая анкета для врача (5 вопросов). Ответы попадут в медкарту как черновик.',
+      'Allergiyangiz bormi (dori, anesteziya, lateks)? Bo‘lsa, yozing; yo‘q bo‘lsa — «yo‘q».': 'Есть ли аллергия (лекарства, анестезия, латекс)? Если нет — напишите «нет».', 'Surunkali kasalliklaringiz bormi (diabet, yurak, qon bosimi va h.k.)?': 'Есть ли хронические заболевания (диабет, сердце, давление и т.д.)?', 'Hozir qanday dorilar qabul qilyapsiz?': 'Какие лекарства принимаете сейчас?', 'Homiladormisiz yoki emizikli davrdamisiz? (ixtiyoriy)': 'Беременны или кормите грудью? (необязательно)', 'Oldin og‘riqsizlantirishga (ukol) salbiy reaksiya bo‘lganmi?': 'Была ли ранее негативная реакция на обезболивание (укол)?',
+      '⏭ O‘tkazib yuborish': '⏭ Пропустить', '✅ Rahmat! Javoblaringiz shifokorga yuborildi.': '✅ Спасибо! Ваши ответы переданы врачу.', 'yo‘q': 'нет', 'Qon bosimi': 'Давление',
+      'Tilni tanlang:': 'Выберите язык:', '✅ Til o‘zgartirildi.': '✅ Язык изменён.'
+    };
+    let til = s.til ?? p.til;
+    const tr = (q, v) => { const t = til === 'ru' ? RU[q] ?? q : q; return v === undefined ? t : t.replace('{}', v); };
+    const T = (matn, kod) => ({ matn, kod, lid: 'tugma-' + matn + '-' + kod });
+    const K = (q, kod, v) => T(tr(q, v), kod);
+    const B = (q, tugmalar = [], v) => ({ kim: 'bot', bosh: '', matn: tr(q, v), tugmalar });
+    const Men = (q) => ({ kim: 'men', bosh: '', matn: tr(q), tugmalar: [] });
+    const xom = (matn, kim = 'bot') => ({ kim, bosh: '', matn, tugmalar: [] });
+    const qator = (list, n) => list.flatMap((_, i) => i % n ? [] : [list.slice(i, i + n)]);
+    const nom = { yozil: '📅 Yozilish', anketa: '📋 Anketa', yozilish: '📅 Mening yozilishlarim', qarz: '💳 Balans', reja: '🦷 Davolash rejam', retsept: '💊 Oxirgi retsept', til: '🌐 Til', bemor: '👤 Bemor' };
+    const bol = p.bolim ?? 'yozilish', bosh = h === 'empty';
+    let bekor = {}, kutish = nat === 'alreadyPending';
+    const YOZ = [['a1', '25.12.2026 10:00', 'Dilshod Karimov, Chilonzor'], ['a2', '29.12.2026 15:30', 'Nodira Aliyeva, Yunusobod']];
+    const BEMOR = ['Malika Yusupova', 'Aziz Yusupov'];
+    const SAVOL = ['Allergiyangiz bormi (dori, anesteziya, lateks)? Bo‘lsa, yozing; yo‘q bo‘lsa — «yo‘q».', 'Surunkali kasalliklaringiz bormi (diabet, yurak, qon bosimi va h.k.)?', 'Hozir qanday dorilar qabul qilyapsiz?', 'Homiladormisiz yoki emizikli davrdamisiz? (ixtiyoriy)', 'Oldin og‘riqsizlantirishga (ukol) salbiy reaksiya bo‘lganmi?'];
+    const KUTMOQDA = 'Sizning so‘rovingiz ko‘rib chiqilmoqda. Registrator javobini kuting.', YOPIQ = 'Hozircha onlayn yozilish mavjud emas. Klinikaga murojaat qiling.';
+    const bekorT = () => K('✖️ Bekor qilish', 'x'), nav = () => [K('⬅️ Orqaga', 'orqaga'), bekorT()];
+    const BOSQICH = {
+      filial: () => B('Qaysi filialga yozilmoqchisiz?', [[T('Chilonzor', 'filial:0'), T('Yunusobod', 'filial:1')], [bekorT()]]),
+      shifokor: () => B('Shifokorni tanlang:', [...qator(['Dilshod Karimov', 'Nodira Aliyeva'].map((d) => T(d, 'shifokor:' + d)), 2), [K('Farqi yo‘q', 'shifokor:')], nav()]),
+      kun: () => B('Qaysi kun qulay?', [...qator(['24.12', '25.12', '26.12', '27.12', '28.12', '29.12', '30.12'].map((d) => T(d, 'kun:' + d)), 4), nav()]),
+      vaqt: () => B('Bo‘sh vaqtni tanlang:', [...qator(['09:00', '09:30', '10:00', '11:30', '14:00', '15:30', '16:00', '17:30'].map((v) => T(v, 'vaqt:' + v)), 4), nav()])
+    };
+    const boshlash = () => kutish ? B(KUTMOQDA) : nat === 'noBranches' ? B(YOPIQ) : BOSQICH.filial();
+    const savol = (i) => B(SAVOL[i], i === 3 ? [[K('⏭ O‘tkazib yuborish', 'otkazish')]] : []);
+    const anketa = () => [{ ...savol(0), matn: tr('Shifokor uchun qisqa anketa (5 ta savol). Javoblar tibbiy kartaga qoralama sifatida tushadi.') + '\n\n' + tr(SAVOL[0]) }, Men('yo‘q'), savol(1), Men('Qon bosimi'), savol(2), Men('yo‘q'), savol(3)];
+    const xizmat = (javob) => h === 'cheklov' ? B('Juda ko‘p so‘rov yubordingiz. Iltimos, bir daqiqadan keyin qayta urinib ko‘ring.') : h === 'ochirilgan' ? B('Bu ma‘lumotlar botda hozircha mavjud emas. Iltimos, klinikaga murojaat qiling.') : javob();
+    const yozilishlar = () => {
+      const bor = bosh ? [] : YOZ.filter(([id]) => !bekor[id]);
+      if (!bor.length) return B('Kelgusi yozilishlaringiz yo‘q. Yozilish uchun «📅 Yozilish» tugmasini bosing.');
+      return { ...B('📅 Kelgusi yozilishlaringiz:', bor.map(([id, vaqt]) => [K('❌ Bekor: {}', 'rm-no:' + id, vaqt)])), matn: [tr('📅 Kelgusi yozilishlaringiz:'), ...bor.map(([, vaqt, kim]) => '• ' + vaqt + ' — ' + kim)].join('\n') };
+    };
+    const retsept = () => B('💊 Retsept (20.12.2026 12:30)\n• Amoksitsillin — 500 mg, kuniga 3 marta, 5 kun\n• Ibuprofen — 400 mg, og‘riqda, 3 kun');
     const J = {
-      yozil: () => [B('Qaysi kuni kelmoqchisiz?', [['Ertaga, 25-dekabr', 'kun:25-dekabr'], ['Shanba, 26-dekabr', 'kun:26-dekabr'], ['Boshqa kun', 'kun:boshqa kun']])],
-      yozilish: () => bosh || bekor ? [B('Hozircha yozilishingiz yo‘q.', [['Qabulga yozilish', 'yozil']])] : [B('Shifokor Dilshod Karimov\nChilonzor filiali\n36-tish: plomba', [['Boshqa vaqt so‘rash', 'vaqt'], ['Bekor qilish', 'bekor']], '29-dekabr, 10:00')],
-      qarz: () => bosh ? [B('Qarzingiz yo‘q.')] : [B('Kanal davolash: 600 000 so‘m\nOldindan to‘laganingiz: 200 000 so‘m\nKlinikada naqd yoki karta bilan to‘laysiz.', [], 'Qarzingiz 400 000 so‘m')],
-      chek: () => bosh ? [B('Hali to‘lovingiz yo‘q.')] : [B('Qaysi chekni yuboray?', [['20-dekabr, 200 000 so‘m', 'fayl:Chek, 20-dekabr'], ['10-dekabr, 90 000 so‘m', 'fayl:Chek, 10-dekabr']])],
-      hujjat: () => bosh ? [B('Hali hujjatingiz yo‘q.')] : [B('Qaysi hujjatni yuboray?', [['Shartnoma, 10-dekabr', 'fayl:Xizmat ko‘rsatish shartnomasi'], ['Retsept, 10-dekabr', 'fayl:Retsept, 10-dekabr']])]
+      yozil: boshlash,
+      anketa,
+      yozilish: () => xizmat(yozilishlar),
+      qarz: () => xizmat(() => B(bosh ? '💳 Qarzingiz yo‘q.' : nat === 'balanceCredit' ? '💳 Avans (oldindan to‘lov): 200 000 so‘m' : '💳 Qarzingiz: 400 000 so‘m')),
+      reja: () => xizmat(() => B(bosh ? 'Hozircha faol davolash rejangiz yo‘q.' : '🦷 Davolash rejangiz: Chap pastki tishlar\n✅ Kanal davolash\n🔄 Plomba\n⏳ Koronka\n➖ Tish tozalash\nJami: 1 800 000 so‘m')),
+      retsept: () => xizmat(() => bosh ? B('Retseptlaringiz yo‘q.') : retsept()),
+      til: () => B('Tilni tanlang:', [[T("O'zbekcha", 'lg:uz'), T('Русский', 'lg:ru')]]),
+      bemor: () => B('Kimning nomidan davom etamiz?', BEMOR.map((n, i) => [T(n, 'tanlash:' + i)]))
     };
-    const bol = J[p.bolim] ? p.bolim : 'yozilish', tani = h !== 'tanimaydi' || !!s.tani;
-    const ilk = h === 'tanimaydi' ? [B('Assalomu alaykum! Klinikadagi ma’lumotlaringizni ko‘rish uchun telefon raqamingizni yuboring.')] : h === 'loading' ? [Men(nom[bol])] : h === 'error' ? [Men(nom[bol]), B('Hozir javob bera olmadim. Birozdan keyin qayta urinib ko‘ring.', [['Qayta urinish', 'qayta:' + bol]])] : [B('Assalomu alaykum, Malika! Nimani ko‘rmoqchisiz?'), Men(nom[bol]), ...J[bol]()];
-    const qosh = (men, javob, o = {}) => this.setState({ ...o, x: [...(s.x ?? []), ...(men ? [Men(men)] : []), ...javob] });
+    const XATO = { reminderUnavailable: "Hozir amalni bajarib bo'lmadi. Klinika siz bilan bog'lanadi.", reminderFailed: "Xatolik yuz berdi, amal bajarilmadi. Birozdan keyin qayta urinib ko'ring." };
+    const TOAST = { reminderAlready: 'Allaqachon qayd etildi.', notFound: 'Yozilish topilmadi.', notYours: 'Bu amal siz uchun mavjud emas.' };
+    const SOROV = { requestDeclined: '❌ Afsuski, so‘rov rad etildi (Shifokor band). Boshqa vaqtni tanlab ko‘ring.', declinedNoReason: '❌ Afsuski, so‘rov rad etildi. Boshqa vaqtni tanlab ko‘ring.', requestExpired: '⌛ So‘rovingiz ({}) muddati o‘tdi va tasdiqlanmadi. Iltimos, boshqa vaqtni tanlab, qayta so‘rov yuboring.' };
+    const boshi = () => [B('Kerakli bo‘limni tanlang:'), Men(nom[bol] ?? nom.yozilish)];
+    const suhbat = () => {
+      if (bol === 'eslatma') return [B('Yozilish eslatmasi — Bemor: Malika Yusupova, {}', [[K('✅ Kelaman', 'rm-ok:a1'), K('🕒 Boshqa vaqt', 'rm-re:a1'), K('❌ Bekor', 'rm-no:a1')]], '25.12.2026 10:00'), ...(XATO[nat] ? [B(XATO[nat])] : [])];
+      if (bol === 'sorov') return [B(SOROV[nat] ?? '✅ Yozilishingiz tasdiqlandi: {}.', [], '28.12.2026 10:00')];
+      if (bol === 'chek') return [B('🧾 To‘lov qabul qilindi\nSumma: 200 000 so‘m\nSana: 20.12.2026 12:30\nChek: R-20261220-4F9A1C2B')];
+      if (bol === 'retsept' && nat === 'xabar') return [retsept()];
+      if (bol === 'yozil' && nat === 'sessionExpired') return [...boshi(), BOSQICH.vaqt(), B('Suhbat eskirdi. Qaytadan boshlang.')];
+      if (bol === 'yozil' && nat === 'noSlots') return [...boshi(), BOSQICH.kun(), B('Bu kunga bo‘sh vaqt yo‘q. Boshqa kunni tanlang.', [nav()])];
+      return [...boshi(), ...[(J[bol] ?? J.yozilish)()].flat()];
+    };
+    const ULASH = { not_found: '⚠️ Raqamingiz topilmadi. Klinikaga murojaat qiling.', not_own_contact: "⚠️ Faqat o'z raqamingizni ulashing.", not_private: '⚠️ Raqamni faqat botning shaxsiy chatida ulashing.', already_linked: "⚠️ Bu raqam boshqa Telegram hisobiga bog'langan. Klinikaga murojaat qiling." };
+    const tani = h !== 'tanimaydi' || !!s.tani;
+    const joriy = til;
+    til = p.til;
+    const ilk = h !== 'tanimaydi' ? suhbat() : [xom('Telefon raqamingizni ulashing:'), ...(ULASH[nat] ? [xom('+998 90 123 45 67', 'men'), xom(ULASH[nat])] : [])];
+    til = joriy;
+    bekor = s.bekor ?? {};
+    kutish = s.kutish ?? kutish;
+    const qadam = s.qadam !== undefined ? s.qadam : bol !== 'yozil' || ['alreadyPending', 'noBranches', 'sessionExpired'].includes(nat) ? null : nat === 'noSlots' ? 'kun' : 'filial';
+    const qosh = (javob, o = {}) => this.setState({ toast: '', ...o, x: [...(s.x ?? []), ...javob] });
+    const toast = (q) => this.setState({ toast: tr(q) });
+    const yozilish = (men, kochirish) => qosh([...men, boshlash()], kutish || nat === 'noBranches' ? {} : { qadam: 'filial', kochirish });
     const bos = (e) => {
-      const n = e.target.closest?.('button')?.name || e.target.name || '', [k, q] = n.split(':');
-      if (k === 'qayta') qosh('', J[q]());
-      else if (J[k]) qosh(nom[k], J[k]());
-      else if (k === 'kun') qosh(q[0].toUpperCase() + q.slice(1), [B('So‘rovingiz klinikaga yuborildi. Vaqti tasdiqlansa, shu yerga xabar keladi.')]);
-      else if (k === 'vaqt') qosh('Boshqa vaqt so‘rash', [B('So‘rovingiz yuborildi. Yangi vaqt tasdiqlanguncha 29-dekabr, 10:00 saqlanib turadi.')]);
-      else if (k === 'bekor') qosh('Bekor qilish', [B('29-dekabr, 10:00 dagi yozilish bekor qilinsinmi?', [['Ha, bekor qilinsin', 'ha'], ['Yo‘q, qolsin', 'qolsin']])]);
-      else if (k === 'ha') qosh('Ha, bekor qilinsin', [B(bekor ? 'Bu yozilish allaqachon bekor qilingan.' : 'Yozilish bekor qilindi.', [['Qabulga yozilish', 'yozil']])], { bekor: true });
-      else if (k === 'qolsin') qosh('Yo‘q, qolsin', [B(bekor ? 'Bu yozilish allaqachon bekor qilingan.' : 'Yaxshi, sizni 29-dekabr, 10:00 da kutamiz.')]);
-      else if (k === 'fayl') qosh('', [B('PDF fayl', [], q + '.pdf')]);
-      else if (k === 'tel') qosh('+998 90 123 45 67', [B('Rahmat, Malika! Endi pastdagi tugmalardan foydalanishingiz mumkin.')], { tani: true });
+      const n = e.target.closest?.('button')?.name || e.target.name || '', i = n.indexOf(':'), k = i < 0 ? n : n.slice(0, i), q = i < 0 ? '' : n.slice(i + 1);
+      if (!n) return;
+      if (k === 'tel') {
+        const javob = ULASH[nat];
+        qosh([xom('+998 90 123 45 67', 'men'), ...(javob ? [xom(javob)] : [xom("✅ Bog'landingiz — endi eslatmalar shu yerga keladi."), B('Kerakli bo‘limni tanlang:')])], { tani: !javob });
+      } else if (k === 'yozil') yozilish([Men(nom.yozil)], false);
+      else if (nom[k]) qosh([Men(nom[k]), ...[J[k]()].flat()]);
+      else if (k === 'x') qosh([B('Bekor qilindi.')], { qadam: null });
+      else if (['orqaga', 'filial', 'shifokor', 'kun', 'vaqt'].includes(k)) {
+        if (!qadam || (k === 'vaqt' && qadam !== 'vaqt')) qosh([B('Suhbat eskirdi. Qaytadan boshlang.')], { qadam: null });
+        else if (k === 'vaqt') qosh([B(s.kochirish ? '✅ Boshqa vaqt so‘rovi yuborildi: {}. Registrator tasdiqlagach, xabar beramiz.' : '✅ So‘rov yuborildi: {}. Registrator tasdiqlagach, sizga xabar beramiz.', [], (s.kun ?? '25.12') + '.2026 ' + q)], { qadam: null, kutish: true });
+        else {
+          const keyin = k === 'orqaga' ? { vaqt: 'kun', kun: 'shifokor' }[qadam] ?? 'filial' : { filial: 'shifokor', shifokor: 'kun', kun: 'vaqt' }[k];
+          qosh([BOSQICH[keyin]()], { qadam: keyin, ...(k === 'kun' ? { kun: q } : {}) });
+        }
+      } else if (k.startsWith('rm-')) {
+        if (TOAST[nat]) toast(TOAST[nat]);
+        else if (XATO[nat]) qosh([B(XATO[nat])]);
+        else if (bekor[q] || (k === 'rm-ok' && s.tasdiq)) toast('Allaqachon qayd etildi.');
+        else if (k === 'rm-ok') qosh([B('✅ Rahmat! Sizni kutamiz.')], { tasdiq: true });
+        else if (k === 'rm-no') qosh([B('Yozilish bekor qilindi.')], { bekor: { ...bekor, [q]: true } });
+        else yozilish([], true);
+      } else if (k === 'otkazish') {
+        if (!s.tugadi) qosh([savol(4), Men('yo‘q'), B('✅ Rahmat! Javoblaringiz shifokorga yuborildi.')], { tugadi: true });
+      } else if (k === 'lg') {
+        til = q;
+        qosh([B('✅ Til o‘zgartirildi.')], { til: q });
+      } else if (k === 'tanlash') qosh([B('✅ Endi {} nomidan ishlaymiz.', [], BEMOR[q])], { qadam: null, tugadi: true });
     };
-    return { kls: 'k-d d q' + (dark ? ' tungi' : ''), root, m: { yozil: tr('Qabulga yozilish'), yozilish: tr('Yozilishlarim'), qarz: tr('Qarzim'), chek: tr('Cheklarim'), hujjat: tr('Hujjatlarim'), tel: tr('Telefon raqamimni yuborish'), menyu: tr('Bot menyusi'), raqam: tr('Telefon raqami'), klinika: tr('Oq Tish klinikasi') }, yozmoqda: tr(h === 'loading' && !s.x ? 'yozmoqda…' : 'bot'), xabarlar: [...ilk, ...(s.x ?? [])].map((x, i) => ({ id: 'x' + i, vaqt: '12:4' + Math.min(9, i), ...x })), menyu: tani, telkerak: !tani, bos, oxir: (el) => { this.el = el; } };
+    const m = { menyu: tr('Bot menyusi'), raqam: tr('Telefon raqami'), klinika: tr('Oq Tish klinikasi'), bot: tr('bot'), tel: '📱 Telefonni ulashish' };
+    for (const [k, v] of Object.entries(nom)) m[k] = tr(v);
+    return { kls: 'k-d d q' + (dark ? ' tungi' : ''), root, m, oila: bol === 'bemor', toast: s.toast ?? (bol === 'eslatma' && TOAST[nat] ? tr(TOAST[nat]) : ''), xabarlar: [...ilk, ...(s.x ?? [])].map((x, i) => ({ id: 'x' + i, vaqt: '12:' + (40 + Math.min(19, i)), ...x })), menyu: tani, telkerak: !tani, bos, oxir: (el) => { this.el = el; } };
   }
+  componentDidMount() { this.componentDidUpdate(); }
   componentDidUpdate() { if (this.el) this.el.scrollTop = this.el.scrollHeight; }
 }
 </script>
