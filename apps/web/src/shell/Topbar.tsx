@@ -1,38 +1,32 @@
-import { Button, IconButton } from '@dental/ui';
-import { Burger, useMantineColorScheme } from '@mantine/core';
+import { Avatar, IconButton } from '@dental/ui';
+import { useDisclosure } from '@mantine/hooks';
 import { spotlight } from '@mantine/spotlight';
-import { Moon, PanelLeft, Plus, Search, Sun } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { NotificationBell } from '@/features/notifications/components/NotificationBell.tsx';
 import { useAuthStore } from '@/stores/auth-store.ts';
-import { useUiStore } from '@/stores/ui-store.ts';
+import { BranchSwitcher } from './BranchSwitcher';
+import { ProfileDialog } from './ProfileDialog';
+import { ConnectionIndicator } from './Sidebar';
 import classes from './Topbar.module.css';
 import { usePageTitle } from './use-page-title.ts';
 
-export function Topbar({
-  onBurger,
-  burgerOpened,
-}: {
-  onBurger: () => void;
-  burgerOpened: boolean;
-}) {
-  const { t, i18n } = useTranslation();
-  const { colorScheme, toggleColorScheme } = useMantineColorScheme();
-  const toggleSidebarRail = useUiStore((s) => s.toggleSidebarRail);
-  const navigate = useNavigate();
-  const { hasPermission } = useAuthStore();
+export function Topbar() {
+  const { t } = useTranslation();
+  const { user, roleKey, permissions } = useAuthStore();
+  const [profileOpened, profile] = useDisclosure(false);
   const titleKey = usePageTitle();
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);
 
+  const name = user?.fullName ?? user?.phone ?? '';
+  const roleName = permissions.includes('@owner')
+    ? t('nav.role_name.owner')
+    : roleKey
+      ? t(`nav.role_name.${roleKey}`, { defaultValue: '' })
+      : '';
+
   return (
     <div className={classes.bar}>
-      <Burger opened={burgerOpened} onClick={onBurger} hiddenFrom="sm" size="sm" />
-
-      <IconButton label={t('shell.toggle_sidebar')} onClick={toggleSidebarRail}>
-        <PanelLeft />
-      </IconButton>
-
       <span className={classes.pageTitle}>{t(titleKey)}</span>
 
       <button
@@ -46,45 +40,35 @@ export function Topbar({
         <span className={classes.kbd}>{isMac ? '⌘K' : 'Ctrl K'}</span>
       </button>
 
-      <span className={classes.spacer} />
+      <span className={classes.phoneOnly}>
+        <ConnectionIndicator compact />
+        <IconButton bordered label={t('shell.search_placeholder')} onClick={() => spotlight.open()}>
+          <Search />
+        </IconButton>
+      </span>
 
-      <IconButton
-        label={t(colorScheme === 'dark' ? 'shell.theme_light' : 'shell.theme_dark')}
-        onClick={toggleColorScheme}
-      >
-        {colorScheme === 'dark' ? <Sun /> : <Moon />}
-      </IconButton>
-
+      <BranchSwitcher />
       <NotificationBell />
 
-      <div className={classes.lang}>
-        <button
-          type="button"
-          data-active={i18n.language !== 'ru'}
-          aria-label={t('shell.lang_uz')}
-          onClick={() => i18n.changeLanguage('uz')}
-        >
-          UZ
-        </button>
-        <button
-          type="button"
-          data-active={i18n.language === 'ru'}
-          aria-label={t('shell.lang_ru')}
-          onClick={() => i18n.changeLanguage('ru')}
-        >
-          RU
-        </button>
-      </div>
-
-      {hasPermission('patient.create') && (
-        <Button
-          variant="primary"
-          iconLeft={<Plus size={16} />}
-          onClick={() => navigate('/patients/new')}
-        >
-          {t('nav.patient_new')}
-        </Button>
-      )}
+      <button
+        type="button"
+        className={classes.profile}
+        onClick={profile.open}
+        aria-label={t('layout.profile')}
+        title={name}
+      >
+        <Avatar name={name || '?'} size="md" />
+        <span className={`${classes.userName} ${classes.wide}`}>
+          <b>{name}</b>
+          <span data-testid="sidebar-role">{roleName || user?.phone}</span>
+        </span>
+      </button>
+      <ProfileDialog
+        opened={profileOpened}
+        onClose={profile.close}
+        name={name}
+        roleName={roleName}
+      />
     </div>
   );
 }

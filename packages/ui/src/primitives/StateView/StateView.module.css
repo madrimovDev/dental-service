@@ -24,28 +24,30 @@
 .title {
   font-weight: var(--fw-semibold);
   color: var(--text);
-  font-size: 15px;
+  font-size: var(--text-lg);
 }
 .description {
   color: var(--text-2);
-  font-size: 13px;
+  font-size: var(--text-base);
   max-width: 360px;
 }
 .retry {
   margin-top: 8px;
-  padding: 8px 16px;
+  min-height: var(--tap-min);
+  padding: 8px 20px;
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
+  border: 1px solid transparent;
+  background: var(--primary-tint);
+  color: var(--primary);
   cursor: pointer;
   font: inherit;
+  font-weight: var(--fw-bold);
 }
 .retry:hover {
-  background: var(--border);
+  border-color: var(--primary);
 }
 .retry:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 1px;
 }
 .action {

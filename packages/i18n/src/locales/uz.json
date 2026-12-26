@@ -76,7 +76,8 @@
     "archive": "Arxivlash",
     "date": "Sana",
     "patient": "Bemor",
-    "status": "Status"
+    "status": "Status",
+    "close": "Yopish"
   },
   "health": {
     "title": "Tizim holati",
@@ -238,9 +239,6 @@
       "boshqaruv": "Boshqaruv"
     },
     "role_group": {
-      "today": "Bugungi ish",
-      "patients_money": "Bemorlar va pul",
-      "treatment": "Davolash",
       "general": "Umumiy",
       "laboratory": "Laboratoriya"
     },
@@ -252,7 +250,13 @@
       "recalls": "Qayta chaqiruv",
       "lab": "Laboratoriya",
       "lab_orders": "Buyurtmalar",
-      "staff": "Xodimlar"
+      "staff": "Xodimlar",
+      "overview": "Boshqaruv",
+      "preparation": "Tayyorgarlik",
+      "money": "Pul",
+      "payments": "To'lovlar",
+      "payroll": "Oyliklar",
+      "plans": "Rejalar"
     },
     "role_name": {
       "owner": "Klinika egasi",
@@ -289,7 +293,10 @@
     "branch_switch_error": "Filialni almashtirib bo'lmadi",
     "lang_uz": "O'zbekcha",
     "lang_ru": "Ruscha",
-    "toggle_sidebar": "Yon panelni yig'ish"
+    "main_menu": "Asosiy menyu",
+    "more": "Yana",
+    "theme": "Mavzu",
+    "language": "Til"
   },
   "connection": {
     "lan": {

@@ -164,7 +164,7 @@
 /* ---- Right rail ---- */
 .rail {
   position: sticky;
-  top: 0;
+  top: calc(var(--app-shell-header-offset, 0px) + 12px);
   display: flex;
   flex-direction: column;
   gap: 16px;

@@ -7,6 +7,7 @@ import {
   CriticalActionDialog,
   IconButton,
   Input,
+  ModalSheet,
   Mono,
   PageHead,
   PatientFlag,
@@ -258,6 +259,7 @@ export function DesignSystemPage() {
           />
           <BridgeMenu />
           <BridgeModal />
+          <SheetDemo />
         </div>
       </Card>
     </div>
@@ -289,6 +291,31 @@ function BridgeModal() {
       <Modal opened={opened} onClose={close} title="Bridge test">
         <p>Modal fon'i --surface bilan mos bo'lishi kerak.</p>
       </Modal>
+    </>
+  );
+}
+
+function SheetDemo() {
+  const [opened, { open, close }] = useDisclosure(false);
+  return (
+    <>
+      <Button onClick={open}>ModalSheet</Button>
+      <ModalSheet
+        opened={opened}
+        onClose={close}
+        title="Yangi bemor"
+        closeLabel="Yopish"
+        actions={
+          <>
+            <Button onClick={close}>Bekor qilish</Button>
+            <Button variant="primary" onClick={close}>
+              Saqlash
+            </Button>
+          </>
+        }
+      >
+        <Input label="Ism" placeholder="Bemor ismi" />
+      </ModalSheet>
     </>
   );
 }

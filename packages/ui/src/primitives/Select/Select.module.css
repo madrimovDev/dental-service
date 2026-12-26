@@ -1,9 +1,9 @@
 .input {
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
   border-radius: var(--radius);
-  min-height: 36px;
+  min-height: var(--tap-min);
 }
 .input::placeholder {
   color: var(--text-3);

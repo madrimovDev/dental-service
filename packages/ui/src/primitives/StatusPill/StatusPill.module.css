@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   padding: 3px 10px;
   font-family: var(--font-sans);
   font-size: var(--text-xs);
@@ -13,8 +13,8 @@
   color: var(--st-done-fg);
 }
 .dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: currentColor;
   flex: none;

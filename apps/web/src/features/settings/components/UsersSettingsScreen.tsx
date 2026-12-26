@@ -271,8 +271,9 @@ export function UsersSettingsScreen() {
               background: 'var(--surface)',
               padding: 20,
               position: 'sticky',
-              top: 0,
-              maxHeight: 'calc(100vh - 96px)',
+              top: 'calc(var(--app-shell-header-offset, 0px) + 12px)',
+              maxHeight:
+                'calc(100dvh - var(--app-shell-header-offset, 0px) - var(--app-shell-footer-offset, 0px) - 24px)',
               overflowY: 'auto',
             }}
           >

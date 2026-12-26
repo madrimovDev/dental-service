@@ -33,7 +33,7 @@
   font-weight: var(--fw-bold);
 }
 .action {
-  min-height: 44px;
+  min-height: var(--tap-min);
   padding: 0 12px;
   border: 0;
   background: transparent;

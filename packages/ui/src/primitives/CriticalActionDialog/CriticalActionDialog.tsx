@@ -1,5 +1,6 @@
-import { Modal } from '@mantine/core';
 import { type ReactNode, useEffect, useState } from 'react';
+import { Button } from '../Button';
+import { ModalSheet } from '../ModalSheet';
 import classes from './CriticalActionDialog.module.css';
 
 export interface CriticalActionReason {
@@ -57,34 +58,39 @@ export function CriticalActionDialog({
   const canConfirm = (!needsReason || reason !== null) && !confirmDisabled;
 
   return (
-    <Modal
+    <ModalSheet
       opened={opened}
       onClose={onSafe}
-      withCloseButton={false}
       closeOnClickOutside={false}
-      centered
-      size={520}
-      radius="lg"
-      transitionProps={{ duration: 0 }}
-      classNames={{ content: classes.content, body: classes.body }}
-      aria-label={typeof title === 'string' ? title : undefined}
+      title={
+        <span className={classes.head}>
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          >
+            <path d="M12 3 2 21h20zM12 10v5M12 18v.01" />
+          </svg>
+          {title}
+        </span>
+      }
+      actions={
+        <>
+          <Button disabled={!canConfirm} onClick={() => onConfirm(reason)}>
+            {dangerLabel}
+          </Button>
+          <Button variant="primary" onClick={onSafe}>
+            {safeLabel}
+          </Button>
+        </>
+      }
     >
-      <div className={classes.head}>
-        <svg
-          aria-hidden="true"
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        >
-          <path d="M12 3 2 21h20zM12 10v5M12 18v.01" />
-        </svg>
-        <strong>{title}</strong>
-      </div>
-      <div className={classes.message}>{children}</div>
+      <div>{children}</div>
       {needsReason && (
         <div className={classes.reasons} role="radiogroup" aria-label={reasonsLabel}>
           {reasons.map((r) => (
@@ -102,19 +108,6 @@ export function CriticalActionDialog({
           ))}
         </div>
       )}
-      <div className={classes.actions}>
-        <button
-          type="button"
-          className={classes.danger}
-          disabled={!canConfirm}
-          onClick={() => onConfirm(reason)}
-        >
-          {dangerLabel}
-        </button>
-        <button type="button" className={classes.safe} onClick={onSafe}>
-          {safeLabel}
-        </button>
-      </div>
-    </Modal>
+    </ModalSheet>
   );
 }

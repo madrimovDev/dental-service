@@ -1,61 +1,61 @@
-/* @dental/ui — design tokens (Dental OS palette, DS0.1).
+/* @dental/ui — design tokens (Chinni palette, DS0.1).
    Vizual haqiqat manbasi. Mantine theme + cssVariablesResolver bularga ergashadi.
    Dark mode: [data-mantine-color-scheme="dark"] (Mantine qo'yadi). */
 
 :root {
-  /* --- primary: teal scale (Dental OS) --- */
-  --teal-50: #e7f6f1;
-  --teal-100: #c6efe6;
-  --teal-200: #9ce2d3;
-  --teal-300: #62d2bf;
-  --teal-400: #2cb9a2;
-  --teal-500: #15a18c;
-  --teal-600: #0b7a6b;
-  --teal-700: #096154;
-  --teal-800: #0a4e45;
-  --teal-900: #0a3f38;
+  /* --- primary: teal scale (Chinni) --- */
+  --teal-50: #e4eff3;
+  --teal-100: #d3e5ed;
+  --teal-200: #bcd8e5;
+  --teal-300: #a2c8db;
+  --teal-400: #84b6cf;
+  --teal-500: #4a95b5;
+  --teal-600: #0b6a8f;
+  --teal-700: #095878;
+  --teal-800: #084861;
+  --teal-900: #06384c;
 
-  /* --- danger red scale (Dental OS) --- */
-  --red-50: #fbe7e5;
-  --red-100: #f8d2cf;
-  --red-200: #f0aea9;
-  --red-300: #e88882;
-  --red-400: #f26b64;
-  --red-500: #dc4b47;
-  --red-600: #cc3d3a;
-  --red-700: #a82f2d;
-  --red-800: #842523;
-  --red-900: #5e1a18;
-  --red-bg: #fbe7e5;
+  /* --- danger red scale (Chinni) --- */
+  --red-50: #fde2e5;
+  --red-100: #fbccd2;
+  --red-200: #fdb8c1;
+  --red-300: #ffa6b2;
+  --red-400: #ff94a3;
+  --red-500: #e0566a;
+  --red-600: #c4203a;
+  --red-700: #9a1c33;
+  --red-800: #7c1629;
+  --red-900: #5a101e;
+  --red-bg: #fde2e5;
 
   /* --- neutral: cool slate w/ faint teal undertone --- */
   --neutral-0: #ffffff;
-  --neutral-50: #f4f9f8;
-  --neutral-100: #e9f2ef;
-  --neutral-200: #dce7e4;
-  --neutral-300: #c4d6d2;
-  --neutral-400: #8aa39e;
-  --neutral-500: #5e7c77;
-  --neutral-600: #41605b;
-  --neutral-700: #2c4641;
-  --neutral-800: #16302c;
-  --neutral-900: #0e1f1d;
+  --neutral-50: #f3f7f8;
+  --neutral-100: #e9eff2;
+  --neutral-200: #dfe8ec;
+  --neutral-300: #c5d2d8;
+  --neutral-400: #8fa3ad;
+  --neutral-500: #748994;
+  --neutral-600: #4c5f69;
+  --neutral-700: #33464f;
+  --neutral-800: #1d3039;
+  --neutral-900: #11232b;
 
   /* --- semantic aliases (light) --- */
-  --bg: #f1f3ef;
+  --bg: #e9eff2;
   --surface: #ffffff;
-  --surface-2: #f6f8f4;
+  --surface-2: #f3f7f8;
   --surface-raised: #ffffff;
-  --sidebar: #fafbf8;
-  --border: #e4e8e1;
-  --border-subtle: #eef1ec;
-  --border-strong: #d3d9cf;
-  --text: #192420;
-  --text-2: #4c5852;
-  --text-3: #7a857e;
+  --sidebar: #ffffff;
+  --border: #e3eaed;
+  --border-subtle: #edf2f4;
+  --border-strong: #748994;
+  --text: #11232b;
+  --text-2: #4c5f69;
+  --text-3: var(--text-2);
   --text-on-primary: #ffffff;
   --text-on-danger: #ffffff;
-  /* ink aliases — same as text, added for Dental OS naming convention */
+  /* ink aliases — same as text, added for Chinni naming convention */
   --ink: var(--text);
   --ink-2: var(--text-2);
   --ink-3: var(--text-3);
@@ -63,44 +63,50 @@
   --primary: var(--teal-600);
   --primary-hover: var(--teal-700);
   --primary-strong: var(--teal-700);
-  --primary-tint: #e6f4f0;
-  --primary-tint-2: #c9e7df;
+  --primary-tint: #e4eff3;
+  --primary-tint-2: #d3e5ed;
   --primary-soft: var(--primary-tint);
-  --focus-ring: color-mix(in srgb, var(--teal-600) 40%, transparent);
-  --success: var(--teal-600);
-  --success-bg: #e6f4f0;
+  --focus-ring: var(--primary);
+  --success: #0c5a38;
+  --success-bg: #d8f2e2;
   --success-soft: var(--success-bg);
-  --warning: #946009;
-  --warning-bg: #f7ecd6;
+  --warning: #6f4600;
+  --warning-bg: #ffefc7;
   --warning-soft: var(--warning-bg);
   --danger: var(--red-600);
-  --danger-bg: #fef5f4;
+  --danger-hover: var(--red-700);
+  --danger-bg: #fdf0f2;
   --danger-soft: var(--danger-bg);
-  --info: #2760c4;
-  --info-bg: #e2eafb;
+  --info: #4140a8;
+  --info-bg: #e8e8fc;
   --info-soft: var(--info-bg);
   --violet: #7143cc;
   --violet-soft: #ece4fb;
+  --now: var(--red-600);
+  --text-on-now: #ffffff;
+  --rail: #082f3e;
+  --text-on-rail: #ffffff;
+  --veil: rgba(8, 32, 42, 0.5);
 
   /* --- holat lug'ati (UI-0 1.2): 6 ma'no, fon/matn --- */
-  --st-planned-bg: #e8eefb;
-  --st-planned-fg: #1f4f9e;
-  --st-confirmed-bg: #e7f6f1;
-  --st-confirmed-fg: #096154;
-  --st-waiting-bg: #fbf1dd;
-  --st-waiting-fg: #7a4f0a;
-  --st-active-bg: #0b7a6b;
-  --st-active-fg: #ffffff;
-  --st-done-bg: #f1f3ef;
-  --st-done-fg: #4c5852;
-  --st-done-border: #d3d9d0;
-  --st-failed-bg: #fbe7e5;
-  --st-failed-fg: #842523;
+  --st-planned-bg: #e8e8fc;
+  --st-planned-fg: #4140a8;
+  --st-confirmed-bg: #e4eff3;
+  --st-confirmed-fg: #0b6a8f;
+  --st-waiting-bg: #ffefc7;
+  --st-waiting-fg: #6f4600;
+  --st-active-bg: #d8f2e2;
+  --st-active-fg: #0c5a38;
+  --st-done-bg: #dfe8ec;
+  --st-done-fg: #46565f;
+  --st-done-border: #c5d2d8;
+  --st-failed-bg: #fde2e5;
+  --st-failed-fg: #9a1c33;
 
-  /* --- elevation (light, Dental OS) --- */
-  --shadow-sm: 0 1px 2px rgba(25, 40, 35, 0.04), 0 1px 1px rgba(25, 40, 35, 0.02);
-  --shadow: 0 2px 6px rgba(25, 40, 35, 0.05), 0 12px 30px -10px rgba(25, 40, 35, 0.09);
-  --shadow-lg: 0 24px 64px -14px rgba(25, 40, 35, 0.24), 0 8px 22px -10px rgba(25, 40, 35, 0.12);
+  /* --- elevation (light, Chinni) --- */
+  --shadow-sm: 0 1px 2px rgba(12, 42, 56, 0.1), 0 3px 10px rgba(12, 42, 56, 0.07);
+  --shadow: 0 2px 6px rgba(12, 42, 56, 0.08), 0 12px 30px -10px rgba(12, 42, 56, 0.18);
+  --shadow-lg: 0 24px 70px rgba(12, 31, 41, 0.32);
 
   /* --- spacing (4px base) --- */
   --space-0: 0;
@@ -116,11 +122,11 @@
 
   /* --- radius --- */
   --radius-xs: 5px;
-  --radius-sm: 6px;
-  --radius: 8px;
-  --radius-md: 9px;
-  --radius-lg: 12px;
-  --radius-xl: 14px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
   --radius-card: 16px;
   --radius-pill: 999px;
 
@@ -129,10 +135,10 @@
   --dur-fast: 0.12s;
   --dur: 0.2s;
 
-  /* --- layout (Dental OS) --- */
-  --topbar-h: 62px;
-  --sidebar-w: 266px;
-  --sidebar-rail-w: 76px;
+  /* --- layout (Chinni) --- */
+  --topbar-h: 64px;
+  --sidebar-w: 224px;
+  --bottomnav-h: 0px;
   --content-max: 1320px;
 
   /* --- bosish zonasi (UI-0 1.1) --- */
@@ -140,7 +146,7 @@
   --tap-chair: 60px; /* kreslo yoni */
 
   /* --- typography --- */
-  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --text-2xs: 12px; /* faqat badge */
   --text-xs: 13px;
@@ -163,53 +169,72 @@
   --num: "tnum" 1;
 }
 
+@media (max-width: 1200px) {
+  :root {
+    --sidebar-w: 96px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --bottomnav-h: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (pointer: coarse) {
+  :root {
+    --tap-min: 48px;
+  }
+}
+
 [data-mantine-color-scheme="dark"] {
-  --bg: #0b100e;
-  --surface: #161f1b;
-  --surface-2: #1d2824;
-  --surface-raised: #1d2824;
-  --sidebar: #0e1512;
-  --border: #2a352f;
-  --border-subtle: #172e2a;
-  --border-strong: #3b4a43;
-  --text: #edf2ef;
-  --text-2: #aab6b0;
-  --text-3: #7e8b84;
-  --text-on-primary: #04130f;
-  --text-on-danger: #2a0f0d;
+  --bg: #0c161b;
+  --surface: #142229;
+  --surface-2: #1b2c34;
+  --surface-raised: #1b2c34;
+  --sidebar: #142229;
+  --border: #2a3e47;
+  --border-subtle: #20323a;
+  --border-strong: #6b8592;
+  --text: #e8f0f3;
+  --text-2: #a5b8c1;
+  --text-on-primary: #06202c;
+  --text-on-danger: #2b060c;
   --primary: var(--teal-400);
-  --primary-hover: #40cfb7;
-  --primary-strong: #40cfb7;
-  --primary-tint: #16332c;
-  --primary-tint-2: #1b3d38;
-  --primary-soft: #16332c;
-  --focus-ring: color-mix(in srgb, var(--teal-400) 45%, transparent);
-  --success: #2cb9a2;
-  --success-bg: #16332c;
-  --warning: #e4ab44;
-  --warning-bg: #332814;
-  --danger: #f26b64;
-  --danger-bg: #341917;
-  --info: #6a9bf2;
-  --info-bg: #172642;
+  --primary-hover: #9dc6da;
+  --primary-strong: #9dc6da;
+  --primary-tint: #263a44;
+  --primary-tint-2: #31505e;
+  --primary-soft: #263a44;
+  --success: #9fe5be;
+  --success-bg: #10402a;
+  --warning: #ffd98a;
+  --warning-bg: #43330c;
+  --danger: #ff94a3;
+  --danger-hover: #ffb3be;
+  --danger-bg: #3a1820;
+  --info: #cdcdff;
+  --info-bg: #2d2d5e;
   --violet: #b093ee;
   --violet-soft: #241b39;
-  --st-planned-bg: #172642;
-  --st-planned-fg: #8fb4f7;
-  --st-confirmed-bg: #16332c;
-  --st-confirmed-fg: #4fd0b9;
-  --st-waiting-bg: #332814;
-  --st-waiting-fg: #e4ab44;
-  --st-active-bg: #2cb9a2;
-  --st-active-fg: #04130f;
-  --st-done-bg: #1d2824;
-  --st-done-fg: #aab6b0;
-  --st-done-border: #3b4a43;
-  --st-failed-bg: #341917;
-  --st-failed-fg: #f58a84;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --now: var(--red-400);
+  --text-on-now: #2b060c;
+  --rail: #061b24;
+  --veil: rgba(0, 6, 10, 0.66);
+  --st-planned-bg: #2d2d5e;
+  --st-planned-fg: #cdcdff;
+  --st-confirmed-bg: #263a44;
+  --st-confirmed-fg: #84b6cf;
+  --st-waiting-bg: #43330c;
+  --st-waiting-fg: #ffd98a;
+  --st-active-bg: #10402a;
+  --st-active-fg: #9fe5be;
+  --st-done-bg: #24353d;
+  --st-done-fg: #b9cad2;
+  --st-done-border: #3d525d;
+  --st-failed-bg: #511c28;
+  --st-failed-fg: #ffc0c8;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
   --shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 14px 34px -10px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 28px 68px -14px rgba(0, 0, 0, 0.62), 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.6);
 }
 
 /* opt-in typography helpers (primitivlar var() ishlatadi, bular qulaylik uchun) */

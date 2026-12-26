@@ -1,0 +1,29 @@
+.overlay {
+  background: var(--veil);
+}
+.content {
+  background: var(--surface);
+}
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.title {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  line-height: var(--lh-snug);
+}
+.body {
+  padding-top: var(--mb-padding, var(--mantine-spacing-md));
+}
+
+@media (max-width: 600px) {
+  .root:not([data-full-screen]) .inner {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .root:not([data-full-screen]) .content {
+    flex: 0 0 100%;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+}

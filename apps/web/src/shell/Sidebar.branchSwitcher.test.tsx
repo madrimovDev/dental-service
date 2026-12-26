@@ -1,16 +1,15 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../test-utils';
-import { Sidebar } from './Sidebar';
+import { BranchSwitcher } from './BranchSwitcher';
 
 /**
- * FX-74 — «Barcha filiallar» bandi sidebar menyusida yo'q: workspace almashtirish `branchId`siz
+ * FX-74 — «Barcha filiallar» bandi filial menyusida yo'q: workspace almashtirish `branchId`siz
  * eng eski filialga o'tkazadi (yorliq natijaga mos emas). Faqat aniq filiallar tanlanadi.
  */
 let mockActiveBranchId: string | null = 'b1';
 const mutate = vi.fn();
 
-vi.mock('@/features/license', () => ({ useLicenseStatus: () => ({ data: undefined }) }));
 vi.mock('@/stores/auth-store.ts', () => ({
   useAuthStore: (sel?: (s: unknown) => unknown) => {
     const state = {
@@ -27,10 +26,6 @@ vi.mock('@/stores/auth-store.ts', () => ({
     };
     return sel ? sel(state) : state;
   },
-}));
-vi.mock('@/stores/ui-store.ts', () => ({
-  useUiStore: (sel: (s: { sidebarRail: boolean; toggleSidebarRail: () => void }) => unknown) =>
-    sel({ sidebarRail: false, toggleSidebarRail: () => {} }),
 }));
 vi.mock('@/features/auth', () => ({
   useWorkspaceBranches: () => ({
@@ -51,9 +46,9 @@ afterEach(() => {
   mutate.mockClear();
 });
 
-describe('Sidebar filial menyusi (FX-74)', () => {
+describe('BranchSwitcher filial menyusi (FX-74)', () => {
   it("allowAllBranches=true bo'lsa ham «Barcha filiallar» bandi yo'q — faqat aniq filiallar", async () => {
-    renderApp(<Sidebar />);
+    renderApp(<BranchSwitcher />);
     fireEvent.click(screen.getByRole('button', { name: 'Filialni tanlash' }));
     expect(await screen.findByRole('menuitem', { name: 'Chilonzor' })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Markaz' })).toBeInTheDocument();
@@ -63,7 +58,7 @@ describe('Sidebar filial menyusi (FX-74)', () => {
 
   it("faol filial yo'q bo'lsa sarlavha «Barcha filiallar» demaydi", () => {
     mockActiveBranchId = null;
-    renderApp(<Sidebar />);
+    renderApp(<BranchSwitcher />);
     expect(screen.queryByText('Barcha filiallar')).toBeNull();
   });
 });
