@@ -22,7 +22,7 @@ export interface ReceiptModalProps {
 
 /**
  * Print-ready chek hujjati (paper). DS0 token/dark-mode'dan MUSTAQIL:
- * literal 'Hanken Grotesk' (matn) + 'JetBrains Mono' (raqamlar/chek raqami) +
+ * literal shriftlar (matn va raqamlar/chek raqami) +
  * fiks light palitra. Yagona dinamik = i18n matnlar + `t('common.currency')`
  * (formatCurrency/formatNumber, CLI-166).
  *

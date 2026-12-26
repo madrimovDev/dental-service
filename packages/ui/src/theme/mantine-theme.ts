@@ -95,9 +95,18 @@ export const mantineTheme = createTheme({
     NumberInput: tapInput,
     Select: tapInput,
     MultiSelect: tapInput,
+    Autocomplete: tapInput,
+    TagsInput: tapInput,
+    FileInput: tapInput,
+    DateInput: tapInput,
+    DatePickerInput: tapInput,
+    TimeInput: tapInput,
     Checkbox: { defaultProps: { radius: 'xs', iconColor: 'var(--text-on-primary)' } },
     Radio: { defaultProps: { iconColor: 'var(--text-on-primary)' } },
     Modal: { defaultProps: { radius: 'lg' }, classNames: modalClasses },
+    Indicator: {
+      vars: () => ({ root: { '--indicator-text-color': 'var(--text-on-danger)' } }),
+    },
     Pagination: {
       vars: () => ({ root: { '--pagination-active-color': 'var(--text-on-primary)' } }),
     },
