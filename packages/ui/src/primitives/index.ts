@@ -7,6 +7,7 @@ export * from './ConnectionStatus';
 export * from './CriticalActionDialog';
 export * from './IconButton';
 export * from './Input';
+export * from './ModalSheet';
 export * from './PatientFlag';
 export * from './PhoneInput';
 export * from './Select';

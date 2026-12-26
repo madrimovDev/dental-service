@@ -1,7 +1,7 @@
 .root {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
   padding: 15px 16px;
   box-shadow: var(--shadow-sm);
 }

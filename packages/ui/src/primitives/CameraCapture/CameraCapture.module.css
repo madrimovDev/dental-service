@@ -46,5 +46,5 @@
   gap: 8px;
 }
 .actions > button {
-  min-height: 44px;
+  min-height: var(--tap-min);
 }

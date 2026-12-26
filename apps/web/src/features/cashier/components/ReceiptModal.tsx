@@ -79,7 +79,7 @@ export function ReceiptModal({
     serverPct ?? (subtotal > 0 ? Math.round((transaction.discount / subtotal) * 10_000) / 100 : 0);
   const discountReason = detail?.discountReason ?? null;
 
-  const sans = "'Hanken Grotesk', sans-serif";
+  const sans = "'Inter Variable', sans-serif";
   const mono = "'JetBrains Mono', monospace";
   const ink = '#192420';
   const muted = '#5a6a64';

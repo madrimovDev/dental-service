@@ -4,8 +4,8 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: var(--radius-lg);
-  background: var(--text);
-  color: var(--surface);
+  background: var(--rail);
+  color: var(--text-on-rail);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   box-shadow: var(--shadow-lg);
@@ -13,30 +13,31 @@
 .root[data-floating="true"] {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(var(--app-shell-footer-offset, 0px) + 24px);
   transform: translateX(-50%);
   z-index: 1000;
-  max-width: calc(100vw - 32px);
+  width: max-content;
+  max-width: calc(100vw - 24px);
 }
 .text {
   margin-right: auto;
 }
 .undo {
-  min-height: 44px;
+  min-height: var(--tap-min);
   padding: 0 14px;
   border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--surface) 55%, transparent);
+  border: 1px solid currentColor;
   background: transparent;
-  color: var(--surface);
+  color: inherit;
   font: inherit;
   font-weight: var(--fw-bold);
   cursor: pointer;
   white-space: nowrap;
 }
 .undo:hover {
-  background: color-mix(in srgb, var(--surface) 15%, transparent);
+  background: rgba(255, 255, 255, 0.15);
 }
 .undo:focus-visible {
-  outline: 2px solid var(--surface);
+  outline: 3px solid currentColor;
   outline-offset: 2px;
 }

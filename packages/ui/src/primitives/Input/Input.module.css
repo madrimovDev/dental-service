@@ -28,18 +28,18 @@
   gap: 9px;
   width: 100%;
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   padding: 9px 11px;
-  min-height: 36px;
+  min-height: var(--tap-min);
   transition: border-color var(--dur-fast);
 }
 .wrap:focus-within {
   border-color: var(--primary);
-  outline: 2px solid var(--focus-ring);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 0;
 }
 .wrap[data-invalid="true"] {

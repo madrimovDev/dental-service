@@ -4,6 +4,7 @@
   border-bottom: 1px solid var(--border);
 }
 .tab {
+  min-height: var(--tap-min);
   padding: 9px 13px;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -29,15 +30,19 @@
 /* pill variant — root'dagi data-variant orqali */
 [data-variant="pill"] .list {
   border: none;
-  gap: 6px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--st-done-bg);
 }
 [data-variant="pill"] .tab {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  flex: 1;
+  border: 0;
+  border-radius: var(--radius-sm);
   margin-bottom: 0;
 }
 [data-variant="pill"] .tab[data-active] {
-  background: var(--primary-tint);
-  border-color: var(--primary);
-  color: var(--primary-hover);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
 }

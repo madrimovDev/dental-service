@@ -20,5 +20,5 @@ export const cssVarsResolver: CSSVariablesResolver = () => ({
     '--mantine-color-error': 'var(--danger)',
   },
   light: {},
-  dark: {},
+  dark: { '--mantine-primary-color-contrast': 'var(--text-on-primary)' },
 });
