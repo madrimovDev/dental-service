@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>37. Laboratoriya ishlari</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"><style>body{margin:0}
+.q{min-height:100vh;background:var(--surface);font-family:var(--font);font-size:var(--fs-m);line-height:1.45;color:var(--ink)}
+</style></helmet>
+<div class="k-d q" style="{{ root }}">
+<dc-import name="DPasport" p="{{ pasport }}"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0b6a8f","options":["#0b6a8f","#2456d6","#0b6f66","#2f4654"],"section":"Tema","label":"Asosiy rang"},"scale":{"editor":"range","default":1,"min":0.9,"max":1.3,"step":0.05,"section":"Tema","label":"Matn kattaligi"},"$preview":{"width":680,"height":685},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const root = '--scale:' + (this.props.scale ?? 1) + ';--accent:' + (this.props.accent ?? '#0b6a8f');
+    return { root, pasport: {"id":"LIshlar","g":4,"n":"Laboratoriya ishlari","kim":"Laboratoriya rahbari, texnik","savol":"Qaysi ishni birinchi qilaman?","amal":"Ishning keyingi holati","bor":[["Ishlar","ish, bemor, klinika, muddat, texnik, holat"],["Saralash","holat, muddat, texnik"],["Tanlangan ish","rangi, tishlar, shifokor izohi"],["Texnik va narx","kim qiladi, taklif qilingan narx"],["Fayllar va yozishma","rasm, raqamli qolip, klinika bilan xabarlar"]],"ochiladi":["Rad etish sababi","Narxni taklif qilish"],"yoq":["Bemor telefoni, manzili va kartasi","Boshqa laboratoriya ishlari"],"raqam":"37"} };
+  }
+}
+</script>
+</body></html>

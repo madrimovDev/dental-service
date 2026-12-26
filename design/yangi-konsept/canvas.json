@@ -21,6 +21,10 @@
     {
       "id": "variants-planshet",
       "name": "Planshet va sensorli ekran"
+    },
+    {
+      "id": "lab-hub",
+      "name": "Laboratoriya portali"
     }
   ],
   "widths": [
@@ -276,7 +280,7 @@
       "x": 8800,
       "y": 130,
       "w": 1440,
-      "h": 1987,
+      "h": 2340,
       "title": "Ekranlar ro‘yxati",
       "page": "saas",
       "is_interactive": true,
@@ -298,7 +302,7 @@
     },
     "P-Boshqaruv.dc.html": {
       "x": 8800,
-      "y": 2394,
+      "y": 2747,
       "w": 680,
       "h": 803,
       "title": "01. Boshqaruv",
@@ -310,7 +314,7 @@
     },
     "P-Bugun.dc.html": {
       "x": 9560,
-      "y": 2394,
+      "y": 2747,
       "w": 680,
       "h": 786,
       "title": "02. Bugun",
@@ -346,7 +350,7 @@
     },
     "P-Bemorlar.dc.html": {
       "x": 8800,
-      "y": 3278,
+      "y": 3631,
       "w": 680,
       "h": 720,
       "title": "05. Bemorlar",
@@ -358,7 +362,7 @@
     },
     "P-Karta.dc.html": {
       "x": 9560,
-      "y": 3260,
+      "y": 3613,
       "w": 680,
       "h": 965,
       "title": "06. Bemor kartasi",
@@ -394,7 +398,7 @@
     },
     "P-Laboratoriya.dc.html": {
       "x": 8800,
-      "y": 4351,
+      "y": 4704,
       "w": 680,
       "h": 781,
       "title": "09. Laboratoriya",
@@ -406,7 +410,7 @@
     },
     "P-Ombor.dc.html": {
       "x": 9560,
-      "y": 4399,
+      "y": 4752,
       "w": 680,
       "h": 682,
       "title": "10. Ombor",
@@ -442,7 +446,7 @@
     },
     "P-Hisobotlar.dc.html": {
       "x": 8800,
-      "y": 5152,
+      "y": 5505,
       "w": 680,
       "h": 721,
       "title": "13. Hisobotlar",
@@ -454,7 +458,7 @@
     },
     "P-Sozlamalar.dc.html": {
       "x": 9560,
-      "y": 5183,
+      "y": 5536,
       "w": 680,
       "h": 764,
       "title": "14. Sozlamalar",
@@ -466,7 +470,7 @@
     },
     "P-Kirish.dc.html": {
       "x": 8800,
-      "y": 6133,
+      "y": 6486,
       "w": 680,
       "h": 643,
       "title": "15. Kirish",
@@ -478,7 +482,7 @@
     },
     "P-KlinikaOchish.dc.html": {
       "x": 9560,
-      "y": 6207,
+      "y": 6560,
       "w": 680,
       "h": 643,
       "title": "16. Klinika ochish",
@@ -2119,7 +2123,7 @@
     },
     "P-Tolovlar.dc.html": {
       "x": 8800,
-      "y": 7016,
+      "y": 7369,
       "w": 680,
       "h": 586,
       "title": "19. To‘lovlar",
@@ -2131,7 +2135,7 @@
     },
     "P-Rejalar.dc.html": {
       "x": 9560,
-      "y": 7134,
+      "y": 7487,
       "w": 680,
       "h": 607,
       "title": "20. Rejalar",
@@ -2167,7 +2171,7 @@
     },
     "P-Buxgalter.dc.html": {
       "x": 8800,
-      "y": 7703,
+      "y": 8056,
       "w": 680,
       "h": 668,
       "title": "23. Pul",
@@ -2179,7 +2183,7 @@
     },
     "P-Texnik.dc.html": {
       "x": 9560,
-      "y": 7821,
+      "y": 8174,
       "w": 680,
       "h": 547,
       "title": "24. Buyurtmalar",
@@ -2675,7 +2679,7 @@
     },
     "P-Bot.dc.html": {
       "x": 8800,
-      "y": 8451,
+      "y": 8804,
       "w": 680,
       "h": 699,
       "title": "27. Bemor boti",
@@ -2815,7 +2819,7 @@
     },
     "P-Topilmadi.dc.html": {
       "x": 9560,
-      "y": 8498,
+      "y": 8851,
       "w": 680,
       "h": 448,
       "title": "28. Sahifa topilmadi",
@@ -2823,6 +2827,234 @@
       "is_interactive": true,
       "links": [
         "task:ui-konsept-kamchiliklar"
+      ]
+    },
+    "L-Kirish.dc.html": {
+      "x": 0,
+      "y": 130,
+      "w": 1440,
+      "h": 900,
+      "title": "Laboratoriyaga kirish",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "L-Obuna.dc.html": {
+      "x": 1520,
+      "y": 130,
+      "w": 1440,
+      "h": 900,
+      "title": "Laboratoriya obunasi",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "L-Ishlar.dc.html": {
+      "x": 3040,
+      "y": 130,
+      "w": 1440,
+      "h": 900,
+      "title": "Laboratoriya ishlari",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "L-Klinikalar.dc.html": {
+      "x": 0,
+      "y": 1110,
+      "w": 1440,
+      "h": 900,
+      "title": "Laboratoriya klinikalari",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "L-Prays.dc.html": {
+      "x": 1520,
+      "y": 1110,
+      "w": 1440,
+      "h": 900,
+      "title": "Laboratoriya praysi",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "L-Xodimlar.dc.html": {
+      "x": 3040,
+      "y": 1110,
+      "w": 1440,
+      "h": 900,
+      "title": "Laboratoriya xodimlari",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "O-LRad.dc.html": {
+      "x": 4880,
+      "y": 130,
+      "w": 640,
+      "h": 526,
+      "title": "Ishni rad etish",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "O-LUzish.dc.html": {
+      "x": 5600,
+      "y": 130,
+      "w": 640,
+      "h": 394,
+      "title": "Klinikani uzish",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "O-LNarx.dc.html": {
+      "x": 6320,
+      "y": 130,
+      "w": 640,
+      "h": 536,
+      "title": "Narxni taklif qilish",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "O-LNarxOchirish.dc.html": {
+      "x": 4880,
+      "y": 746,
+      "w": 640,
+      "h": 445,
+      "title": "Prays qatorini o‘chirish",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "O-LXodim.dc.html": {
+      "x": 5600,
+      "y": 746,
+      "w": 640,
+      "h": 520,
+      "title": "Laboratoriya xodimini qo‘shish",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "O-LParol.dc.html": {
+      "x": 6320,
+      "y": 746,
+      "w": 640,
+      "h": 356,
+      "title": "Laboratoriya xodimi parolini tiklash",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "P-LKirish.dc.html": {
+      "x": 7360,
+      "y": 130,
+      "w": 680,
+      "h": 477,
+      "title": "35. Laboratoriyaga kirish",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "P-LObuna.dc.html": {
+      "x": 8120,
+      "y": 130,
+      "w": 680,
+      "h": 477,
+      "title": "36. Laboratoriya obunasi",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "P-LIshlar.dc.html": {
+      "x": 8880,
+      "y": 130,
+      "w": 680,
+      "h": 685,
+      "title": "37. Laboratoriya ishlari",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "P-LKlinikalar.dc.html": {
+      "x": 7360,
+      "y": 895,
+      "w": 680,
+      "h": 547,
+      "title": "38. Laboratoriya klinikalari",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "P-LPrays.dc.html": {
+      "x": 8120,
+      "y": 895,
+      "w": 680,
+      "h": 530,
+      "title": "39. Laboratoriya praysi",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "P-LXodimlar.dc.html": {
+      "x": 8880,
+      "y": 895,
+      "w": 680,
+      "h": 530,
+      "title": "40. Laboratoriya xodimlari",
+      "page": "lab-hub",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
+      ]
+    },
+    "LQobiq.dc.html": {
+      "x": 41964,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "L: portal qobig‘i",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-lab-hub"
       ]
     }
   },
@@ -3081,7 +3313,26 @@
     "DVaraq.dc.html",
     "DQobiq.dc.html",
     "D-Topilmadi.dc.html",
-    "P-Topilmadi.dc.html"
+    "P-Topilmadi.dc.html",
+    "L-Kirish.dc.html",
+    "L-Obuna.dc.html",
+    "L-Ishlar.dc.html",
+    "L-Klinikalar.dc.html",
+    "L-Prays.dc.html",
+    "L-Xodimlar.dc.html",
+    "O-LRad.dc.html",
+    "O-LUzish.dc.html",
+    "O-LNarx.dc.html",
+    "O-LNarxOchirish.dc.html",
+    "O-LXodim.dc.html",
+    "O-LParol.dc.html",
+    "P-LKirish.dc.html",
+    "P-LObuna.dc.html",
+    "P-LIshlar.dc.html",
+    "P-LKlinikalar.dc.html",
+    "P-LPrays.dc.html",
+    "P-LXodimlar.dc.html",
+    "LQobiq.dc.html"
   ],
   "notes": {
     "tD": {
@@ -3135,7 +3386,7 @@
     "gP0": {
       "kind": "title1",
       "x": 8800,
-      "y": 2274,
+      "y": 2627,
       "text": "Kundalik ish",
       "maxW": 1200,
       "page": "saas"
@@ -3143,7 +3394,7 @@
     "gP1": {
       "kind": "title1",
       "x": 8800,
-      "y": 4148,
+      "y": 4501,
       "text": "Boshqaruv",
       "maxW": 1200,
       "page": "saas"
@@ -3151,7 +3402,7 @@
     "gP2": {
       "kind": "title1",
       "x": 8800,
-      "y": 5891,
+      "y": 6244,
       "text": "Kirish va xizmat",
       "maxW": 1200,
       "page": "saas"
@@ -3231,7 +3482,7 @@
     "gP3": {
       "kind": "title1",
       "x": 8800,
-      "y": 6774,
+      "y": 7127,
       "text": "Lavozim ekranlari va ro‘yxatlar",
       "maxW": 1200,
       "page": "saas"
@@ -3307,6 +3558,30 @@
       "text": "Bemor uchun",
       "maxW": 1200,
       "page": "saas"
+    },
+    "tLD": {
+      "kind": "title1",
+      "x": 0,
+      "y": 0,
+      "text": "Ekranlar",
+      "maxW": 1200,
+      "page": "lab-hub"
+    },
+    "tLO": {
+      "kind": "title1",
+      "x": 4880,
+      "y": 0,
+      "text": "Tugma ortidagi oynalar",
+      "maxW": 1200,
+      "page": "lab-hub"
+    },
+    "tLP": {
+      "kind": "title1",
+      "x": 7360,
+      "y": 0,
+      "text": "Ekranlar pasporti",
+      "maxW": 1200,
+      "page": "lab-hub"
     }
   },
   "designSystems": []
