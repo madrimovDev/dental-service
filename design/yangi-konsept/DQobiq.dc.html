@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>D: sahifa qobig‘i</title></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
+<div class="dqm"><dc-import name="DMenyu" til="{{ til }}" faol="{{ faol }}" rol="{{ rol }}"></dc-import></div><div class="dqt"><dc-import name="DTepa" til="{{ til }}" rol="{{ rol }}" ornat="{{ ornat }}" aloqa="{{ aloqa }}" uzildi="{{ uzildi }}"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rol":{"editor":"enum","default":"rahbar","options":["rahbar","mudir","registrator","shifokor","assistent","hamshira","buxgalter","texnik"],"label":"Kim ochgan"},"til":{"editor":"enum","default":"uz","options":["uz","ru"],"label":"Til"},"faol":{"editor":"text","default":"Boshqaruv","label":"Ochiq bo‘lim"},"aloqa":{"editor":"text","default":"","label":"Aloqa xabari"},"uzildi":{"editor":"boolean","default":false,"label":"Internet uzilgan"},"ornat":{"editor":"boolean","default":false,"label":"O‘rnatish taklifi (telefon va planshet)"},"$data":{}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const { til, rol, faol, aloqa, uzildi, ornat } = this.props;
+    return { til, rol, faol, aloqa, uzildi, ornat };
+  }
+}
+</script>
+</body></html>

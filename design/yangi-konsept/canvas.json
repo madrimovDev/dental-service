@@ -2789,6 +2789,18 @@
         "task:ui-klinika-fikrlari"
       ]
     },
+    "DQobiq.dc.html": {
+      "x": 40444,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "D: sahifa qobig‘i",
+      "page": "components",
+      "is_interactive": true,
+      "links": [
+        "task:ui-konsept-kamchiliklar"
+      ]
+    },
     "D-Topilmadi.dc.html": {
       "x": 1520,
       "y": 14570,
@@ -3067,6 +3079,7 @@
     "O-Rad.dc.html",
     "O-Bajarilgan.dc.html",
     "DVaraq.dc.html",
+    "DQobiq.dc.html",
     "D-Topilmadi.dc.html",
     "P-Topilmadi.dc.html"
   ],

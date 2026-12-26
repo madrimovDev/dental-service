@@ -203,3 +203,8 @@
 @media(max-width:600px){.dt-pw>div:first-child{flex-basis:100%}}
 :root .tg.tg:disabled{background:var(--bg);color:var(--ink-2);border-color:var(--line);box-shadow:none;filter:none;cursor:not-allowed}:root .du:disabled{background:var(--bg);color:var(--ink-2);border-color:var(--line);cursor:not-allowed}:root .oq:disabled,:root .hf button:disabled,:root .bj:disabled,:root .ds button:disabled{color:var(--ink-2);filter:none;cursor:not-allowed}.oq:disabled i,.bj:disabled i{opacity:.5}
 .dt-ds{display:block;margin-top:var(--s1);font-weight:400}.dt-al a{color:inherit;font-weight:700;white-space:nowrap}
+.k-d.d-q{display:grid;grid-template:auto 1fr/auto minmax(0,1fr)}.dqm{grid-row:1/span 2}.d-q .d-p{grid-column:-2/-1;min-width:0}.sc-host:has(>.dqm){display:contents!important}
+@media(min-width:1201px){.dqm{display:flex}}
+@media(min-width:601px) and (max-width:1200px){.dqm{position:sticky;top:0;z-index:20;align-self:start;height:100vh}}
+@media(max-width:600px){.k-d.d-q{grid-template:auto 1fr auto/minmax(0,1fr)}.dqm{grid-row:3;position:sticky;bottom:0;z-index:30}}
+.kreslo .dqm,.kreslo .dqt{display:none}
