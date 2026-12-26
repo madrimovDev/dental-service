@@ -19,7 +19,7 @@ export function AppShell() {
     <MantineAppShell
       layout="alt"
       header={kiosk ? undefined : { height: 'var(--topbar-h)' }}
-      navbar={kiosk ? undefined : { width: 'var(--sidebar-w)', breakpoint: 601 }}
+      navbar={kiosk ? undefined : { width: 'var(--sidebar-w)', breakpoint: 600 }}
       footer={kiosk ? undefined : { height: 'var(--bottomnav-h)' }}
       padding="md"
     >
@@ -45,7 +45,8 @@ export function AppShell() {
             position: 'sticky',
             top: 'var(--app-shell-header-offset, 0px)',
             zIndex: 10,
-            margin: 'calc(-1 * var(--mantine-spacing-md)) calc(-1 * var(--mantine-spacing-md)) 0',
+            margin:
+              'calc(-1 * var(--mantine-spacing-md)) calc(-1 * var(--mantine-spacing-md)) var(--mantine-spacing-md)',
           }}
         >
           <LicenseBanner />

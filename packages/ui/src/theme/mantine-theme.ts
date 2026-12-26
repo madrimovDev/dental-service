@@ -40,6 +40,19 @@ export const red: MantineColorsTuple = [
   '#5A101E',
 ];
 
+const dark: MantineColorsTuple = [
+  '#E8F0F3',
+  '#C9D7DE',
+  '#A5B8C1',
+  '#6B8592',
+  '#2A3E47',
+  '#24353D',
+  '#1B2C34',
+  '#142229',
+  '#101C22',
+  '#0C161B',
+];
+
 const filledText: Record<string, string> = {
   teal: 'var(--text-on-primary)',
   red: 'var(--text-on-danger)',
@@ -60,7 +73,7 @@ const tapInput = { styles: { input: { minHeight: 'var(--tap-min)' } } };
 export const mantineTheme = createTheme({
   primaryColor: 'teal',
   primaryShade: { light: 6, dark: 4 },
-  colors: { teal, red },
+  colors: { teal, red, dark },
   variantColorResolver,
   fontFamily: 'var(--font-sans)',
   fontFamilyMonospace: 'var(--font-mono)',
