@@ -3,12 +3,12 @@
 <body>
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
-<button type="button" class="{{ cls }}" name="{{ kod }}" aria-pressed="{{ bor }}" data-layout-id="done-{{ kod }}"><i><dc-import name="Belgi" nom="belgi" olcham="18"></dc-import></i><b>{{ nom }}</b><span>{{ izoh }}</span></button>
+<button type="button" class="{{ cls }}" disabled="{{ ochirilgan }}" name="{{ kod }}" aria-pressed="{{ bor }}" data-layout-id="done-{{ kod }}"><i><dc-import name="Belgi" nom="belgi" olcham="18"></dc-import></i><b>{{ nom }}</b><span>{{ izoh }}</span></button>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Kanal davolash","label":"Nomi"},"izoh":{"editor":"text","default":"36-tish","label":"Izoh"},"belgilangan":{"editor":"boolean","default":true,"label":"Bajarildi"},"$data":{}}'>
+<script type="text/x-dc" data-dc-script data-props='{"nom":{"editor":"text","default":"Kanal davolash","label":"Nomi"},"izoh":{"editor":"text","default":"36-tish","label":"Izoh"},"belgilangan":{"editor":"boolean","default":true,"label":"Bajarildi"},"ochirilgan":{"editor":"boolean","default":false,"label":"O‘zgartirib bo‘lmaydi"},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
-    const p = this.props; const on = (v) => v === true || v === 'true'; const b = on(p.belgilangan ?? true); return { nom: p.nom ?? 'Kanal davolash', izoh: p.izoh ?? '', kod: String(p.kod ?? '1'), bor: String(b), cls: 'bj' + (b ? ' on' : '') };
+    const p = this.props; const on = (v) => v === true || v === 'true'; const b = on(p.belgilangan ?? true); return { nom: p.nom ?? 'Kanal davolash', izoh: p.izoh ?? '', kod: String(p.kod ?? '1'), bor: String(b), ochirilgan: on(p.ochirilgan), cls: 'bj' + (b ? ' on' : '') };
   }
 }
 </script>
