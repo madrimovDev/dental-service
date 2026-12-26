@@ -167,11 +167,12 @@ describe('rolga moslashuvchi sidebar (1.5)', () => {
     expect(layoutForRole('receptionist', false)).toBe('registrator');
     expect(layoutForRole('doctor', false)).toBe('shifokor');
     expect(layoutForRole('technician', false)).toBe('texnik');
-    expect(layoutForRole('accountant', false)).toBeNull();
+    expect(layoutForRole('accountant', false)).toBe('buxgalter');
+    expect(layoutForRole('nurse', false)).toBe('hamshira');
     expect(layoutForRole(null, false)).toBeNull();
   });
 
-  it("Receptionist: 'Bugungi ish' + 'Bemorlar va pul', Sozlamalar menyuda YO'Q", () => {
+  it("Receptionist: asosiy bandlar + Klinika, Sozlamalar menyuda YO'Q", () => {
     const m = sidebarModel({
       roleKey: 'receptionist',
       has: hasOf(permsOf('receptionist')),
@@ -179,8 +180,8 @@ describe('rolga moslashuvchi sidebar (1.5)', () => {
     expect(m.layout).toBe('registrator');
     const keys = m.groups.flatMap((g) => g.items.map((i) => i.key));
     expect(m.groups.map((g) => g.labelKey)).toEqual([
-      'nav.role_group.today',
-      'nav.role_group.patients_money',
+      'nav.role_group.general',
+      'nav.group.klinika',
     ]);
     expect(keys).toEqual(expect.arrayContaining(['home', 'appointments', 'queue', 'patients']));
     expect(keys).not.toContain('settings');
@@ -208,11 +209,11 @@ describe('rolga moslashuvchi sidebar (1.5)', () => {
     expect(mAdmin.footer.map((i) => i.key)).toContain('settings');
   });
 
-  it('Doctor: Mening kunim + Navbat; Davolash — Bemorlar, rejalar, laboratoriya', () => {
+  it('Doctor: Mening kunim, Kalendar, Bemorlar, Rejalar, Retseptlar; Klinika — laboratoriya, ombor, navbat', () => {
     const m = sidebarModel({ roleKey: 'doctor', has: hasOf(permsOf('doctor')) });
     expect(shape(m)).toEqual([
-      ['nav.role_group.today', ['home', 'queue']],
-      ['nav.role_group.treatment', ['patients', 'plans', 'lab']],
+      ['nav.role_group.general', ['home', 'appointments', 'patients', 'plans', 'rx']],
+      ['nav.group.klinika', ['lab', 'stock', 'queue']],
     ]);
     expect(m.groups[0]?.items[0]?.labelKey).toBe('nav.role.my_day');
   });
@@ -272,10 +273,10 @@ describe('rolga moslashuvchi sidebar (1.5)', () => {
     expect(keys).not.toContain('settings');
   });
 
-  it('Accountant (maketsiz shablon): permission-filter fallback', () => {
+  it('Accountant: buxgalter maketi, birinchi band — Pul', () => {
     const m = sidebarModel({ roleKey: 'accountant', has: hasOf(permsOf('accountant')) });
-    expect(m.layout).toBeNull();
-    expect(m.groups.length).toBeGreaterThan(0);
+    expect(m.layout).toBe('buxgalter');
+    expect(m.groups[0]?.items[0]?.labelKey).toBe('nav.role.money');
   });
 
   it("maket bor, lekin hech band ruxsatli emas -> fallback (bo'sh menyu yo'q)", () => {

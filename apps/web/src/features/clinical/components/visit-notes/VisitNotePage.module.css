@@ -266,7 +266,7 @@
 
 .bar {
   position: sticky;
-  bottom: 0;
+  bottom: var(--app-shell-footer-offset, 0px);
   margin: 0 -24px;
   display: flex;
   flex-wrap: wrap;

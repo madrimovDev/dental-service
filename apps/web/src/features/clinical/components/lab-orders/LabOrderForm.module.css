@@ -166,7 +166,7 @@
   align-items: center;
   background: var(--surface);
   border-top: 1px solid var(--border);
-  bottom: 0;
+  bottom: var(--app-shell-footer-offset, 0px);
   position: sticky;
   z-index: 2;
   display: flex;

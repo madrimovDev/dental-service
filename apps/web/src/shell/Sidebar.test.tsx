@@ -7,7 +7,6 @@ import { Sidebar } from './Sidebar';
 const DEFAULT_PERMS = ['patient.view'];
 let mockPermissions: string[] = [...DEFAULT_PERMS];
 let mockRoleKey: string | null = null;
-let mockRail = false;
 let mockLicense: {
   data?: { mode: string; state: string; modules?: string[] | null };
   isError?: boolean;
@@ -40,22 +39,9 @@ vi.mock('@/stores/auth-store.ts', () => ({
   },
 }));
 
-vi.mock('@/stores/ui-store.ts', () => ({
-  useUiStore: (sel: (s: { sidebarRail: boolean; toggleSidebarRail: () => void }) => unknown) =>
-    sel({ sidebarRail: mockRail, toggleSidebarRail: () => {} }),
-}));
-
-// BranchSwitcher logikasi sidebar'ga ko'chdi — hooks mock qilinadi
-vi.mock('@/features/auth', () => ({
-  useWorkspaceBranches: () => ({ data: null }),
-  useSwitchWorkspace: () => ({ mutate: vi.fn(), isPending: false }),
-  useBranchSwitch: () => ({ mutate: vi.fn(), isPending: false }),
-}));
-
 afterEach(() => {
   mockPermissions = [...DEFAULT_PERMS];
   mockRoleKey = null;
-  mockRail = false;
   mockLicense = { data: { mode: 'desktop', state: 'active' } };
 });
 
@@ -107,55 +93,29 @@ describe('Sidebar', () => {
     expect(screen.getByText('Asosiy')).toBeInTheDocument(); // nav.group.asosiy
   });
 
-  it("rail rejimida ildiz elementda data-rail='true' atributi bo'ladi", () => {
-    mockRail = true;
-    const { container } = renderApp(<Sidebar />);
-    expect(container.querySelector('[data-rail="true"]')).toBeTruthy();
-  });
-
-  it("oddiy rejimda data-rail atributi bo'lmaydi", () => {
-    mockRail = false;
-    const { container } = renderApp(<Sidebar />);
-    expect(container.querySelector('[data-rail="true"]')).toBeNull();
-  });
-
-  // DS0 Task 5 — workspace switcher + footer smoke tests
-  it("sidebar header'da klinika nomi (workspace switcher) ko'rinadi", () => {
+  it("sidebar header'da klinika nomi ko'rinadi", () => {
     renderApp(<Sidebar />);
     expect(screen.getByTestId('sidebar-clinic-name')).toBeInTheDocument();
   });
 
-  it("sidebar footer'da logout tugmasi bor", () => {
-    renderApp(<Sidebar />);
-    expect(screen.getByTestId('sidebar-logout')).toBeInTheDocument();
-  });
-
-  it("sidebar footer'da foydalanuvchi ismi ko'rinadi (expanded rejim)", () => {
-    mockRail = false;
-    renderApp(<Sidebar />);
-    expect(screen.getByText('Firdavs Tursunov')).toBeInTheDocument();
-  });
-
   // UI-0 1.5 — rolga moslashuvchi menyu, real rol shablonlari bilan (@owner emas)
   describe('rolga moslashuvchi menyu', () => {
-    it("Receptionist: Bugungi ish / Bemorlar va pul; 'Sozlamalar' menyuda yo'q", () => {
+    it("Receptionist: Bugun, Navbat, Qayta chaqiruv; 'Sozlamalar' menyuda yo'q", () => {
       mockRoleKey = 'receptionist';
       mockPermissions = templatePerms('receptionist');
       renderApp(<Sidebar />);
-      expect(screen.getByText('Bugungi ish')).toBeInTheDocument();
-      expect(screen.getByText('Bemorlar va pul')).toBeInTheDocument();
+      expect(screen.getByText('Bugun')).toBeInTheDocument();
+      expect(screen.getByText('Navbat')).toBeInTheDocument();
       expect(screen.getByText('Qayta chaqiruv')).toBeInTheDocument();
       expect(screen.queryByText('Sozlamalar')).toBeNull();
-      expect(screen.getByTestId('sidebar-role').textContent).toBe('Registrator');
     });
 
-    it('Doctor: Mening kunim + Davolash guruhi', () => {
+    it('Doctor: Mening kunim + Rejalar', () => {
       mockRoleKey = 'doctor';
       mockPermissions = templatePerms('doctor');
       renderApp(<Sidebar />);
       expect(screen.getByText('Mening kunim')).toBeInTheDocument();
-      expect(screen.getByText('Davolash')).toBeInTheDocument();
-      expect(screen.getByText('Davolash rejalari')).toBeInTheDocument();
+      expect(screen.getByText('Rejalar')).toBeInTheDocument();
       expect(screen.queryByText('Kassa')).toBeNull();
     });
 
@@ -163,26 +123,24 @@ describe('Sidebar', () => {
       mockRoleKey = 'tenant_admin';
       mockPermissions = templatePerms('tenant_admin');
       renderApp(<Sidebar />);
-      expect(screen.getByText('Umumiy')).toBeInTheDocument();
+      expect(screen.getByText('Boshqaruv')).toBeInTheDocument();
       expect(screen.getByText('Hisobotlar')).toBeInTheDocument();
       expect(screen.getByText('Sozlamalar').closest('a')?.getAttribute('href')).toBe(
         '/settings/tenant',
       );
     });
 
-    it('Owner (@owner, roleKey yoq): rahbar maketi, rol nomi Klinika egasi', () => {
+    it('Owner (@owner, roleKey yoq): rahbar maketi', () => {
       mockPermissions = ['@owner'];
       renderApp(<Sidebar />);
       expect(screen.getByText('Boshqaruv')).toBeInTheDocument();
       expect(screen.getByText('Sozlamalar')).toBeInTheDocument();
-      expect(screen.getByTestId('sidebar-role').textContent).toBe('Klinika egasi');
     });
 
     it('Technician: faqat Buyurtmalar', () => {
       mockRoleKey = 'technician';
       mockPermissions = templatePerms('technician');
       renderApp(<Sidebar />);
-      expect(screen.getByText('Laboratoriya')).toBeInTheDocument();
       expect(screen.getByText('Buyurtmalar')).toBeInTheDocument();
       expect(screen.queryByText('Kassa')).toBeNull();
     });
@@ -210,10 +168,8 @@ describe('Sidebar', () => {
       renderApp(<Sidebar />);
       expect(screen.getByText('Server topilmadi')).toBeInTheDocument();
     });
-    it("rail rejimida matn yo'q, lekin holat nomi aria-label'da", () => {
-      mockRail = true;
+    it("ixcham menyu uchun holat nomi aria-label'da", () => {
       renderApp(<Sidebar />);
-      expect(screen.queryByText('Server ulangan')).toBeNull();
       expect(screen.getByLabelText('Server ulangan')).toBeInTheDocument();
     });
   });

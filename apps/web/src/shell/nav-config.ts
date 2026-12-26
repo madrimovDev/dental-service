@@ -265,16 +265,23 @@ export function visibleGroups(
 // ---------------------------------------------------------------------------
 
 /** Menyu maketi — `roleKey` (roles.template_key) yoki owner'dan aniqlanadi. */
-export type RoleLayoutKind = 'registrator' | 'shifokor' | 'rahbar' | 'texnik';
+export type RoleLayoutKind =
+  | 'registrator'
+  | 'shifokor'
+  | 'hamshira'
+  | 'rahbar'
+  | 'buxgalter'
+  | 'texnik';
 
-/** templateKey → maket. Ro'yxatda yo'q (accountant, custom rol, no-context) → permission-filter fallback. */
+/** templateKey → maket. Ro'yxatda yo'q (custom rol, no-context) → permission-filter fallback. */
 const LAYOUT_BY_ROLE_KEY: Record<string, RoleLayoutKind> = {
   receptionist: 'registrator',
   doctor: 'shifokor',
   doctor_assistant: 'shifokor',
-  nurse: 'shifokor',
+  nurse: 'hamshira',
   tenant_admin: 'rahbar',
   branch_manager: 'rahbar',
+  accountant: 'buxgalter',
   technician: 'texnik',
 };
 
@@ -288,24 +295,26 @@ type LayoutEntry = { key: string; labelKey?: string };
 type LayoutGroup = { labelKey: string; entries: LayoutEntry[] };
 type RoleLayout = { groups: LayoutGroup[]; footer: LayoutEntry[] };
 
+const baseEntries = (homeLabelKey: string): LayoutEntry[] => [
+  { key: 'home', labelKey: homeLabelKey },
+  { key: 'appointments' },
+  { key: 'patients', labelKey: 'nav.role.patients' },
+];
+const LAB: LayoutEntry = { key: 'lab', labelKey: 'nav.role.lab' };
+const QUEUE: LayoutEntry = { key: 'queue', labelKey: 'nav.role.queue' };
+const PAYROLL: LayoutEntry = { key: 'payroll', labelKey: 'nav.role.payroll' };
+
+// task:fe-bugun
 export const ROLE_LAYOUTS: Record<RoleLayoutKind, RoleLayout> = {
   registrator: {
     groups: [
       {
-        labelKey: 'nav.role_group.today',
-        entries: [
-          { key: 'home', labelKey: 'nav.role.today' },
-          { key: 'appointments' },
-          { key: 'queue', labelKey: 'nav.role.queue' },
-        ],
+        labelKey: 'nav.role_group.general',
+        entries: [...baseEntries('nav.role.today'), { key: 'cashier' }],
       },
       {
-        labelKey: 'nav.role_group.patients_money',
-        entries: [
-          { key: 'patients', labelKey: 'nav.role.patients' },
-          { key: 'cashier' },
-          { key: 'recalls', labelKey: 'nav.role.recalls' },
-        ],
+        labelKey: 'nav.group.klinika',
+        entries: [QUEUE, { key: 'recalls', labelKey: 'nav.role.recalls' }],
       },
     ],
     footer: [],
@@ -313,20 +322,21 @@ export const ROLE_LAYOUTS: Record<RoleLayoutKind, RoleLayout> = {
   shifokor: {
     groups: [
       {
-        labelKey: 'nav.role_group.today',
+        labelKey: 'nav.role_group.general',
         entries: [
-          { key: 'home', labelKey: 'nav.role.my_day' },
-          { key: 'queue', labelKey: 'nav.role.queue' },
+          ...baseEntries('nav.role.my_day'),
+          { key: 'plans', labelKey: 'nav.role.plans' },
+          { key: 'rx' },
         ],
       },
-      {
-        labelKey: 'nav.role_group.treatment',
-        entries: [
-          { key: 'patients', labelKey: 'nav.role.patients' },
-          { key: 'plans' },
-          { key: 'lab', labelKey: 'nav.role.lab' },
-        ],
-      },
+      { labelKey: 'nav.group.klinika', entries: [LAB, { key: 'stock' }, QUEUE] },
+    ],
+    footer: [],
+  },
+  hamshira: {
+    groups: [
+      { labelKey: 'nav.role_group.general', entries: baseEntries('nav.role.preparation') },
+      { labelKey: 'nav.group.klinika', entries: [LAB, { key: 'stock' }, QUEUE] },
     ],
     footer: [],
   },
@@ -334,26 +344,38 @@ export const ROLE_LAYOUTS: Record<RoleLayoutKind, RoleLayout> = {
     groups: [
       {
         labelKey: 'nav.role_group.general',
-        entries: [
-          { key: 'home', labelKey: 'nav.role.today' },
-          { key: 'appointments' },
-          { key: 'patients', labelKey: 'nav.role.patients' },
-          { key: 'cashier' },
-        ],
+        entries: [...baseEntries('nav.role.overview'), { key: 'cashier' }],
       },
       {
         labelKey: 'nav.group.boshqaruv',
         entries: [
-          { key: 'reports' },
+          LAB,
           { key: 'stock' },
-          { key: 'users', labelKey: 'nav.role.staff' },
           { key: 'expenses' },
-          { key: 'payroll' },
+          { key: 'users', labelKey: 'nav.role.staff' },
+          { key: 'reports' },
+          PAYROLL,
         ],
       },
     ],
     // Sozlamalar faqat rahbarda — menyu pastida
     footer: [{ key: 'settings' }],
+  },
+  buxgalter: {
+    groups: [
+      {
+        labelKey: 'nav.role_group.general',
+        entries: [
+          { key: 'home', labelKey: 'nav.role.money' },
+          { key: 'transactions', labelKey: 'nav.role.payments' },
+          { key: 'expenses' },
+          PAYROLL,
+          { key: 'reports' },
+          { key: 'patients', labelKey: 'nav.role.patients' },
+        ],
+      },
+    ],
+    footer: [],
   },
   texnik: {
     groups: [
@@ -396,7 +418,7 @@ export type SidebarModel = {
 
 /**
  * Sidebar modeli. Maket rolga bog'liq, lekin har band baribir permission/vertical bilan
- * filtrlanadi. Maket yo'q (custom rol, accountant, no-context) yoki maketdan hech narsa
+ * filtrlanadi. Maket yo'q (custom rol, no-context) yoki maketdan hech narsa
  * qolmasa → mavjud 3-guruh permission-filter (menyu hech qachon bo'sh qolmaydi).
  */
 export function sidebarModel(input: {
@@ -426,6 +448,28 @@ export function sidebarModel(input: {
     }
   }
   return { groups: visibleGroups(has, vertical, isOwner, modules), footer: [], layout: null };
+}
+
+export function isActivePath(pathname: string, path: string, allPaths: string[]): boolean {
+  if (path === '/') return pathname === '/';
+  if (pathname === path) return true;
+  // Boshqa nav element shu yo'lni aniq egasi bo'lsa (masalan /patients/new), parent (/patients) yonmaydi
+  if (allPaths.some((p) => p !== path && pathname === p)) return false;
+  return pathname.startsWith(`${path}/`);
+}
+
+export function bottomNavModel(
+  model: SidebarModel,
+  pathname: string,
+): { main: NavItem[]; more: NavItem[] } {
+  const items = [...model.groups.flatMap((g) => g.items), ...model.footer].filter(
+    (i) => !i.disabled,
+  );
+  if (items.length <= 5) return { main: items, more: [] };
+  const paths = items.map((i) => i.path);
+  const hidden = items.slice(4).find((i) => isActivePath(pathname, i.path, paths));
+  const main = hidden ? [...items.slice(0, 3), hidden] : items.slice(0, 4);
+  return { main, more: items.filter((i) => !main.includes(i)) };
 }
 
 /**

@@ -76,7 +76,8 @@
     "archive": "Архивировать",
     "date": "Дата",
     "patient": "Пациент",
-    "status": "Статус"
+    "status": "Статус",
+    "close": "Закрыть"
   },
   "health": {
     "title": "Состояние системы",
@@ -238,9 +239,6 @@
       "boshqaruv": "Управление"
     },
     "role_group": {
-      "today": "Работа сегодня",
-      "patients_money": "Пациенты и оплата",
-      "treatment": "Лечение",
       "general": "Общее",
       "laboratory": "Лаборатория"
     },
@@ -252,7 +250,13 @@
       "recalls": "Повторный вызов",
       "lab": "Лаборатория",
       "lab_orders": "Заказы",
-      "staff": "Сотрудники"
+      "staff": "Сотрудники",
+      "overview": "Обзор",
+      "preparation": "Подготовка",
+      "money": "Деньги",
+      "payments": "Платежи",
+      "payroll": "Зарплаты",
+      "plans": "Планы"
     },
     "role_name": {
       "owner": "Владелец клиники",
@@ -289,7 +293,10 @@
     "branch_switch_error": "Не удалось сменить филиал",
     "lang_uz": "Узбекский",
     "lang_ru": "Русский",
-    "toggle_sidebar": "Свернуть боковую панель"
+    "main_menu": "Главное меню",
+    "more": "Ещё",
+    "theme": "Тема",
+    "language": "Язык"
   },
   "connection": {
     "lan": {

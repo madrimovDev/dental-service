@@ -332,7 +332,7 @@ export function SettingsShell({
         animation: 'fadeUp .2s ease',
       }}
     >
-      <nav style={{ position: 'sticky', top: 0 }}>
+      <nav style={{ position: 'sticky', top: 'calc(var(--app-shell-header-offset, 0px) + 12px)' }}>
         <div style={eyebrowStyle}>{t('settings.title')}</div>
         {visible.map((tab) => (
           <NavButton

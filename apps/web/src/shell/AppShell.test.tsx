@@ -15,11 +15,6 @@ vi.mock('@/stores/auth-store.ts', () => ({
   }),
 }));
 
-vi.mock('@/stores/ui-store.ts', () => ({
-  useUiStore: (sel: (s: { sidebarRail: boolean; toggleSidebarRail: () => void }) => unknown) =>
-    sel({ sidebarRail: false, toggleSidebarRail: vi.fn() }),
-}));
-
 describe('AppShell', () => {
   it('topbar + sidebar + outlet render qiladi', () => {
     renderApp(
@@ -31,7 +26,7 @@ describe('AppShell', () => {
       { route: '/' },
     );
     expect(screen.getByText('F. Tursunov')).toBeInTheDocument(); // topbar
-    expect(screen.getByText("Bemorlar ro'yxati")).toBeInTheDocument(); // sidebar (patient.view)
+    expect(screen.getAllByText("Bemorlar ro'yxati")).toHaveLength(2); // sidebar + pastki menyu (patient.view)
     expect(screen.getByText('SAHIFA TARKIBI')).toBeInTheDocument(); // outlet
   });
 

@@ -1,8 +1,10 @@
+import { Button } from '@dental/ui';
 import { useDebouncedValue } from '@mantine/hooks';
 import {
   Spotlight,
   type SpotlightActionData,
   type SpotlightActionGroupData,
+  spotlight,
 } from '@mantine/spotlight';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +31,7 @@ export function CommandPalette() {
   const canSearchStaff = hasPermission('user.view');
   const hasQuery = trimmed.length >= 2;
 
-  const { data: patientsData } = usePatients(
+  const { data: patientsData, isFetching } = usePatients(
     { search: trimmed, archived: false, page: 1, pageSize: 6 },
     { enabled: canSearchPatients && hasQuery },
   );
@@ -79,13 +81,31 @@ export function CommandPalette() {
     groups.push({ group: t('palette.group.staff'), actions: staffActions });
   }
 
+  const canCreatePatient =
+    hasPermission('patient.create') && hasQuery && query.trim() === trimmed && !isFetching;
+
   return (
     <Spotlight
       actions={groups.filter((g) => g.actions.length > 0)}
       query={query}
       onQueryChange={setQuery}
       shortcut="mod + K"
-      nothingFound={t('palette.nothing_found')}
+      nothingFound={
+        <div className={classes.notFound}>
+          {t('palette.nothing_found')}
+          {canCreatePatient && (
+            <Button
+              variant="primary"
+              onClick={() => {
+                spotlight.close();
+                navigate('/patients/new');
+              }}
+            >
+              {t('palette.new_patient')}
+            </Button>
+          )}
+        </div>
+      }
       highlightQuery
       scrollable
       maxHeight={440}

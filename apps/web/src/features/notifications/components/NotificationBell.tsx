@@ -1,5 +1,5 @@
+import { IconButton } from '@dental/ui';
 import {
-  ActionIcon,
   Button,
   Group,
   Indicator,
@@ -122,15 +122,9 @@ export function NotificationBell() {
           color="red"
           offset={4}
         >
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            size="lg"
-            aria-label={t('shell.notifications')}
-            onClick={toggle}
-          >
-            <Bell size={20} />
-          </ActionIcon>
+          <IconButton bordered label={t('shell.notifications')} onClick={toggle}>
+            <Bell />
+          </IconButton>
         </Indicator>
       </Popover.Target>
 
