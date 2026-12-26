@@ -3,13 +3,13 @@
 <body>
 <x-dc>
 <helmet><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="komponent.css"></helmet>
-<div class="{{ cls }}"><div class="bx-t"><sc-if value="{{ bosh }}" hint-placeholder-val="{{ true }}"><b>{{ bosh }}</b></sc-if>{{ matn }}<small>{{ vaqt }}</small></div><sc-if value="{{ bor }}" hint-placeholder-val="{{ true }}"><div class="bx-b"><sc-for list="{{ tugmalar }}" as="t" hint-placeholder-count="2"><dc-import name="Tugma" matn="{{ t.matn }}" lid="{{ t.lid }}" tur="oddiy" kichik="true" keng="true" kod="{{ t.kod }}"></dc-import></sc-for></div></sc-if></div>
+<div class="{{ cls }}"><div class="bx-t"><sc-if value="{{ bosh }}" hint-placeholder-val="{{ true }}"><b>{{ bosh }}</b></sc-if>{{ matn }}<small>{{ vaqt }}</small></div><sc-if value="{{ bor }}" hint-placeholder-val="{{ true }}"><div class="bx-b"><sc-for list="{{ qatorlar }}" as="q" hint-placeholder-count="2"><div class="bx-q"><sc-for list="{{ q }}" as="t" hint-placeholder-count="1"><dc-import name="Tugma" matn="{{ t.matn }}" lid="{{ t.lid }}" tur="oddiy" kichik="true" keng="true" kod="{{ t.kod }}"></dc-import></sc-for></div></sc-for></div></sc-if></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"kim":{"editor":"enum","default":"bot","options":["bot","men"],"label":"Kim yozgan"},"bosh":{"editor":"text","default":"29-dekabr, 10:00","label":"Sarlavha"},"matn":{"editor":"text","default":"Shifokor Dilshod Karimov","label":"Matn"},"vaqt":{"editor":"text","default":"12:40","label":"Vaqti"},"tugmalar":{"default":[{"matn":"Boshqa vaqt","kod":"vaqt"},{"matn":"Bekor qilish","kod":"bekor"}]},"$data":{}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, t = Array.isArray(p.tugmalar) ? p.tugmalar : [];
-    return { cls: 'bx bx-' + (p.kim ?? 'bot'), bosh: p.bosh ?? '', matn: p.matn ?? '', vaqt: p.vaqt ?? '12:40', tugmalar: t, bor: t.length > 0 };
+    return { cls: 'bx bx-' + (p.kim ?? 'bot'), bosh: p.bosh ?? '', matn: p.matn ?? '', vaqt: p.vaqt ?? '12:40', qatorlar: t.map((q) => Array.isArray(q) ? q : [q]), bor: t.length > 0 };
   }
 }
 </script>
