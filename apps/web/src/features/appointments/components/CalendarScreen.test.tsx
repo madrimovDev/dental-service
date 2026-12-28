@@ -45,6 +45,9 @@ vi.mock('@/features/patients', () => ({ usePatientRaw: () => ({ data: undefined 
 vi.mock('@/features/patients/patients.api', () => ({
   useMedicalRecord: () => ({ data: undefined }),
 }));
+vi.mock('./NoShowDialog', () => ({
+  NoShowDialog: () => <div>Bemor kelmadi</div>,
+}));
 vi.mock('@/stores/auth-store.ts', () => ({
   useAuthStore: () => ({
     hasPermission: (p: string) => hoisted.perms.has(p),
@@ -153,38 +156,12 @@ describe('CalendarScreen', () => {
     expect(screen.getByText('Dilnoza Rahimova')).toBeInTheDocument();
   });
 
-  it('«Kelmadi» → 10 s ichida qaytarilsa PATCH YUBORILMAYDI va holat o‘zgarmaydi', () => {
-    vi.useFakeTimers();
+  it('«Kelmadi» oynani ochadi, PATCH yuborilmaydi', () => {
     renderApp(<CalendarScreen />);
     fireEvent.click(screen.getByText('Dilnoza Rahimova'));
     fireEvent.click(screen.getByRole('button', { name: 'Kelmadi' }));
-    // UndoToast ko'rindi, optimistik holat «Kelmagan».
-    expect(screen.getByText(/Dilnoza Rahimova — Kelmadi/)).toBeInTheDocument();
-    act(() => {
-      vi.advanceTimersByTime(4000);
-    });
-    fireEvent.click(screen.getByRole('button', { name: /Qaytarish/ }));
-    act(() => {
-      vi.advanceTimersByTime(20_000);
-    });
+    expect(screen.getByText('Bemor kelmadi')).toBeInTheDocument();
     expect(hoisted.statusMutate).not.toHaveBeenCalled();
-    expect(screen.queryByText(/Dilnoza Rahimova — Kelmadi/)).not.toBeInTheDocument();
-    // holat qaytdi: panelda hali «Rejalashtirilgan»
-    fireEvent.click(screen.getByText('Dilnoza Rahimova'));
-    expect(screen.getByTestId('appointment-panel')).toHaveTextContent('Rejalashtirilgan');
-  });
-
-  it('«Kelmadi» → 10 s o‘tsa PATCH bir marta yuboriladi', () => {
-    vi.useFakeTimers();
-    renderApp(<CalendarScreen />);
-    fireEvent.click(screen.getByText('Dilnoza Rahimova'));
-    fireEvent.click(screen.getByRole('button', { name: 'Kelmadi' }));
-    expect(hoisted.statusMutate).not.toHaveBeenCalled();
-    act(() => {
-      vi.advanceTimersByTime(10_500);
-    });
-    expect(hoisted.statusMutate).toHaveBeenCalledTimes(1);
-    expect(hoisted.statusMutate.mock.calls[0]?.[0]).toEqual({ id: 'a1', status: 'no_show' });
   });
 
   it('«Bekor qilish» → dialogda sabab tanlanib cancel endpoint chaqiriladi', () => {
@@ -195,15 +172,6 @@ describe('CalendarScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bekor qilish' }));
     expect(hoisted.cancelMutate).toHaveBeenCalledTimes(1);
     expect(hoisted.cancelMutate.mock.calls[0]?.[0]).toMatchObject({ id: 'a1' });
-  });
-
-  it('ekrandan chiqilganda kutilayotgan amal yo‘qolmaydi', () => {
-    vi.useFakeTimers();
-    const { unmount } = renderApp(<CalendarScreen />);
-    fireEvent.click(screen.getByText('Dilnoza Rahimova'));
-    fireEvent.click(screen.getByRole('button', { name: 'Kelmadi' }));
-    unmount();
-    expect(hoisted.statusMutate).toHaveBeenCalledTimes(1);
   });
 
   it('keyingi qadam: rejalashtirilgan → tasdiqlash (to‘g‘ridan PATCH)', () => {
@@ -302,6 +270,14 @@ describe('CalendarScreen', () => {
       expect(body).toMatchObject({ id: 'a1', doctorId: 'd2' });
       expect(new Date(body.startTime).getUTCHours()).toBe(7); // 12:00 Tashkent
       expect(new Date(body.endTime).getUTCHours()).toBe(8);
+    });
+
+    it('ekrandan chiqilganda kutilayotgan amal yo‘qolmaydi', () => {
+      vi.useFakeTimers();
+      const { container, unmount } = renderApp(<CalendarScreen />);
+      dragTo(slotOf(container), 176, 250, 4 * 88);
+      unmount();
+      expect(hoisted.moveMutate).toHaveBeenCalledTimes(1);
     });
 
     it('oddiy bosish (harakatsiz) drag emas — detal paneli ochiladi; drag‘dan keyingi click paneli ochmaydi', () => {

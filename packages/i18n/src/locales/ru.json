@@ -1361,12 +1361,11 @@
     "display_board": "Табло",
     "exit": "Выход",
     "live_subtitle": "живое управление",
-    "board_subtitle": "Очередь — живое табло",
     "next_queues": "Следующие в очереди",
     "waited_minutes": "ждал {{count}} мин",
-    "called": "Вызван",
     "not_called_yet": "Пока не вызван",
-    "call_arrow": "Вызвать →"
+    "call_arrow": "Вызвать →",
+    "walk_in_title": "Пациент без записи"
   },
   "services": {
     "title": "Каталог услуг",
@@ -1727,13 +1726,6 @@
       "empty": "У пациента нет повторных вызовов",
       "create": "Добавить повторный вызов"
     },
-    "form": {
-      "reason": "Причина",
-      "due_date": "Дата срока",
-      "interval_months": "Интервал (мес.)",
-      "notes": "Заметка",
-      "submit": "Сохранить"
-    },
     "kpi": {
       "pending": "Ожидает",
       "contacted": "Связались",
@@ -1748,6 +1740,20 @@
       "failed": "Не отправлено",
       "replied": "Получен ответ",
       "none": "—"
+    },
+    "dialog": {
+      "term": "Когда пригласить",
+      "term_3": "Через 3 месяца",
+      "term_6": "Через 6 месяцев",
+      "term_12": "Через 1 год",
+      "term_none": "Не приглашать",
+      "reason": "Зачем",
+      "reason_exam": "Осмотр",
+      "reason_cleaning": "Чистка зубов",
+      "reason_implant": "Проверка импланта",
+      "none_note": "Открытое профилактическое приглашение будет закрыто.",
+      "none_empty": "Открытого профилактического приглашения нет.",
+      "saved": "Сохранено"
     }
   },
   "plans": {
@@ -1812,51 +1818,30 @@
     "dup_blocked": "Сначала выберите: откройте существующего пациента или нажмите «Всё равно новый»."
   },
   "receptionToday": {
-    "search_placeholder": "Пациент: имя, фамилия или телефон",
-    "search_hint": "Телефон в любом формате, имя латиницей или кириллицей",
-    "search_empty": "Пациент не найден",
-    "add_to_queue": "В очередь",
-    "filter_label": "Вид:",
-    "filter_doctor": "Врач",
-    "filter_doctor_all": "Врач: все",
-    "filter_status": "Статус",
-    "filter_status_all": "Статус: все",
-    "filter_status_pending": "Статус: ещё не пришли",
-    "filter_status_in_progress": "Статус: на приёме",
-    "filter_status_completed": "Статус: выполнено",
-    "filter_status_no_show": "Статус: не пришли",
-    "filters_saved_hint": "Фильтры сохраняются при возврате на страницу",
-    "kpi_pending": "{{n}} ещё не пришли",
-    "kpi_longest_wait": "самое долгое ожидание {{n}} мин",
-    "kpi_telegram": "Заявки из Telegram",
-    "kpi_telegram_sub": "Подключается в UI-4",
     "tg_title": "Заявки на запись из Telegram",
-    "tg_empty": "Заявок пока нет — блок подключается в UI-4",
-    "next_title": "Следующие пациенты",
-    "calendar_link": "Открыть в календаре",
-    "col_time": "Время",
-    "col_patient": "Пациент",
-    "col_doctor": "Врач",
-    "col_status": "Статус",
-    "col_action": "Следующий шаг",
-    "action_to_queue": "В очередь",
-    "action_to_cashier": "К оплате",
-    "action_rebook": "Записать снова",
-    "attention_title": "Требует внимания",
-    "attention_empty": "Всё в порядке",
-    "attention_no_schedule_title": "У {{name}} нет графика работы",
-    "attention_no_schedule_text": "Личное расписание не задано — запись идёт по часам работы филиала.",
-    "attention_open_schedule": "Задать график",
-    "attention_lab_title": "Просрочена работа лаборатории",
-    "attention_lab_text": "Просрочено заказов: {{n}}.",
-    "attention_open_lab": "Открыть заказ",
-    "attention_recall_title": "Пора вызвать повторно: {{n}}",
-    "attention_recall_text": "Срок повторного вызова истёк.",
-    "attention_open_recall": "Открыть список",
-    "attention_more": "Ещё {{n}}",
-    "queue_title": "Ожидают в очереди",
     "wait_min": "{{n}} мин",
-    "patient_unknown": "Пациент"
+    "patient_unknown": "Пациент",
+    "today": "Сегодня, {{date}}",
+    "done_count": "Приёмов завершено: {{n}}",
+    "open_tv": "Открыть на телевизоре",
+    "walk_in": "Пришёл без записи",
+    "book": "Записать",
+    "waiting": "Ожидают",
+    "waiting_empty": "Сейчас никто не ждёт.",
+    "not_arrived": "Ещё не пришли",
+    "not_arrived_empty": "Все пришли.",
+    "arrived": "Пришёл",
+    "call": "Пригласить",
+    "busy": "{{doctor}} занят",
+    "to_pay": "Ждут оплаты",
+    "to_pay_empty": "Никто не ждёт оплаты.",
+    "take_payment": "Принять оплату",
+    "in_room": "На приёме",
+    "in_room_empty": "Сейчас никого нет на приёме.",
+    "since": "с {{time}}",
+    "empty_title": "Сегодня приёмов нет",
+    "empty_text": "Записанные пациенты появятся здесь.",
+    "stale": "Данные не обновились, на экране прежнее состояние."
   },
   "calendar": {
     "new_appt_at": "{{doctor}} — {{time}}: новая запись",
@@ -1873,7 +1858,6 @@
     "action_patient_card": "Карточка пациента",
     "undo": "Вернуть",
     "seconds": "с",
-    "marked_no_show": "{{name}} — не пришёл",
     "history": "История статусов",
     "history_booked": "Записан — {{date}}",
     "history_confirmed": "Подтверждена",
@@ -1941,9 +1925,12 @@
     "not_arrived": "Записаны, ещё не пришли",
     "not_arrived_empty": "Все записанные пациенты пришли",
     "arrived": "Пришёл",
-    "tv_numbers_only": "Показываются только номера — имя пациента на экране не выводится",
     "stale_banner": "Соединение потеряно — данные устарели, номера могут не отражать текущее состояние",
-    "sync_failed": "Очередь обновлена, но статус записи не изменился ({{code}})"
+    "sync_failed": "Очередь обновлена, но статус записи не изменился ({{code}})",
+    "tv_enter": "проходите",
+    "tv_welcome": "Добро пожаловать",
+    "tv_called": "Ваша очередь",
+    "tv_number_here": "Ваш номер появится здесь"
   },
   "cashierPos": {
     "price_locked": "Цена зафиксирована",
@@ -2564,7 +2551,10 @@
     "tab_expired": "Просроченные",
     "empty_expired": "Просроченных заявок нет",
     "expired_badge": "Просрочено",
-    "nav_badge": "Заявки на запись из Telegram"
+    "nav_badge": "Заявки на запись из Telegram",
+    "decline_title": "Отклонить запрос",
+    "requested_time": "Запрошенное время",
+    "decline_note": "Причина придёт пациенту в Telegram."
   },
   "desktopUpdate": {
     "title": "Новая версия готова",
@@ -2590,9 +2580,6 @@
     "already_billed": "Этот визит уже оплачен — список обновлён",
     "overdue": "Просрочено: подписан {{date}}, ещё не оплачен",
     "linked_to_plan_stage": "Этот визит привязан к этапу плана лечения — оплатите через «Оплата по плану»",
-    "reception_title": "Визитов, ожидающих оплаты в кассе: {{n}}",
-    "reception_text": "Подписаны врачом, ещё не оплачены (за последние 30 дней).",
-    "reception_open": "Открыть кассу",
     "kpi": "Ждут в кассе"
   },
   "phoneVerify": {
@@ -3053,5 +3040,24 @@
     "doctorPlaceholder": "Выберите врача",
     "notPractitionerTitle": "Запись визита создаёт только врач",
     "notPractitionerBody": "Ваша роль не является врачебной, и права писать от имени другого врача нет."
+  },
+  "noShow": {
+    "title": "Пациент не пришёл",
+    "time": "Время",
+    "previous": "Сколько раз не приходил раньше",
+    "reason": "Причина",
+    "reason_silent": "Не предупредил",
+    "reason_sick": "Болел",
+    "reason_forgot": "Забыл",
+    "reason_other": "Другое",
+    "count": "Учитывать",
+    "count_yes": "Да, без уважительной причины",
+    "count_no": "Нет, причина уважительная",
+    "future_note": "Время записи ещё не наступило — в счёт пациента не записывается.",
+    "submit": "Отметить неявку",
+    "done": "Отмечено",
+    "recorded": "Это {{n}}-й раз.",
+    "not_recorded": "В счёт пациента не записано.",
+    "waive_failed": "Неявка отмечена, но уважительную причину сохранить не удалось."
   }
 }

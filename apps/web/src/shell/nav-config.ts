@@ -304,7 +304,6 @@ const LAB: LayoutEntry = { key: 'lab', labelKey: 'nav.role.lab' };
 const QUEUE: LayoutEntry = { key: 'queue', labelKey: 'nav.role.queue' };
 const PAYROLL: LayoutEntry = { key: 'payroll', labelKey: 'nav.role.payroll' };
 
-// task:fe-bugun
 export const ROLE_LAYOUTS: Record<RoleLayoutKind, RoleLayout> = {
   registrator: {
     groups: [

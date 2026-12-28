@@ -41,6 +41,7 @@ import { AppointmentPanel } from './AppointmentPanel';
 import { CalendarGrid } from './CalendarGrid';
 import { CancelDialog } from './CancelDialog';
 import { MoveDialog } from './MoveDialog';
+import { NoShowDialog } from './NoShowDialog';
 import { StatusLegend } from './StatusLegend';
 import { WeekGrid } from './WeekGrid';
 
@@ -58,7 +59,6 @@ type PendingAction = {
   /** `${id}:${kind}` — UndoToast remount kaliti. */
   key: string;
   id: string;
-  status: AppointmentStatus;
   label: string;
   commit: () => void;
 };
@@ -82,7 +82,7 @@ export function CalendarScreen() {
   const canCreate = hasPermission('appointment.create');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<{
-    kind: 'move' | 'cancel';
+    kind: 'move' | 'cancel' | 'no_show';
     appointment: Appointment;
   } | null>(null);
   /** FT-05.4: zoom 3 daraja (slot balandligi), `localStorage`da. */
@@ -100,8 +100,6 @@ export function CalendarScreen() {
   const isTablet = useMediaQuery('(max-width: 1023px)') ?? false;
   const [pending, setPending] = useState<PendingAction | null>(null);
   const pendingRef = useRef<PendingAction | null>(null);
-  /** Kutilayotgan (UndoToast) yoki yuborilgan, hali refetch bo'lmagan holatlar — optimistik ko'rinish. */
-  const [overrides, setOverrides] = useState<Record<string, AppointmentStatus>>({});
   /** Sudrab ko'chirish: UndoToast tugaguncha ko'rinish yangi joyda, PATCH hali yuborilmagan. */
   const [moves, setMoves] = useState<
     Record<string, { startTime: string; endTime: string; doctorId: string }>
@@ -180,30 +178,11 @@ export function CalendarScreen() {
   const apptList = useMemo<Appointment[]>(
     () =>
       (appts ?? []).map((a) => {
-        const status = overrides[a.id];
         const mv = moves[a.id];
-        const base = mv ? { ...a, ...mv } : a;
-        return status ? { ...base, status } : base;
+        return mv ? { ...a, ...mv } : a;
       }),
-    [appts, overrides, moves],
+    [appts, moves],
   );
-
-  // Server holati override'ga yetib kelgach (refetch) override tushiriladi.
-  useEffect(() => {
-    setOverrides((prev) => {
-      const keys = Object.keys(prev);
-      if (keys.length === 0) return prev;
-      const next = { ...prev };
-      let changed = false;
-      for (const a of appts ?? []) {
-        if (next[a.id] === a.status) {
-          delete next[a.id];
-          changed = true;
-        }
-      }
-      return changed ? next : prev;
-    });
-  }, [appts]);
 
   // Ko'chirish serverga yetib kelgach (refetch) vaqtinchalik joy tushiriladi.
   useEffect(() => {
@@ -295,12 +274,6 @@ export function CalendarScreen() {
       delete next[id];
       return next;
     });
-    setOverrides((prev) => {
-      if (!(id in prev)) return prev;
-      const next = { ...prev };
-      delete next[id];
-      return next;
-    });
   }, []);
 
   /** Kutilayotgan amalni darhol bajaradi (muddat tugadi / yangi amal boshlandi / ekrandan chiqildi). */
@@ -314,30 +287,6 @@ export function CalendarScreen() {
 
   // Sahifadan chiqilsa kutilayotgan amal yo'qolmaydi — bajariladi (UndoToast unmount'da commit qilmaydi).
   useEffect(() => () => flushPending(), [flushPending]);
-
-  const startUndoable = (appt: Appointment, status: 'no_show', commit: () => void) => {
-    flushPending(); // oldingi kutilayotgan amal bo'lsa — avval uni yakunla
-    setOverrides((prev) => ({ ...prev, [appt.id]: status }));
-    const action: PendingAction = {
-      key: `${appt.id}:${status}`,
-      id: appt.id,
-      status,
-      label: t('calendar.marked_no_show', {
-        name: patientName(appt.patientId),
-      }),
-      commit,
-    };
-    pendingRef.current = action;
-    setPending(action);
-  };
-
-  const markNoShow = (appt: Appointment) =>
-    startUndoable(appt, 'no_show', () =>
-      statusMut.mutate(
-        { id: appt.id, status: 'no_show' },
-        { onError: () => clearOverride(appt.id) },
-      ),
-    );
 
   const moveErrorMessage = (err: unknown): string => {
     const key = appointmentErrorKey(err);
@@ -373,7 +322,6 @@ export function CalendarScreen() {
     const action: PendingAction = {
       key: `${appt.id}:move:${startTime}:${doctorId}`,
       id: appt.id,
-      status: appt.status,
       label: t('appointments.moved', {
         name: patientName(appt.patientId),
         doctor: doctorNameMap.get(doctorId) ?? '',
@@ -414,7 +362,6 @@ export function CalendarScreen() {
     const action: PendingAction = {
       key: `${appt.id}:resize:${endTime}`,
       id: appt.id,
-      status: appt.status,
       label: t('appointments.resized', {
         name: patientName(appt.patientId),
         time: minuteLabel(endMinute),
@@ -657,8 +604,8 @@ export function CalendarScreen() {
           canOpenPatient={hasPermission('patient.view')}
           onStatus={(to) => changeStatus(selected, to)}
           onNoShow={() => {
-            markNoShow(selected);
-            closeDetail();
+            flushPending();
+            setDialog({ kind: 'no_show', appointment: selected });
           }}
           onCancel={() => {
             flushPending();
@@ -683,6 +630,20 @@ export function CalendarScreen() {
 
       {dialog?.kind === 'cancel' && (
         <CancelDialog
+          appointment={dialog.appointment}
+          patientName={patientName(dialog.appointment.patientId)}
+          onClose={() => setDialog(null)}
+          onSuccess={closeDetail}
+          onRebook={() =>
+            navigate(
+              `/appointments/new?date=${pivotKey}&patientId=${dialog.appointment.patientId}&doctorId=${dialog.appointment.doctorId}&branchId=${dialog.appointment.branchId}`,
+            )
+          }
+        />
+      )}
+
+      {dialog?.kind === 'no_show' && (
+        <NoShowDialog
           appointment={dialog.appointment}
           patientName={patientName(dialog.appointment.patientId)}
           onClose={() => setDialog(null)}

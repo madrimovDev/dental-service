@@ -1361,12 +1361,11 @@
     "display_board": "Display board",
     "exit": "Chiqish",
     "live_subtitle": "jonli boshqaruv",
-    "board_subtitle": "Navbat — jonli tablo",
     "next_queues": "Keyingi navbatlar",
     "waited_minutes": "{{count}} daqiqa kutdi",
-    "called": "Chaqirilgan",
     "not_called_yet": "Hozircha chaqirilmagan",
-    "call_arrow": "Chaqirish →"
+    "call_arrow": "Chaqirish →",
+    "walk_in_title": "Yozilmasdan kelgan bemor"
   },
   "services": {
     "title": "Xizmatlar katalogi",
@@ -1727,13 +1726,6 @@
       "empty": "Bemorda qayta chaqirish yo'q",
       "create": "Qayta chaqirish qo'shish"
     },
-    "form": {
-      "reason": "Sabab",
-      "due_date": "Muddat sanasi",
-      "interval_months": "Interval (oy)",
-      "notes": "Izoh",
-      "submit": "Saqlash"
-    },
     "kpi": {
       "pending": "Kutilmoqda",
       "contacted": "Bog'lanilgan",
@@ -1748,6 +1740,20 @@
       "failed": "Yuborilmadi",
       "replied": "Javob keldi",
       "none": "—"
+    },
+    "dialog": {
+      "term": "Qachon chaqirilsin",
+      "term_3": "3 oydan keyin",
+      "term_6": "6 oydan keyin",
+      "term_12": "1 yildan keyin",
+      "term_none": "Chaqirilmasin",
+      "reason": "Nima uchun",
+      "reason_exam": "Ko‘rik",
+      "reason_cleaning": "Tish tozalash",
+      "reason_implant": "Implantni tekshirish",
+      "none_note": "Ochiq profilaktik chaqiruv yopiladi.",
+      "none_empty": "Ochiq profilaktik chaqiruv yo‘q.",
+      "saved": "Saqlandi"
     }
   },
   "plans": {
@@ -1812,51 +1818,30 @@
     "dup_blocked": "Avval tanlang: mavjud bemorni oching yoki «Baribir yangi» ni bosing."
   },
   "receptionToday": {
-    "search_placeholder": "Bemor: ism, familiya yoki telefon",
-    "search_hint": "Telefon istalgan shaklda, ism lotin yoki kirill",
-    "search_empty": "Bemor topilmadi",
-    "add_to_queue": "Navbatga qo'shish",
-    "filter_label": "Ko'rinish:",
-    "filter_doctor": "Shifokor",
-    "filter_doctor_all": "Shifokor: hammasi",
-    "filter_status": "Holat",
-    "filter_status_all": "Holat: hammasi",
-    "filter_status_pending": "Holat: kelmaganlar",
-    "filter_status_in_progress": "Holat: qabulda",
-    "filter_status_completed": "Holat: bajarilgan",
-    "filter_status_no_show": "Holat: kelmagan (no-show)",
-    "filters_saved_hint": "Filtrlar sahifadan chiqib qaytganda saqlanadi",
-    "kpi_pending": "{{n}} tasi hali kelmagan",
-    "kpi_longest_wait": "eng uzoq kutish {{n}} daqiqa",
-    "kpi_telegram": "Telegram so'rovlari",
-    "kpi_telegram_sub": "UI-4 da ulanadi",
     "tg_title": "Telegram'dan yozilish so'rovlari",
-    "tg_empty": "So'rovlar hozircha yo'q — bu blok UI-4 da ulanadi",
-    "next_title": "Keyingi bemorlar",
-    "calendar_link": "Kalendarda ochish",
-    "col_time": "Vaqt",
-    "col_patient": "Bemor",
-    "col_doctor": "Shifokor",
-    "col_status": "Holat",
-    "col_action": "Keyingi qadam",
-    "action_to_queue": "Navbatga",
-    "action_to_cashier": "To'lovga",
-    "action_rebook": "Qayta yozish",
-    "attention_title": "Diqqat talab qiladi",
-    "attention_empty": "Hammasi joyida",
-    "attention_no_schedule_title": "{{name}} uchun ish jadvali yo'q",
-    "attention_no_schedule_text": "Shaxsiy jadval kiritilmagan — bemorlar filial ish soati bo'yicha yoziladi.",
-    "attention_open_schedule": "Jadvalni kiritish",
-    "attention_lab_title": "Lab ishi muddati o'tgan",
-    "attention_lab_text": "{{n}} ta buyurtma muddati o'tgan.",
-    "attention_open_lab": "Buyurtmani ochish",
-    "attention_recall_title": "{{n}} bemorni qayta chaqirish vaqti",
-    "attention_recall_text": "Qayta chaqirish muddati o'tgan.",
-    "attention_open_recall": "Ro'yxatni ochish",
-    "attention_more": "Yana {{n}} ta",
-    "queue_title": "Navbatda kutmoqda",
-    "wait_min": "{{n}} daq",
-    "patient_unknown": "Bemor"
+    "wait_min": "{{n}} daqiqa",
+    "patient_unknown": "Bemor",
+    "today": "Bugun, {{date}}",
+    "done_count": "{{n}} qabul tugadi",
+    "open_tv": "Televizorda ochish",
+    "walk_in": "Yozilmasdan keldi",
+    "book": "Bemor yozish",
+    "waiting": "Kutmoqda",
+    "waiting_empty": "Hozir kutayotgan bemor yo‘q.",
+    "not_arrived": "Hali kelmagan",
+    "not_arrived_empty": "Hamma keldi.",
+    "arrived": "Keldi",
+    "call": "Qabulga chaqirish",
+    "busy": "{{doctor}} band",
+    "to_pay": "To‘lov kutmoqda",
+    "to_pay_empty": "To‘lov kutayotgan bemor yo‘q.",
+    "take_payment": "To‘lov olish",
+    "in_room": "Qabulda",
+    "in_room_empty": "Hozir qabulda bemor yo‘q.",
+    "since": "{{time}} dan beri",
+    "empty_title": "Bugun qabul yo‘q",
+    "empty_text": "Bemor yozilsa, shu yerda chiqadi.",
+    "stale": "Ma’lumot yangilanmadi, ekranda eski holat turibdi."
   },
   "calendar": {
     "new_appt_at": "{{doctor}} — {{time}}: yangi yozilish",
@@ -1873,7 +1858,6 @@
     "action_patient_card": "Bemor kartasi",
     "undo": "Qaytarish",
     "seconds": "s",
-    "marked_no_show": "{{name}} — Kelmadi",
     "history": "Holat tarixi",
     "history_booked": "Yozildi — {{date}}",
     "history_confirmed": "Tasdiqlandi",
@@ -1941,9 +1925,12 @@
     "not_arrived": "Yozilgan, hali kelmagan",
     "not_arrived_empty": "Hamma yozilgan bemor keldi",
     "arrived": "Keldi",
-    "tv_numbers_only": "Faqat raqam ko'rsatiladi — bemor ismi ekranga chiqmaydi",
     "stale_banner": "Ulanish uzildi — ma'lumot eskirgan, raqamlar hozirgi holatni ko'rsatmasligi mumkin",
-    "sync_failed": "Navbat yangilandi, lekin yozilish holati o'zgarmadi ({{code}})"
+    "sync_failed": "Navbat yangilandi, lekin yozilish holati o'zgarmadi ({{code}})",
+    "tv_enter": "kiring",
+    "tv_welcome": "Xush kelibsiz",
+    "tv_called": "Navbatingiz keldi",
+    "tv_number_here": "Raqamingiz shu yerda chiqadi"
   },
   "cashierPos": {
     "price_locked": "Narx qulflangan",
@@ -2564,7 +2551,10 @@
     "tab_expired": "Muddati o'tgan",
     "empty_expired": "Muddati o'tgan so'rovlar yo'q",
     "expired_badge": "Muddati o'tgan",
-    "nav_badge": "Telegram bron so'rovlari"
+    "nav_badge": "Telegram bron so'rovlari",
+    "decline_title": "So‘rovni rad etish",
+    "requested_time": "So‘ragan vaqti",
+    "decline_note": "Sababi bemorga Telegramda boradi."
   },
   "desktopUpdate": {
     "title": "Yangi versiya tayyor",
@@ -2590,9 +2580,6 @@
     "already_billed": "Bu vizit allaqachon to'langan — ro'yxat yangilandi",
     "overdue": "Kechikkan: {{date}} kuni imzolangan, hali to'lanmagan",
     "linked_to_plan_stage": "Bu vizit davolash rejasi bosqichiga bog'langan — «Reja bo'yicha to'lash» orqali to'lang",
-    "reception_title": "{{n}} ta vizit kassada to'lov kutmoqda",
-    "reception_text": "Shifokor imzolagan, hali to'lanmagan vizitlar (oxirgi 30 kun).",
-    "reception_open": "Kassani ochish",
     "kpi": "Kassada kutmoqda"
   },
   "phoneVerify": {
@@ -3053,5 +3040,24 @@
     "doctorPlaceholder": "Shifokorni tanlang",
     "notPractitionerTitle": "Vizit yozuvini faqat shifokor yaratadi",
     "notPractitionerBody": "Sizning rolingiz shifokor emas va boshqa shifokor nomidan yozish ruxsati yo'q."
+  },
+  "noShow": {
+    "title": "Bemor kelmadi",
+    "time": "Vaqti",
+    "previous": "Oldin necha marta kelmagan",
+    "reason": "Sababi",
+    "reason_silent": "Aytmagan",
+    "reason_sick": "Kasal bo‘lgan",
+    "reason_forgot": "Unutgan",
+    "reason_other": "Boshqa",
+    "count": "Hisobga olinsinmi",
+    "count_yes": "Ha, uzrsiz",
+    "count_no": "Yo‘q, uzrli",
+    "future_note": "Yozilish vaqti hali kelmagan — bemor hisobiga yozilmaydi.",
+    "submit": "Kelmadi deb belgilash",
+    "done": "Belgilandi",
+    "recorded": "Bu {{n}}-marta.",
+    "not_recorded": "Bemor hisobiga yozilmadi.",
+    "waive_failed": "Kelmadi deb belgilandi, lekin uzrli deb qayd etilmadi."
   }
 }

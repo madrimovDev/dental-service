@@ -11,7 +11,7 @@ function hhmm(iso: string) {
 
 /** Presentation formatter — schema/API o'zgarmaydi. */
 function formatTicketNumber(queueNumber: number) {
-  return `A-${String(queueNumber).padStart(2, '0')}`;
+  return `№ ${queueNumber}`;
 }
 
 export function QueueCard({

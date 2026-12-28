@@ -31,10 +31,11 @@ const MAX_PAGES = 30;
  */
 export function useAppointments(
   range: { branchId?: string; from: string; to: string },
-  opts?: { enabled?: boolean },
+  opts?: { enabled?: boolean; refetchInterval?: number },
 ) {
   return useQuery({
     enabled: opts?.enabled,
+    refetchInterval: opts?.refetchInterval,
     queryKey: appointmentKeys.list(range),
     queryFn: async (): Promise<Appointment[]> => {
       const all: Appointment[] = [];

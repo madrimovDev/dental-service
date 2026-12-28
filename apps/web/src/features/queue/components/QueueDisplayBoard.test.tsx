@@ -38,8 +38,11 @@ vi.mock('../queue.api', () => ({
     dataUpdatedAt: queueUpdatedAt,
   }),
 }));
+vi.mock('@/features/appointments/appointments.api.ts', () => ({
+  useDoctors: () => ({ data: [] }),
+}));
 vi.mock('@/stores/auth-store.ts', () => ({
-  useAuthStore: () => ({ activeBranchId: 'b1' }),
+  useAuthStore: () => ({ activeBranchId: 'b1', hasPermission: () => true }),
 }));
 
 function ticket(over: Record<string, unknown>) {
@@ -88,7 +91,7 @@ describe('QueueDisplayBoard', () => {
     ];
     const { container } = renderApp(<QueueDisplayBoard />);
     const calledNumbers = container.querySelectorAll('[class*="cabinetNumber"]');
-    expect([...calledNumbers].map((n) => n.textContent)).toEqual(['A-06', 'A-07', 'A-08']);
+    expect([...calledNumbers].map((n) => n.textContent)).toEqual(['6', '7', '8']);
     // Slot-indeksga bog'liq «Kabinet 1/2» yorlig'i yo'q.
     expect(screen.queryByText(/Kabinet/i)).toBeNull();
     // PII: TV ekranida bemor ismi YO'Q (faqat raqam).
@@ -103,17 +106,18 @@ describe('QueueDisplayBoard', () => {
     ];
     const { container } = renderApp(<QueueDisplayBoard />);
     const calledNumbers = container.querySelectorAll('[class*="cabinetNumber"]');
-    expect([...calledNumbers].map((n) => n.textContent)).toEqual(['A-07', 'A-08']);
+    expect([...calledNumbers].map((n) => n.textContent)).toEqual(['7', '8']);
   });
 
-  it("hech kim chaqirilmagan bo'lsa bitta placeholder ko'rsatadi", () => {
+  it("hech kim chaqirilmagan bo'lsa raqam o'rniga salomlashuv ko'rsatadi", () => {
     queueData = [];
     const { container } = renderApp(<QueueDisplayBoard />);
     const calledNumbers = container.querySelectorAll('[class*="cabinetNumber"]');
-    expect([...calledNumbers].map((n) => n.textContent)).toEqual(['—']);
+    expect(calledNumbers).toHaveLength(0);
+    expect(screen.getByText('Xush kelibsiz')).toBeInTheDocument();
   });
 
-  it('birinchi 3 waiting ticketdan "keyingi navbatlar" kartalarini chiqaradi', () => {
+  it('birinchi 2 waiting ticketdan "keyingi navbatlar" kartalarini chiqaradi', () => {
     queueData = [
       ticket({ id: 'w1', status: 'waiting', queueNumber: 10, patientId: 'p1' }),
       ticket({ id: 'w2', status: 'waiting', queueNumber: 11, patientId: 'p2' }),
@@ -122,10 +126,9 @@ describe('QueueDisplayBoard', () => {
     ];
     const { container } = renderApp(<QueueDisplayBoard />);
     const nextNumbers = container.querySelectorAll('[class*="nextNumber"]');
-    expect(nextNumbers).toHaveLength(3);
-    expect(nextNumbers[0]?.textContent).toBe('A-10');
-    expect(nextNumbers[1]?.textContent).toBe('A-11');
-    expect(nextNumbers[2]?.textContent).toBe('A-12');
+    expect(nextNumbers).toHaveLength(2);
+    expect(nextNumbers[0]?.textContent).toBe('10');
+    expect(nextNumbers[1]?.textContent).toBe('11');
   });
 
   it('"Chiqish" tugmasi /queue ga navigatsiya qiladi', () => {
