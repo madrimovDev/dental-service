@@ -1,4 +1,9 @@
-import type { getMedicalRecord, Patient } from '@dental/api-client';
+import type {
+  getMedicalRecord,
+  Patient,
+  PatientDetailDto,
+  PatientListItem as PatientListItemDto,
+} from '@dental/api-client';
 
 type MedicalRecord = Awaited<ReturnType<typeof getMedicalRecord>>['data'];
 
@@ -7,6 +12,7 @@ export type ListParams = {
   archived?: boolean;
   /** FU-24: «Qarzdorlar» filtri (balans > 0). */
   debt?: boolean;
+  recall?: boolean;
   page: number;
   pageSize?: number;
 };
@@ -18,9 +24,12 @@ export type PatientListItem = {
   age: number | null;
   genderLabel: string;
   tags: string[];
-  balance: number;
+  balance: number | null;
   // FU-24: eng yaqin kelajak faol yozilish (ISO) — `appointment.view`siz null.
   nextAppointmentAt: string | null;
+  lastVisitAt: string | null;
+  recall: PatientListItemDto['recall'];
+  allergies: PatientListItemDto['allergies'];
   // CLI-474 (L7): faol no-show strike soni + chegara belgisi.
   noShowStrikes: number;
   flagged: boolean;
@@ -57,6 +66,7 @@ export type PatientDetail = {
   /** FT-04.3: doimiy chegirma foizi (son); yo'q — null. */
   defaultDiscountPercent?: number | null;
   archived: boolean;
+  allergies: PatientDetailDto['allergies'];
   /** FT-06.2: avatar (`/uploads/...` serve URL; `useAuthedObjectUrl` bilan olinadi). */
   photoUrl?: string | null;
 };

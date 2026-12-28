@@ -60,9 +60,11 @@ function EstimateBody({ data }: { data: ReturnType<typeof toEstimateVM> }) {
               )}
               <Group justify="space-between" wrap="nowrap" gap="xs">
                 <StatusPill status={s.acceptanceTone}>{t(s.acceptanceLabelKey)}</StatusPill>
-                <Text size="xs" c="dimmed">
-                  {t('treatment_plan.estimate_paid')}: <Mono>{s.paidText}</Mono>
-                </Text>
+                {s.paidText != null && (
+                  <Text size="xs" c="dimmed">
+                    {t('treatment_plan.estimate_paid')}: <Mono>{s.paidText}</Mono>
+                  </Text>
+                )}
               </Group>
             </Stack>
           ))}
@@ -76,16 +78,22 @@ function EstimateBody({ data }: { data: ReturnType<typeof toEstimateVM> }) {
         <TotalRow label={t('treatment_plan.total_proposed')} value={data.totalProposedText} />
         <TotalRow label={t('treatment_plan.total_accepted')} value={data.totalAcceptedText} />
         <TotalRow label={t('treatment_plan.total_cost')} value={data.totalCostText} />
-        <TotalRow label={t('treatment_plan.total_paid')} value={data.totalPaidText} />
-        <Divider my={4} />
-        <Group justify="space-between">
-          <Text fw={700} size="sm">
-            {t('treatment_plan.balance')}
-          </Text>
-          <Text fw={700} size="sm" c={data.balance > 0 ? 'var(--danger)' : undefined}>
-            <Mono>{formatCurrency(data.balance, t)}</Mono>
-          </Text>
-        </Group>
+        {data.totalPaidText != null && (
+          <TotalRow label={t('treatment_plan.total_paid')} value={data.totalPaidText} />
+        )}
+        {data.balance != null && (
+          <>
+            <Divider my={4} />
+            <Group justify="space-between">
+              <Text fw={700} size="sm">
+                {t('treatment_plan.balance')}
+              </Text>
+              <Text fw={700} size="sm" c={data.balance > 0 ? 'var(--danger)' : undefined}>
+                <Mono>{formatCurrency(data.balance, t)}</Mono>
+              </Text>
+            </Group>
+          </>
+        )}
       </Stack>
     </Stack>
   );

@@ -267,7 +267,7 @@ export function PatientsListScreen() {
                 ))}
 
               <div className={classes.balanceCell}>
-                <BalanceChip balance={p.balance} />
+                {p.balance != null && <BalanceChip balance={p.balance} />}
                 <div className={classes.rowActions}>
                   {/* Har qatorda bitta asosiy amal — yozilish. */}
                   {!archived && canBook && (

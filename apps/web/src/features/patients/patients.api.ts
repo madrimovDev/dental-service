@@ -16,6 +16,7 @@ import {
   listPatientEmergencyContacts,
   listPatientRelatives,
   listPatients,
+  listPatientVisits,
   removePatientEmergencyContact,
   removePatientRelative,
   setPatientPhoto,
@@ -46,11 +47,11 @@ export function usePatients(params: ListParams, options?: { enabled?: boolean })
       const res = await listPatients({
         search: params.search || undefined,
         archived: params.archived,
-        // TODO(generate): `debt` generate:contract'dan keyin generated params tipida bo'ladi.
         ...(params.debt ? { debt: true } : {}),
+        ...(params.recall ? { recall: true } : {}),
         page: params.page,
         pageSize: params.pageSize ?? 20,
-      } as Parameters<typeof listPatients>[0]).then((r) => r.data);
+      }).then((r) => r.data);
       return { items: res.data.map((p) => toPatientListItem(p, t)), meta: res.meta };
     },
   });
@@ -168,6 +169,9 @@ export function useUpdateMedicalRecord(id: string) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: patientKeys.medical(id) });
       qc.invalidateQueries({ queryKey: patientKeys.medicalHistory(id) });
+      qc.invalidateQueries({ queryKey: patientKeys.detail(id) });
+      qc.invalidateQueries({ queryKey: patientKeys.raw(id) });
+      qc.invalidateQueries({ queryKey: patientKeys.lists });
     },
   });
 }
@@ -218,11 +222,19 @@ export function usePatientPlanTitles(id: string) {
   });
 }
 
-export function usePatientBalance(id: string) {
+export function usePatientBalance(id: string, enabled = true) {
   return useQuery({
     queryKey: patientKeys.balance(id),
     queryFn: () => getPatientBalance(id).then((r) => r.data),
-    enabled: !!id,
+    enabled: enabled && !!id,
+  });
+}
+
+export function usePatientVisits(id: string, enabled = true) {
+  return useQuery({
+    queryKey: patientKeys.visits(id),
+    queryFn: () => listPatientVisits(id).then((r) => r.data),
+    enabled: enabled && !!id,
   });
 }
 

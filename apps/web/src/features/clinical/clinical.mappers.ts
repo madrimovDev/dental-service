@@ -420,7 +420,7 @@ function toEstimateStageVM(stage: TreatmentPlanEstimate['stages'][number]): Esti
     statusTone: STAGE_TONE[stage.status],
     acceptanceLabelKey: `treatment_plan.acceptance_${stage.acceptance}`,
     acceptanceTone: ACCEPTANCE_TONE[stage.acceptance],
-    paidText: formatNumber(stage.paid),
+    paidText: stage.paid == null ? null : formatNumber(stage.paid),
     debtEligible: stage.debtEligible,
   };
 }
@@ -432,8 +432,8 @@ export function toEstimateVM(est: TreatmentPlanEstimate): EstimateVM {
     totalProposedText: formatNumber(est.totalProposed),
     totalAcceptedText: formatNumber(est.totalAccepted),
     totalCostText: formatNumber(est.totalCost),
-    totalPaidText: formatNumber(est.totalPaid),
-    balanceText: formatNumber(est.balance),
+    totalPaidText: est.totalPaid == null ? null : formatNumber(est.totalPaid),
+    balanceText: est.balance == null ? null : formatNumber(est.balance),
     balance: est.balance,
   };
 }

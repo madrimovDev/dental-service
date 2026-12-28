@@ -344,6 +344,7 @@ export function useSignPlanConsent(patientId: string) {
 function invalidatePlanFinancials(qc: QueryClient, patientId: string) {
   void qc.invalidateQueries({ queryKey: clinicalKeys.plans(patientId) });
   void qc.invalidateQueries({ queryKey: patientKeys.balance(patientId) });
+  void qc.invalidateQueries({ queryKey: patientKeys.lists });
   void qc.invalidateQueries({ queryKey: cashierKeys.all });
 }
 

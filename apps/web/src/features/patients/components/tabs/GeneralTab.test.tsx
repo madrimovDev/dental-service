@@ -62,6 +62,7 @@ const patientDetail = {
   insurance: null,
   insuranceStatus: 'none' as const,
   archived: false,
+  allergies: [],
 };
 
 describe('GeneralTab — GeneralReadOnly', () => {

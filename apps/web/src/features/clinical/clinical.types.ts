@@ -128,7 +128,7 @@ export type EstimateStageVM = {
   statusTone: Tone;
   acceptanceLabelKey: string;
   acceptanceTone: Tone;
-  paidText: string;
+  paidText: string | null;
   debtEligible: boolean;
 };
 
@@ -138,9 +138,9 @@ export type EstimateVM = {
   totalProposedText: string;
   totalAcceptedText: string;
   totalCostText: string;
-  totalPaidText: string;
-  balanceText: string;
-  balance: number;
+  totalPaidText: string | null;
+  balanceText: string | null;
+  balance: number | null;
 };
 
 // ===== A: Visit note =====
