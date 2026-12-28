@@ -1251,6 +1251,8 @@
     "work_hours_not_configured": "Filial ish soati sozlanmagan — Sozlamalar → Filiallar",
     "outside_working_hours": "Bu vaqt doktor ish jadvalidan tashqarida",
     "doctor_not_in_branch": "Bu shifokor tanlangan filialda ishlamaydi",
+    "doctor_on_time_off": "Doktor shu kuni ta'tilda",
+    "in_past": "O'tgan vaqtga yozib bo'lmaydi",
     "services": "Xizmatlar",
     "notes": "Eslatma",
     "conflict": "Doktor bu vaqtda band",

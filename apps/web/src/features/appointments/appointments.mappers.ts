@@ -1,3 +1,4 @@
+import { ApiError } from '@dental/api-client';
 import type {
   Appointment,
   BranchWorkHours,
@@ -352,4 +353,18 @@ export function readStoredZoom(storage: Pick<Storage, 'getItem'> | undefined): C
   } catch {
     return 'normal';
   }
+}
+
+const ERROR_KEYS: Record<string, string> = {
+  'conflict.doctor_busy': 'appointments.conflict',
+  'conflict.patient_busy': 'appointments.patient_conflict',
+  'conflict.slot_busy': 'appointments.slot_busy',
+  'schedule.outside_working_hours': 'appointments.outside_working_hours',
+  'schedule.doctor_not_in_branch': 'appointments.doctor_not_in_branch',
+  'schedule.doctor_on_time_off': 'appointments.doctor_on_time_off',
+  'time.in_past': 'appointments.in_past',
+};
+
+export function appointmentErrorKey(err: unknown): string {
+  return (err instanceof ApiError && ERROR_KEYS[err.code]) || 'common.error';
 }
