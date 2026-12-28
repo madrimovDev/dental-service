@@ -75,7 +75,7 @@ describe('FamilyTab', () => {
       },
     ];
     renderApp(<FamilyTab patientId="p1" />);
-    const row = screen.getByText('aka').closest('tr');
+    const row = screen.getByText('aka').closest('li');
     expect(row).not.toBeNull();
     expect(row).toHaveTextContent('Vali Aliyev');
     expect(row).toHaveTextContent('aka');
@@ -120,7 +120,7 @@ describe('FamilyTab', () => {
       },
     ];
     renderApp(<FamilyTab patientId="p1" />);
-    const row = screen.getByText('Lola Karimova').closest('tr');
+    const row = screen.getByText('Lola Karimova').closest('li');
     expect(row).not.toBeNull();
     expect(row).toHaveTextContent('+998901112233');
     expect(row).toHaveTextContent('Asosiy');

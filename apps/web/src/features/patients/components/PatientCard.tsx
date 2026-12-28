@@ -223,7 +223,8 @@ export function PatientCard() {
             <Menu shadow="md" position="bottom-end" transitionProps={{ duration: 0 }}>
               <Menu.Target>
                 <MantineButton
-                  variant="light"
+                  bg="var(--primary-tint)"
+                  c="var(--primary)"
                   h={48}
                   fz="var(--text-base)"
                   fw="var(--fw-bold)"
