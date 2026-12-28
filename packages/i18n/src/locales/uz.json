@@ -1900,8 +1900,6 @@
   },
   "booking": {
     "title": "Yangi yozilish",
-    "subtitle": "Bitta ekranda: bemor → xizmat → shifokor → vaqt. Qadamlar orasida yurish shart emas.",
-    "back": "Kalendarga qaytish",
     "patient_h": "Bemor",
     "service_h": "Xizmat",
     "doctor_h": "Shifokor",
@@ -1930,7 +1928,8 @@
     "submit": "Yozish",
     "cancel": "Bekor qilish",
     "minutes_short": "daq",
-    "flagged": "Ko'p marta kelmagan: {{count}} ta"
+    "flagged": "Ko'p marta kelmagan: {{count}} ta",
+    "done_title": "Yozildi"
   },
   "queueBoard": {
     "col_waiting": "Kutmoqda",

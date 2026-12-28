@@ -1,9 +1,9 @@
-import { Button } from '@dental/ui';
+import { Button, ModalSheet } from '@dental/ui';
 import { Alert, Select } from '@mantine/core';
 import { DatePickerInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { useDebouncedValue } from '@mantine/hooks';
-import { AlertTriangle, ArrowLeft } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -62,6 +62,7 @@ export function NewAppointmentWizard({
   const navigate = useNavigate();
   const { activeBranchId, hasPermission } = useAuthStore();
   const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
   // CLI-454: bemor qidiruvi serverga debounced uzatiladi (100 ta chegarasiz ro'yxat emas).
   const [patientSearch, setPatientSearch] = useState('');
   const [debouncedPatientSearch] = useDebouncedValue(patientSearch, 300);
@@ -158,7 +159,7 @@ export function NewAppointmentWizard({
         notes: form.values.notes,
       },
       {
-        onSuccess: onClose,
+        onSuccess: () => setDone(true),
         onError: (err) => setError(t(appointmentErrorKey(err))),
       },
     );
@@ -199,18 +200,65 @@ export function NewAppointmentWizard({
     (l) => l.expectedDate != null && new Date(l.expectedDate) > new Date(compareIso),
   );
 
-  return (
-    <div className={styles.page}>
-      <div className={styles.head}>
-        <Button variant="default" onClick={onClose} aria-label={t('booking.back')}>
-          <ArrowLeft size={16} aria-hidden />
-        </Button>
-        <div className={styles.headText}>
-          <h1 className={styles.title}>{t('booking.title')}</h1>
-          <span className={styles.subtitle}>{t('booking.subtitle')}</span>
-        </div>
-      </div>
+  if (done) {
+    return (
+      <ModalSheet
+        opened
+        onClose={onClose}
+        title={t('booking.done_title')}
+        closeLabel={t('calendar.panel_close')}
+        actions={
+          <Button variant="primary" onClick={onClose}>
+            {t('calendar.panel_close')}
+          </Button>
+        }
+      >
+        <b>{selectedPatient?.fullName}</b>
+        <span className={styles.summary}>
+          {selectedDoctor} · {slotDateLabel}{' '}
+          {form.values.startTime ? slotTimeLabel(form.values.startTime) : ''}
+        </span>
+      </ModalSheet>
+    );
+  }
 
+  return (
+    <ModalSheet
+      opened
+      onClose={onClose}
+      title={t('booking.title')}
+      closeLabel={t('calendar.panel_close')}
+      size={960}
+      closeOnClickOutside={false}
+      actions={
+        <>
+          <span className={styles.summary}>
+            {slotPicked && selectedPatient != null && form.values.startTime ? (
+              <>
+                <b>{selectedPatient.fullName}</b> · {selectedDoctor} ·{' '}
+                <b>
+                  {slotDateLabel} {slotTimeLabel(form.values.startTime)}
+                  {form.values.endTime ? `–${slotTimeLabel(form.values.endTime)}` : ''}
+                </b>
+              </>
+            ) : (
+              t('booking.summary_empty')
+            )}
+          </span>
+          {error != null && (
+            <span role="alert" className={styles.error}>
+              {error}
+            </span>
+          )}
+          <Button variant="default" onClick={onClose}>
+            {t('booking.cancel')}
+          </Button>
+          <Button variant="primary" disabled={createMut.isPending || !slotPicked} onClick={submit}>
+            {t('booking.submit')}
+          </Button>
+        </>
+      }
+    >
       <div className={styles.body}>
         <div className={styles.left}>
           <section className={styles.card} aria-labelledby="bk-patient">
@@ -264,9 +312,11 @@ export function NewAppointmentWizard({
                 )}
               </div>
             )}
-            <Button variant="default" onClick={() => navigate('/patients/new')}>
-              {t('booking.new_patient')}
-            </Button>
+            {hasPermission('patient.create') && (
+              <Button variant="default" onClick={() => navigate('/patients/new')}>
+                {t('booking.new_patient')}
+              </Button>
+            )}
           </section>
 
           <section className={styles.card} aria-labelledby="bk-service">
@@ -378,33 +428,6 @@ export function NewAppointmentWizard({
           </div>
         </section>
       </div>
-
-      <div className={styles.bar}>
-        <span className={styles.summary}>
-          {slotPicked && selectedPatient != null && form.values.startTime ? (
-            <>
-              <b>{selectedPatient.fullName}</b> · {selectedDoctor} ·{' '}
-              <b>
-                {slotDateLabel} {slotTimeLabel(form.values.startTime)}
-                {form.values.endTime ? `–${slotTimeLabel(form.values.endTime)}` : ''}
-              </b>
-            </>
-          ) : (
-            t('booking.summary_empty')
-          )}
-        </span>
-        {error != null && (
-          <span role="alert" className={styles.error}>
-            {error}
-          </span>
-        )}
-        <Button variant="default" onClick={onClose}>
-          {t('booking.cancel')}
-        </Button>
-        <Button variant="primary" disabled={createMut.isPending || !slotPicked} onClick={submit}>
-          {t('booking.submit')}
-        </Button>
-      </div>
-    </div>
+    </ModalSheet>
   );
 }
