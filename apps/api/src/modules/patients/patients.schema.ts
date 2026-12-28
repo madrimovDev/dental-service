@@ -202,16 +202,26 @@ export const patientDtoSchema = z
   .openapi('Patient');
 export type PatientDto = z.infer<typeof patientDtoSchema>;
 
+const patientAllergiesSchema = z.array(
+  allergyEntrySchema.pick({ substance: true, severity: true }),
+);
+
+export const patientDetailDtoSchema = patientDtoSchema
+  .extend({ allergies: patientAllergiesSchema })
+  .openapi('PatientDetail');
+export type PatientDetailDto = z.infer<typeof patientDetailDtoSchema>;
+
 /** List item DTO — Patient + computed balance + CLI-474 (L7) no-show strike flag. */
 export const patientListItemDtoSchema = patientDtoSchema
   .extend({
-    balance: z.number(),
+    allergies: patientAllergiesSchema,
+    balance: z.number().nullable(),
     // FU-24: eng yaqin kelajakdagi faol yozilish (ISO) — `appointment.view` bo'lmasa har doim null.
     nextAppointmentAt: z.string().nullable(),
     // CLI-474 (L7): faol (waivedmas, hali no_show) strike soni + chegara belgisi.
     noShowStrikes: z.number().int(),
     flagged: z.boolean(),
-    // UI-R6: ro'yxat belgilari. allergy — faqat bor/yo'q (mazmuni emas); noShows — faol strike soni.
+    // UI-R6: ro'yxat belgilari. noShows — faol strike soni.
     flags: z.object({
       allergy: z.boolean(),
       debt: z.boolean(),

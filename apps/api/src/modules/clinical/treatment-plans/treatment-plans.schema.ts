@@ -260,7 +260,7 @@ export const estimateStageDtoSchema = z
     discountPercent: z.number().nullable(),
     status: treatmentStageStatusEnum,
     acceptance: treatmentStageAcceptanceEnum,
-    paid: z.number().openapi({ example: 0 }),
+    paid: z.number().nullable().openapi({ example: 0 }),
     /** C4: bu bosqich qarz cost'iga kiradimi (acceptance='accepted' ∧ status≠'skipped' ∧ plan debt-status). */
     debtEligible: z.boolean(),
   })
@@ -283,9 +283,9 @@ export const treatmentPlanEstimateDtoSchema = z
     /** Σ cost — barcha bosqichlar (xom, filtrlanmagan). */
     totalCost: z.number().openapi({ example: 320000 }),
     /** Σ allocation (filtrlanmaydi). */
-    totalPaid: z.number().openapi({ example: 220000 }),
+    totalPaid: z.number().nullable().openapi({ example: 220000 }),
     /** totalAccepted − totalPaid (manfiy = kredit). */
-    balance: z.number().openapi({ example: -20000 }),
+    balance: z.number().nullable().openapi({ example: -20000 }),
     stages: z.array(estimateStageDtoSchema),
   })
   .openapi('TreatmentPlanEstimate');

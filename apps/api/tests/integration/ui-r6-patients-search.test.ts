@@ -195,9 +195,14 @@ describe('UI-R6 qidiruv (Receptionist, view_pii bor)', () => {
     expect(byId.get(ids.tursun)?.allergy).toBe(false);
   });
 
-  test('allergiya MAZMUNI ro‘yxat javobida YO‘Q', async () => {
-    const text = await (await get('?pageSize=50', tokens.reception)).text();
-    expect(text).not.toContain('Penitsillin');
+  test('ro‘yxatda allergiyaning faqat nomi va darajasi ochiq', async () => {
+    const res = await get('?pageSize=50', tokens.reception);
+    const body = (await res.json()) as {
+      data: { data: { id: string; allergies: Record<string, string>[] }[] };
+    };
+    expect(body.data.data.find((p) => p.id === ids.allergic)?.allergies).toEqual([
+      { substance: 'Penitsillin', severity: 'severe' },
+    ]);
   });
 });
 

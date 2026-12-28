@@ -37,3 +37,8 @@ export const userCanViewAppointments = (c: Context): boolean => {
   const perms = c.get('accessClaims')?.perms ?? [];
   return perms.includes('@owner') || perms.includes('appointment.view');
 };
+
+export const userCanViewBalance = (c: Context): boolean => {
+  const perms = c.get('accessClaims')?.perms ?? [];
+  return perms.includes('@owner') || perms.includes('cashier.view');
+};

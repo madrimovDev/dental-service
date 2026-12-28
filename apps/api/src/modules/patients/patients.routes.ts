@@ -21,11 +21,12 @@ import {
   toEmergencyContactDto,
   toMedicalRecordDto,
   toMedicalRecordHistoryEntry,
+  toPatientDetailDto,
   toPatientDto,
   toPatientListItemDto,
   toPatientRelativeDto,
 } from './patients.mapper.ts';
-import { userHasPiiAccess } from './patients.mask.ts';
+import { userCanViewBalance, userHasPiiAccess } from './patients.mask.ts';
 import {
   addEmergencyContactSchema,
   addRelativeSchema,
@@ -40,6 +41,7 @@ import {
   medicalRecordHistoryEntrySchema,
   patientArchiveResultSchema,
   patientBalanceSchema,
+  patientDetailDtoSchema,
   patientDtoSchema,
   patientIdParamSchema,
   patientListResponseDtoSchema,
@@ -112,11 +114,20 @@ export const patientRoutes = (deps: {
     operationId: 'listPatients',
     middleware: [requirePermission('patient.view')] as const,
     request: { query: listQuerySchema },
-    responses: okJson(patientListResponseDtoSchema, 'Paginated list of patients'),
+    responses: {
+      ...okJson(patientListResponseDtoSchema, 'Paginated list of patients'),
+      403: {
+        content: { 'application/json': { schema: errorResponseSchema } },
+        description: 'Filter needs a permission the caller lacks',
+      },
+    },
   });
 
   app.openapi(listRoute, async (c) => {
     const query = c.req.valid('query');
+    if (query.debt && !userCanViewBalance(c)) {
+      return c.json(fail('permission.denied', 'Permission required: cashier.view'), 403);
+    }
     const result = await service.list(c, query);
     return c.json(
       ok({
@@ -223,14 +234,14 @@ export const patientRoutes = (deps: {
     operationId: 'getPatient',
     middleware: [requirePermission('patient.view')] as const,
     request: { params: patientIdParamSchema },
-    responses: { ...okJson(patientDtoSchema, 'Patient'), ...patientNotFound },
+    responses: { ...okJson(patientDetailDtoSchema, 'Patient'), ...patientNotFound },
   });
 
   app.openapi(getRoute, async (c) => {
     const { id } = c.req.valid('param');
     const row = await service.findById(c, id);
     if (!row) return c.json(fail('patient.not_found', 'Patient not found'), 404);
-    return c.json(ok(toPatientDto(row)), 200);
+    return c.json(ok(toPatientDetailDto(row)), 200);
   });
 
   // ─── GET /{id}/balance — computed balance ────────────────────────────────
@@ -240,7 +251,7 @@ export const patientRoutes = (deps: {
     path: '/{id}/balance',
     tags: ['patients'],
     operationId: 'getPatientBalance',
-    middleware: [requirePermission('patient.view')] as const,
+    middleware: [requirePermission('cashier.view')] as const,
     request: { params: patientIdParamSchema },
     responses: okJson(patientBalanceSchema, 'Patient balance'),
   });

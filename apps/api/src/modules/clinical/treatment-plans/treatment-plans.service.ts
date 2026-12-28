@@ -9,6 +9,7 @@ import {
 } from '../../../lib/ownership.ts';
 // C6: C4 qarz predikatini YAGONA manbadan ishlatish (cashier billing pure fn).
 import { computePlanBalance } from '../../cashier/cashier.billing.ts';
+import { userCanViewBalance } from '../../patients/patients.mask.ts';
 import { createTreatmentPlansRepository } from './treatment-plans.repository.ts';
 import type {
   ConsentInput,
@@ -964,6 +965,7 @@ export const createTreatmentPlansService = (deps: {
       plan.status,
     );
     const byStage = new Map(billing.stages.map((b) => [b.stageId, b]));
+    const canViewBalance = userCanViewBalance(c);
 
     const stages = stageRows.map((s) => {
       const b = byStage.get(s.id);
@@ -976,7 +978,7 @@ export const createTreatmentPlansService = (deps: {
         discountPercent: s.discountPercent != null ? Number(s.discountPercent) : null,
         status: s.status,
         acceptance: s.acceptance,
-        paid: b?.paid ?? 0,
+        paid: canViewBalance ? (b?.paid ?? 0) : null,
         debtEligible: b ? !b.excludedFromDebt : false,
       };
     });
@@ -1001,8 +1003,8 @@ export const createTreatmentPlansService = (deps: {
       totalProposed,
       totalAccepted: billing.totalCost, // C4 debt-eligible cost
       totalCost,
-      totalPaid: billing.totalPaid,
-      balance: billing.balance,
+      totalPaid: canViewBalance ? billing.totalPaid : null,
+      balance: canViewBalance ? billing.balance : null,
       stages,
     };
   }

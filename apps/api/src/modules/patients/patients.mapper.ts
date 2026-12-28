@@ -9,6 +9,7 @@ import type {
   EmergencyContactDto,
   MedicalRecordDto,
   MedicalRecordHistoryEntryDto,
+  PatientDetailDto,
   PatientDto,
   PatientListItemDto,
   PatientRelativeDto,
@@ -97,29 +98,33 @@ export const toPatientDto = (row: Patient): PatientDto => ({
   updatedAt: row.updatedAt.toISOString(),
 });
 
+export const toPatientDetailDto = (
+  row: Patient & { allergies: PatientDetailDto['allergies'] },
+): PatientDetailDto => ({ ...toPatientDto(row), allergies: row.allergies });
+
 /**
  * List item — Patient DTO + computed balance + no-show flag (PII masked upstream)
- * + UI-R6 belgilar (`flags`): allergiya (faqat bor/yo'q, mazmuni EMAS), qarz,
+ * + UI-R6 belgilar (`flags`): allergiya, qarz,
  * faol no-show soni, Telegram ulangan-ulanmagan. `telegramChatId` o'zi hech qachon
  * DTO'ga chiqmaydi — faqat boolean.
  */
 export const toPatientListItemDto = (
   row: Patient & {
-    balance: number;
+    balance: number | null;
     nextAppointmentAt: Date | null;
     noShowStrikes: number;
     flagged: boolean;
-    hasAllergy: boolean;
+    allergies: PatientDetailDto['allergies'];
   },
 ): PatientListItemDto => ({
-  ...toPatientDto(row),
+  ...toPatientDetailDto(row),
   balance: row.balance,
   nextAppointmentAt: row.nextAppointmentAt ? row.nextAppointmentAt.toISOString() : null,
   noShowStrikes: row.noShowStrikes,
   flagged: row.flagged,
   flags: {
-    allergy: row.hasAllergy,
-    debt: row.balance > 0,
+    allergy: row.allergies.length > 0,
+    debt: (row.balance ?? 0) > 0,
     noShows: row.noShowStrikes,
     telegram: row.telegramChatId != null && row.telegramChatId !== '',
   },

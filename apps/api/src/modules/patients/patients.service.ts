@@ -28,7 +28,12 @@ import { presignedGetUrl } from '../../lib/s3.ts';
 import type { NonPlanTransactionRow } from './patients.balance.ts';
 import { computeNonPlanRemainder, computePatientBalance } from './patients.balance.ts';
 import { parseImportRow } from './patients.import.ts';
-import { maskPii, userCanViewAppointments, userHasPiiAccess } from './patients.mask.ts';
+import {
+  maskPii,
+  userCanViewAppointments,
+  userCanViewBalance,
+  userHasPiiAccess,
+} from './patients.mask.ts';
 import { normalizeOptionalPhone } from './patients.phone.ts';
 import type {
   AddEmergencyContactInput,
@@ -37,6 +42,7 @@ import type {
   ImportPatientsInput,
   ImportPatientsResult,
   ListQuery,
+  PatientDetailDto,
   PatientRelativeView,
   UpdateMedicalRecordInput,
   UpdatePatientInput,
@@ -189,6 +195,27 @@ export const createPatientsService = (deps: {
     return balanceById;
   }
 
+  async function allergiesFor(c: Context, ids: string[]) {
+    const byId = new Map<string, PatientDetailDto['allergies']>();
+    if (ids.length === 0) return byId;
+    const rows = await getDb(c)
+      .select({ patientId: medicalRecords.patientId, allergies: medicalRecords.allergies })
+      .from(medicalRecords)
+      .where(
+        and(
+          inArray(medicalRecords.patientId, ids),
+          sql`jsonb_typeof(${medicalRecords.allergies}) = 'array'`,
+        ),
+      );
+    for (const r of rows) {
+      byId.set(
+        r.patientId,
+        (r.allergies ?? []).map(({ substance, severity }) => ({ substance, severity })),
+      );
+    }
+    return byId;
+  }
+
   async function list(c: Context, query: ListQuery) {
     const db = getDb(c);
     const offset = (query.page - 1) * query.pageSize;
@@ -234,7 +261,9 @@ export const createPatientsService = (deps: {
     const ids = rows.map((r) => r.id);
     // Sahifa bemorlari uchun balans (3 ta guruhlangan aggregate, N+1 yo'q).
     // Debt filtri bo'lsa balans allaqachon hisoblangan (butun tenant bo'yicha).
-    const balanceById = debtBalances ?? (await computeBalances(db, ids));
+    const balanceById = userCanViewBalance(c)
+      ? (debtBalances ?? (await computeBalances(db, ids)))
+      : null;
 
     // CLI-474 (L7): no-show strike flag — tenant threshold (0=o'chiq) + grouped
     // faol count (join-anchored).
@@ -251,20 +280,7 @@ export const createPatientsService = (deps: {
       strikeById = await deps.noShowStrike.activeCountForPatients(c, ids);
     }
 
-    // UI-R6: allergiya belgisi — faqat «bor/yo'q» (bitta guruhlangan so'rov, N+1 yo'q).
-    const allergyIds = new Set<string>();
-    if (ids.length > 0) {
-      const allergyRows = await db
-        .select({ patientId: medicalRecords.patientId })
-        .from(medicalRecords)
-        .where(
-          and(
-            inArray(medicalRecords.patientId, ids),
-            sql`CASE WHEN jsonb_typeof(${medicalRecords.allergies}) = 'array' THEN jsonb_array_length(${medicalRecords.allergies}) ELSE 0 END > 0`,
-          ),
-        );
-      for (const r of allergyRows) allergyIds.add(r.patientId);
-    }
+    const allergiesById = await allergiesFor(c, ids);
 
     // FU-24: «Keyingi tashrif» — har bemorning eng yaqin kelajak faol yozilishi (bitta
     // guruhlangan so'rov). Yozilish ma'lumoti `appointment.view`siz ochilmaydi → null.
@@ -292,9 +308,9 @@ export const createPatientsService = (deps: {
       const noShowStrikes = strikeById.get(p.id) ?? 0;
       return {
         ...p,
-        balance: balanceById.get(p.id) ?? 0,
+        balance: balanceById ? (balanceById.get(p.id) ?? 0) : null,
         nextAppointmentAt: nextApptById.get(p.id) ?? null,
-        hasAllergy: allergyIds.has(p.id),
+        allergies: allergiesById.get(p.id) ?? [],
         noShowStrikes,
         flagged: strikeThreshold > 0 && noShowStrikes >= strikeThreshold,
       };
@@ -409,7 +425,8 @@ export const createPatientsService = (deps: {
       });
     }
 
-    return hasPii ? row : maskPii(row);
+    const allergies = (await allergiesFor(c, [id])).get(id) ?? [];
+    return { ...(hasPii ? row : maskPii(row)), allergies };
   }
 
   /**
