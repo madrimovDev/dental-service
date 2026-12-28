@@ -13,20 +13,9 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@/lib/format.ts';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import { useServicePrices, useUpdateStage } from '../../clinical.api';
-import { stageActions } from '../../clinical.mappers';
+import { NO_RESULT, RESULT_STATES, stageActions } from '../../clinical.mappers';
 import type { StageAction } from '../../clinical.types';
 
-const RESULT_STATES: ToothState[] = [
-  'filling',
-  'crown',
-  'root_canal',
-  'implant',
-  'veneer',
-  'missing',
-  'healthy',
-  'temporary',
-];
-const NO_RESULT = '__none__';
 const ERROR_KEYS: Record<string, string> = {
   'stage.locked': 'treatment_plan.stage_locked',
   'stage.invalid_transition': 'treatment_plan.stage_blocked',

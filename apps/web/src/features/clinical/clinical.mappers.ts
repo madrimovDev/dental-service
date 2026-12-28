@@ -89,6 +89,18 @@ export function draftStatesToCreateInput(map: ToothStateMap): CreateToothStateIn
   }));
 }
 
+export const RESULT_STATES: ToothState[] = [
+  'filling',
+  'crown',
+  'root_canal',
+  'implant',
+  'veneer',
+  'missing',
+  'healthy',
+  'temporary',
+];
+export const NO_RESULT = '__none__';
+
 // ===== UI-D3: odontogram draft (bitta tishga bir nechta tashxis) =====
 const entryKey = (e: ToothEntry) => `${e.toothNumber}:${e.surface}:${e.diagnosisId ?? '-'}`;
 
@@ -124,7 +136,9 @@ export function rebaseToothDraft(
   const edited = new Set(
     [...base, ...draft]
       .map((e) => e.toothNumber)
-      .filter((n) => toothKey(base, n) !== toothKey(draft, n)),
+      .filter(
+        (n) => toothKey(base, n) !== toothKey(draft, n) && toothKey(base, n) === toothKey(next, n),
+      ),
   );
   return [
     ...next.filter((e) => !edited.has(e.toothNumber)),

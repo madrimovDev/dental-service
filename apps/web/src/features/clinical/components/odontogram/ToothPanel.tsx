@@ -25,6 +25,8 @@ import {
   addToothEntries,
   dxName,
   groupToothEntries,
+  NO_RESULT,
+  RESULT_STATES,
   removeToothGroup,
   resultingStateForPlan,
   suggestedStateForDiagnosis,
@@ -47,19 +49,6 @@ const TOOTH_STATE_OPTIONS: ToothState[] = [
   'temporary',
   'veneer',
 ];
-
-/** Bosqich bajarilgach tish holati (StageRow bilan bir xil ro'yxat). */
-const RESULT_STATES: ToothState[] = [
-  'filling',
-  'crown',
-  'root_canal',
-  'implant',
-  'veneer',
-  'missing',
-  'healthy',
-  'temporary',
-];
-const NO_RESULT = '__none__';
 
 export type PlanTarget = 'current' | 'new';
 

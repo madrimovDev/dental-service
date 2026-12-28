@@ -1,21 +1,23 @@
-import type { TreatmentPlanWithStages } from '@dental/api-client';
-import { ModalSheet, Select, StatusPill } from '@dental/ui';
+import { ModalSheet, Select, StateView, StatusPill } from '@dental/ui';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@/lib/format.ts';
 import { useAuthStore } from '@/stores/auth-store.ts';
+import { useTreatmentPlans } from '../../clinical.api';
 import { stageStatusToTone, toothStageRows } from '../../clinical.mappers';
 import type { ToothStageRow } from '../../clinical.types';
 import classes from './TeethHistoryModal.module.css';
 
-type Props = { plans: TreatmentPlanWithStages[] | undefined; onClose: () => void };
+type Props = { patientId: string; onClose: () => void };
 
 const ALL = 'all';
 
-export function TeethHistoryModal({ plans, onClose }: Props) {
+export function TeethHistoryModal({ patientId, onClose }: Props) {
   const { t, i18n } = useTranslation();
   const { hasPermission } = useAuthStore();
   const showPrice = hasPermission('medical_record.edit');
+  const plansQuery = useTreatmentPlans(patientId);
+  const plans = plansQuery.data;
   const [tooth, setTooth] = useState(ALL);
 
   const teeth = useMemo(
@@ -70,7 +72,16 @@ export function TeethHistoryModal({ plans, onClose }: Props) {
           ...teeth.map((n) => ({ value: String(n), label: String(n) })),
         ]}
       />
-      {rows.length === 0 ? (
+      {plansQuery.isError ? (
+        <StateView
+          status="error"
+          title={t('states.error_title')}
+          retryLabel={t('states.retry')}
+          onRetry={() => plansQuery.refetch()}
+        />
+      ) : plansQuery.isLoading ? (
+        <StateView status="loading" skeleton="table" />
+      ) : rows.length === 0 ? (
         <p className={classes.empty}>{t('odontogram.teeth_history_empty')}</p>
       ) : (
         <ul className={classes.list}>

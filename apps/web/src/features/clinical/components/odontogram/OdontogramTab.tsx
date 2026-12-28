@@ -394,7 +394,7 @@ export function OdontogramTab({ patientId }: Props) {
       </div>
 
       {historyOpen && (
-        <TeethHistoryModal plans={plansQuery.data} onClose={() => setHistoryOpen(false)} />
+        <TeethHistoryModal patientId={patientId} onClose={() => setHistoryOpen(false)} />
       )}
 
       {view === 'plan' && (

@@ -51,6 +51,14 @@ export function PaymentsTab({ patientId }: { patientId: string }) {
         )
       }
     >
+      {balanceQuery.isError && (
+        <StateView
+          status="error"
+          title={t('states.error_title')}
+          retryLabel={t('states.retry')}
+          onRetry={() => balanceQuery.refetch()}
+        />
+      )}
       {balanceQuery.data && (
         <dl className={classes.balances}>
           {balances.map((b) => (

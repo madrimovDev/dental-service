@@ -165,11 +165,10 @@ export function PatientCard() {
           </Stack>
         );
       case 'visits':
-        return (
-          <Stack gap="md">
-            {hasPermission('appointment.view') && <VisitsTab patientId={id} />}
-            {hasPermission('medical_record.view') && <VisitNotesTab patientId={id} />}
-          </Stack>
+        return hasPermission('medical_record.view') ? (
+          <VisitNotesTab patientId={id} />
+        ) : (
+          <VisitsTab patientId={id} />
         );
       case 'payments':
         return <PaymentsTab patientId={id} />;
