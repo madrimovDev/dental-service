@@ -1,10 +1,10 @@
-import { Mono, StateView, StatusPill } from '@dental/ui';
-import { Box, Button, Group, Table, Text } from '@mantine/core';
+import { Button, Mono, StateView, StatusPill } from '@dental/ui';
+import { Box, Group, Table, Text } from '@mantine/core';
 import { IconCalendarPlus, IconPhoneCheck, IconX } from '@tabler/icons-react';
 import type { CSSProperties } from 'react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { StatCard } from '@/features/dashboard/components/widgets/StatCard.tsx';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import {
@@ -61,6 +61,9 @@ export function RecallDashboard() {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
   const canManage = hasPermission('recall.manage');
+  const canCreate = hasPermission('appointment.create');
+  const showActions = canManage || canCreate;
+  const navigate = useNavigate();
   const canViewPii = hasPermission('patient.view_pii');
 
   // "Bugun" — klinika-local (Asia/Tashkent). Backend `date` bersa shu kungacha
@@ -141,7 +144,7 @@ export function RecallDashboard() {
                 <Table.Th style={thLabelStyle}>{t('recall.col.due')}</Table.Th>
                 <Table.Th style={thLabelStyle}>{t('recall.col.status')}</Table.Th>
                 <Table.Th style={thLabelStyle}>{t('recall.sms_status.label')}</Table.Th>
-                {canManage && <Table.Th style={thLabelStyle}>{t('recall.col.actions')}</Table.Th>}
+                {showActions && <Table.Th style={thLabelStyle}>{t('recall.col.actions')}</Table.Th>}
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -177,40 +180,42 @@ export function RecallDashboard() {
                       <Text c="dimmed">{t('recall.sms_status.none')}</Text>
                     )}
                   </Table.Td>
-                  {canManage && (
+                  {showActions && (
                     <Table.Td>
                       <Group gap="xs" wrap="nowrap">
-                        <Button
-                          size="compact-xs"
-                          variant="default"
-                          leftSection={<IconPhoneCheck size={14} />}
-                          loading={markContacted.isPending}
-                          onClick={() => markContacted.mutate({ id: r.id })}
-                        >
-                          {t('recall.action.contacted')}
-                        </Button>
-                        <Button
-                          size="compact-xs"
-                          variant="filled"
-                          color="teal"
-                          component={Link}
-                          to={`/appointments/new?patientId=${r.patientId}`}
-                          leftSection={<IconCalendarPlus size={14} />}
-                        >
-                          {t('recall.action.schedule')}
-                        </Button>
-                        <Button
-                          size="compact-xs"
-                          variant="subtle"
-                          color="red"
-                          leftSection={<IconX size={14} />}
-                          loading={updateRecall.isPending}
-                          onClick={() =>
-                            updateRecall.mutate({ id: r.id, body: { status: 'dismissed' } })
-                          }
-                        >
-                          {t('recall.action.dismiss')}
-                        </Button>
+                        {canManage && (
+                          <Button
+                            size="sm"
+                            iconLeft={<IconPhoneCheck size={14} />}
+                            disabled={markContacted.isPending}
+                            onClick={() => markContacted.mutate({ id: r.id })}
+                          >
+                            {t('recall.action.contacted')}
+                          </Button>
+                        )}
+                        {canCreate && (
+                          <Button
+                            size="sm"
+                            variant="primary"
+                            iconLeft={<IconCalendarPlus size={14} />}
+                            onClick={() => navigate(`/appointments/new?patientId=${r.patientId}`)}
+                          >
+                            {t('recall.action.schedule')}
+                          </Button>
+                        )}
+                        {canManage && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            iconLeft={<IconX size={14} />}
+                            disabled={updateRecall.isPending}
+                            onClick={() =>
+                              updateRecall.mutate({ id: r.id, body: { status: 'dismissed' } })
+                            }
+                          >
+                            {t('recall.action.dismiss')}
+                          </Button>
+                        )}
                       </Group>
                     </Table.Td>
                   )}

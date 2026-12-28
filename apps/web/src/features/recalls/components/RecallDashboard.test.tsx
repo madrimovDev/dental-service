@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react';
+import { useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../../test-utils';
 import type { RecallDto } from '../recalls.types';
@@ -24,10 +25,20 @@ vi.mock('../recalls.api', () => ({
   useUpdateRecall: () => ({ mutate: updateMutate, isPending: false }),
 }));
 
-let perms = new Set<string>(['recall.view', 'recall.manage', 'patient.view_pii']);
+let perms = new Set<string>([
+  'recall.view',
+  'recall.manage',
+  'patient.view_pii',
+  'appointment.create',
+]);
 vi.mock('@/stores/auth-store.ts', () => ({
   useAuthStore: () => ({ hasPermission: (p: string) => perms.has(p) }),
 }));
+
+function LocationProbe() {
+  const loc = useLocation();
+  return <div data-testid="loc">{loc.pathname + loc.search}</div>;
+}
 
 function makeRecall(over: Partial<RecallDto> = {}): RecallDto {
   return {
@@ -66,7 +77,7 @@ describe('RecallDashboard', () => {
     recalls = [];
     isLoading = false;
     isError = false;
-    perms = new Set(['recall.view', 'recall.manage', 'patient.view_pii']);
+    perms = new Set(['recall.view', 'recall.manage', 'patient.view_pii', 'appointment.create']);
   });
 
   it("bo'sh ro'yxatda empty holatni ko'rsatadi", () => {
@@ -91,11 +102,16 @@ describe('RecallDashboard', () => {
   });
 
   // FX-110 (LB-19): «Yozish» kalendarga emas, bemor oldindan tanlangan yozilish ekraniga olib boradi.
-  it("'Yozish' havolasi /appointments/new?patientId=… ga olib boradi", () => {
+  it("'Yozish' tugmasi /appointments/new?patientId=… ga olib boradi", () => {
     recalls = [makeRecall()];
-    renderApp(<RecallDashboard />);
-    const link = screen.getByRole('link', { name: 'Yozish' });
-    expect(link).toHaveAttribute('href', '/appointments/new?patientId=p1');
+    renderApp(
+      <>
+        <RecallDashboard />
+        <LocationProbe />
+      </>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Yozish' }));
+    expect(screen.getByTestId('loc')).toHaveTextContent('/appointments/new?patientId=p1');
   });
 
   it("'Bekor qilish' tugmasi status=dismissed bilan update chaqiradi", () => {
