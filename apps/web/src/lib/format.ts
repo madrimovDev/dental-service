@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 
-const numberFmt = new Intl.NumberFormat('uz-UZ');
+const numberFmt = new Intl.NumberFormat('ru-RU');
 
 /** Pulni mahalliylashtirilgan suffix bilan: "1 234 567 so'm" / "...сум". */
 export function formatCurrency(amount: number, t: TFunction): string {

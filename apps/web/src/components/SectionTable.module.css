@@ -24,6 +24,11 @@
   color: var(--text);
 }
 
+.note {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

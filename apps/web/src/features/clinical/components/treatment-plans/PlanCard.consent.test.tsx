@@ -38,9 +38,7 @@ function plan(over: Partial<TreatmentPlanWithStages> = {}): TreatmentPlanWithSta
 }
 
 const handlers = () => ({
-  onUpdateStage: vi.fn(),
-  onSetAcceptance: vi.fn(),
-  acceptancePending: false,
+  onOpenStage: vi.fn(),
   onAcceptAll: vi.fn(),
   acceptAllPending: false,
   onPresentPlan: vi.fn(),

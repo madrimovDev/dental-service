@@ -222,7 +222,13 @@ export function PatientCard() {
             <Button onClick={() => setModal('info')}>{t('patientCard.menu.info')}</Button>
             <Menu shadow="md" position="bottom-end" transitionProps={{ duration: 0 }}>
               <Menu.Target>
-                <MantineButton variant="light" h={44} rightSection={<ChevronDown size={16} />}>
+                <MantineButton
+                  variant="light"
+                  h={48}
+                  fz="var(--text-base)"
+                  fw="var(--fw-bold)"
+                  rightSection={<ChevronDown size={16} />}
+                >
                   {t('patients.more')}
                 </MantineButton>
               </Menu.Target>

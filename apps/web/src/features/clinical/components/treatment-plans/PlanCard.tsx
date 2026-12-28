@@ -1,12 +1,9 @@
 import type {
   SignTreatmentPlanConsentBody,
-  ToothState,
   TreatmentPlanStatus,
   TreatmentPlanWithStages,
-  TreatmentStageAcceptance,
-  TreatmentStageStatus,
 } from '@dental/api-client';
-import { Mono, StatusPill } from '@dental/ui';
+import { StatusPill } from '@dental/ui';
 import {
   ActionIcon,
   Button,
@@ -31,12 +28,12 @@ import {
 } from '@tabler/icons-react';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SectionTable } from '@/components/SectionTable';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import { useConsentForms } from '../../clinical.api';
-import { toConsentFormVM, toPlanCardVM } from '../../clinical.mappers';
+import { stageActions, toConsentFormVM, toPlanCardVM, toStageRowVM } from '../../clinical.mappers';
 import { ConsentSignForm } from '../consent/ConsentSignForm';
 import { EstimatePanel } from './EstimateView';
-import { StageRow } from './StageRow';
 import classes from './TreatmentPlansTab.module.css';
 
 // B4: backend transition jadvaliga mos (`treatment-plans.transitions.ts`, Qaror #25) —
@@ -69,10 +66,7 @@ type PlanAction = {
 export function PlanCard({
   plan,
   canEdit,
-  onUpdateStage,
-  onSetAcceptance,
-  acceptancePending,
-  onSetResultingState,
+  onOpenStage,
   onAcceptAll,
   acceptAllPending,
   onPresentPlan,
@@ -85,10 +79,7 @@ export function PlanCard({
   // CLI-114: stage'lar list javobida (har kartada usePlanDetail YO'Q).
   plan: TreatmentPlanWithStages;
   canEdit: boolean;
-  onUpdateStage: (stageId: string, status: TreatmentStageStatus) => void;
-  onSetAcceptance: (stageId: string, acceptance: TreatmentStageAcceptance) => void;
-  acceptancePending: boolean;
-  onSetResultingState?: (stageId: string, state: ToothState | null) => void;
+  onOpenStage: (stageId: string) => void;
   onAcceptAll: (stageIds: string[]) => void;
   acceptAllPending: boolean;
   onPresentPlan: (planId: string) => void;
@@ -200,12 +191,10 @@ export function PlanCard({
     });
   }
 
-  // Yil — plan.createdAt'dan (vizual sarlavha uchun; yangi data YO'Q).
-  const year = plan.createdAt ? new Date(plan.createdAt).getFullYear() : null;
-
   // Progress — bajarilgan bosqichlar / jami (faqat presentation; backend YO'Q).
   const totalStages = plan.stages.length;
   const completedStages = plan.stages.filter((s) => s.status === 'completed').length;
+  const hasTeeth = plan.stages.some((s) => (s.toothNumbers?.length ?? 0) > 0);
   const progressPct = totalStages > 0 ? Math.round((completedStages / totalStages) * 100) : 0;
 
   // CLI-461: konsent endi bo'sh/URL-only payload emas — bemorning MAVJUD, AMALDAGI
@@ -231,33 +220,13 @@ export function PlanCard({
   };
 
   return (
-    <div className={classes.grid}>
-      {/* ===== Chap: reja card ===== */}
-      <div className={classes.planCard}>
-        <div className={classes.planHeader}>
-          <div>
-            <div className={classes.planTitle}>
-              {vm.title}
-              {year != null && (
-                <>
-                  {' · '}
-                  <Mono>{year}</Mono>
-                </>
-              )}
-            </div>
-            <div className={classes.planSubtitle}>
-              {totalStages} {t('treatment_plan.stages')}
-            </div>
-          </div>
-        </div>
-
-        <div className={classes.headChips}>
-          <StatusPill status={vm.statusTone}>{t(vm.statusLabelKey)}</StatusPill>
-          {hasConsent && (
-            <StatusPill status="success">{t('treatment_plan.consent_signed')}</StatusPill>
-          )}
-        </div>
-
+    <div className={classes.plan}>
+      <div className={classes.planHeader}>
+        <h3 className={classes.planTitle}>{vm.title}</h3>
+        <StatusPill status={vm.statusTone}>{t(vm.statusLabelKey)}</StatusPill>
+        {hasConsent && (
+          <StatusPill status="success">{t('treatment_plan.consent_signed')}</StatusPill>
+        )}
         {/* FT-01.5 (spec §3): BITTA asosiy tugma (keyingi qadam) + «…» menyu (qolgan amallar). */}
         {canEdit && (primaryAction || menuActions.length > 0) && (
           <div className={classes.actions}>
@@ -303,59 +272,65 @@ export function PlanCard({
             )}
           </div>
         )}
-
-        {totalStages > 0 && (
-          <div>
-            <div className={classes.tableHead}>
-              <span className={classes.colNum}>#</span>
-              <span>{t('treatment_plan.stages')}</span>
-              <span className={classes.colTeeth}>{t('treatment_plan.tooth_numbers_short')}</span>
-              <span className={classes.colCost}>{canEdit && t('treatment_plan.cost')}</span>
-              <span className={classes.colStatus}>{t('treatment_plan.status')}</span>
-            </div>
-            <div className={classes.stageList}>
-              {plan.stages.map((stage) => (
-                <StageRow
-                  key={stage.id}
-                  stage={stage}
-                  canEdit={canEdit}
-                  onUpdateStage={onUpdateStage}
-                  onSetAcceptance={onSetAcceptance}
-                  acceptancePending={acceptancePending}
-                  onSetResultingState={onSetResultingState}
-                />
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* ===== O'ng: moliyaviy xulosa ===== */}
-      <aside className={classes.summaryCard}>
-        <div className={classes.summaryTitle}>
-          {t(canEdit ? 'treatment_plan.estimate' : 'treatment_plan.progress')}
-        </div>
+      {totalStages > 0 && (
+        <SectionTable
+          columns={[
+            { label: t('treatment_plan.work'), width: 'minmax(0, 1.4fr)' },
+            ...(hasTeeth
+              ? [{ label: t('treatment_plan.tooth_numbers_short'), width: '88px' }]
+              : []),
+            { label: t('treatment_plan.date'), width: '104px' },
+            ...(canEdit ? [{ label: t('treatment_plan.cost'), width: '120px', end: true }] : []),
+            { label: t('treatment_plan.status'), width: '168px' },
+          ]}
+          rows={plan.stages.map((stage) => {
+            const row = toStageRowVM(stage);
+            const asks = row.status === 'pending' && row.acceptance !== 'accepted';
+            return {
+              key: row.id,
+              cells: [
+                canEdit && stageActions(plan.status, stage).length > 0 ? (
+                  <button
+                    key="name"
+                    type="button"
+                    className={classes.stageButton}
+                    onClick={() => onOpenStage(row.id)}
+                  >
+                    {row.serviceName}
+                  </button>
+                ) : (
+                  row.serviceName
+                ),
+                ...(hasTeeth ? [row.toothNumbers.join(', ') || null] : []),
+                row.dateText,
+                ...(canEdit ? [row.costText] : []),
+                <StatusPill key="status" status={asks ? row.acceptanceTone : row.statusTone}>
+                  {t(asks ? row.acceptanceLabelKey : row.statusLabelKey)}
+                </StatusPill>,
+              ],
+            };
+          })}
+        />
+      )}
 
+      <aside className={classes.summary}>
         {canEdit && (
           <div className={classes.summaryRow}>
             <span className={classes.summaryLabel}>{t('treatment_plan.total_cost')}</span>
-            <Mono>
-              <span className={classes.summaryValue}>
-                {vm.totalCostText} {t('common.currency')}
-              </span>
-            </Mono>
+            <b className={classes.summaryValue}>
+              {vm.totalCostText} {t('common.currency')}
+            </b>
           </div>
         )}
 
-        <div>
+        <div className={classes.progress}>
           <div className={classes.progressTrack}>
             <div className={classes.progressFill} style={{ width: `${progressPct}%` }} />
           </div>
-          <div className={classes.progressMeta} style={{ marginTop: 6 }}>
-            <Mono>
-              {completedStages}/{totalStages}
-            </Mono>{' '}
-            · <Mono>{progressPct}%</Mono>
+          <div className={classes.progressMeta}>
+            {completedStages}/{totalStages} · {progressPct}%
           </div>
         </div>
 
@@ -372,7 +347,11 @@ export function PlanCard({
             {t(estimateOpened ? 'treatment_plan.estimate_hide' : 'treatment_plan.estimate_open')}
           </Button>
         )}
-        {canEdit && estimateOpened && <EstimatePanel planId={plan.id} />}
+        {canEdit && estimateOpened && (
+          <div className={classes.estimate}>
+            <EstimatePanel planId={plan.id} />
+          </div>
+        )}
       </aside>
 
       <Modal opened={consentOpened} onClose={closeConsent} title={t(consentActionKey)}>

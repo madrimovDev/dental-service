@@ -88,7 +88,7 @@ const search = (q: string) =>
     },
   );
 
-const saveSnapshot = () => screen.getByRole('button', { name: /Snapshot saqlash/i });
+const saveSnapshot = () => screen.getByRole('button', { name: /Tishlar holatini saqlash/i });
 
 describe('OdontogramTab', () => {
   beforeEach(() => {
@@ -236,7 +236,7 @@ describe('OdontogramTab', () => {
     renderApp(<OdontogramTab patientId="p1" />);
     fireEvent.click(screen.getByText('11'));
     expect(screen.queryByRole('button', { name: "Tashxis qo'shish" })).toBeNull();
-    expect(screen.queryByRole('button', { name: /Snapshot saqlash/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Tishlar holatini saqlash/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /Bajarilgan ishni yozish/i })).toBeNull();
   });
 
@@ -255,14 +255,14 @@ describe('OdontogramTab', () => {
       },
     ];
     renderApp(<OdontogramTab patientId="p1" />);
-    expect(screen.queryByRole('button', { name: /Snapshot saqlash/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Tishlar holatini saqlash/i })).toBeTruthy();
     // «Tarix» ko'rinishiga o'tib eski snapshot tanlanadi
     fireEvent.click(screen.getByRole('radio', { name: 'Tarix' }));
     const historySelect = screen.getByPlaceholderText(/Tarix|истори/i);
     fireEvent.click(historySelect);
     fireEvent.click(screen.getByRole('option'));
     expect(screen.getAllByText(/qaytish|вернуться/i).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('button', { name: /Snapshot saqlash/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Tishlar holatini saqlash/i })).toBeNull();
   });
 
   it("Davolash taklifi: tashxis tanlansa mos xizmat + filial narxi ko'rinadi; rejaga serviceId va narx bilan tushadi", async () => {

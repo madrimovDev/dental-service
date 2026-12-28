@@ -27,9 +27,7 @@ function plan(over: Partial<TreatmentPlanWithStages> = {}): TreatmentPlanWithSta
 }
 
 const noopHandlers = {
-  onUpdateStage: vi.fn(),
-  onSetAcceptance: vi.fn(),
-  acceptancePending: false,
+  onOpenStage: vi.fn(),
   onAcceptAll: vi.fn(),
   acceptAllPending: false,
   onPresentPlan: vi.fn(),
@@ -216,7 +214,7 @@ describe('PlanCard — bosqich jadvali sarlavhasi', () => {
               cost: '1',
               status: 'pending',
               acceptance: 'proposed',
-              toothNumbers: [],
+              toothNumbers: [11],
             } as never,
           ],
         })}
@@ -224,8 +222,7 @@ describe('PlanCard — bosqich jadvali sarlavhasi', () => {
         {...noopHandlers}
       />,
     );
-    const head = screen.getByText('Tishlar');
-    expect(head.className).toContain('colTeeth');
+    expect(screen.getByText('Tishlar')).toBeInTheDocument();
     expect(screen.queryByText('Tish raqamlari')).toBeNull();
   });
 });

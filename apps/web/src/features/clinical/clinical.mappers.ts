@@ -31,6 +31,7 @@ import type {
   PlanCardVM,
   PlanListRowVM,
   PrescriptionVM,
+  StageAction,
   StageRowVM,
   Tone,
   ToothDisplay,
@@ -428,6 +429,7 @@ export function toStageRowVM(stage: TreatmentStage): StageRowVM {
     serviceName: stage.serviceName,
     toothNumbers: stage.toothNumbers ?? [],
     costText: num(stage.cost),
+    dateText: stage.completedAt ? dt(stage.completedAt) : null,
     status: stage.status,
     statusTone: STAGE_TONE[stage.status],
     statusLabelKey: `treatment_plan.stage_status_${stage.status}`,
@@ -435,6 +437,26 @@ export function toStageRowVM(stage: TreatmentStage): StageRowVM {
     acceptanceTone: ACCEPTANCE_TONE[stage.acceptance],
     acceptanceLabelKey: `treatment_plan.acceptance_${stage.acceptance}`,
   };
+}
+
+export function stageActions(
+  planStatus: TreatmentPlanStatus,
+  stage: TreatmentStage,
+): StageAction[] {
+  if (planStatus === 'completed' || planStatus === 'cancelled') return [];
+  const open = stage.status === 'pending' || stage.status === 'in_progress';
+  const active = planStatus === 'accepted' || planStatus === 'in_progress';
+  const agreed = stage.acceptance === 'accepted';
+  const actions: [StageAction, boolean][] = [
+    ['accept', !agreed && stage.status !== 'skipped'],
+    ['done', open && active && agreed],
+    ['start', stage.status === 'pending' && active],
+    ['price', stage.status === 'pending'],
+    ['tooth', open && (stage.toothNumbers?.length ?? 0) > 0],
+    ['reject', open && stage.acceptance !== 'rejected'],
+    ['remove', open],
+  ];
+  return actions.filter(([, allowed]) => allowed).map(([action]) => action);
 }
 
 // ===== A: treatment plan estimate (smeta — CLI-223/224) =====

@@ -101,12 +101,15 @@ export type LabOrderListRowVM = {
   expectedDateText: string | null;
 };
 
+export type StageAction = 'accept' | 'start' | 'done' | 'price' | 'tooth' | 'reject' | 'remove';
+
 export type StageRowVM = {
   id: string;
   sequence: number;
   serviceName: string;
   toothNumbers: number[];
   costText: string;
+  dateText: string | null;
   status: TreatmentStageStatus;
   statusTone: Tone;
   statusLabelKey: string;

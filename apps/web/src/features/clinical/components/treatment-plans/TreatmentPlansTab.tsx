@@ -1,18 +1,17 @@
 import {
   ApiError,
   type SignTreatmentPlanConsentBody,
-  type ToothState,
   type TreatmentPlanStatus,
-  type TreatmentStageAcceptance,
-  type TreatmentStageStatus,
 } from '@dental/api-client';
 import { StateView } from '@dental/ui';
-import { Button, Group, Stack, Title } from '@mantine/core';
+import { Button } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { IconPlus } from '@tabler/icons-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ForbiddenState, isForbiddenError } from '@/components/ForbiddenState';
+import { SectionCard } from '@/components/SectionTable';
 import { useMe } from '@/features/auth/auth.api';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import {
@@ -21,14 +20,12 @@ import {
   useSignPlanConsent,
   useTreatmentPlans,
   useUpdatePlanStatus,
-  useUpdateStage,
-  useUpdateStageAcceptance,
-  useUpdateStageResultingState,
 } from '../../clinical.api';
 import { isSelfPractitioner } from '../../clinical-author';
 import { CompletedWorkModal } from './CompletedWorkModal';
 import { PlanCard } from './PlanCard';
 import { PlanFormModal } from './PlanFormModal';
+import { StageModal } from './StageModal';
 
 type Props = { patientId: string };
 
@@ -37,27 +34,16 @@ export function TreatmentPlansTab({ patientId }: Props) {
   const { user, activeTenantId, hasPermission } = useAuthStore();
   const [opened, { open, close }] = useDisclosure(false);
   const [workOpened, work] = useDisclosure(false);
+  const [stageId, setStageId] = useState<string | null>(null);
   const canEdit = hasPermission('medical_record.edit');
   const me = useMe();
   const canRecord = canEdit && isSelfPractitioner(me.data, activeTenantId);
 
   const plansQuery = useTreatmentPlans(patientId);
   const createMut = useCreatePlan(patientId);
-  const updateStageMut = useUpdateStage(patientId);
-  const acceptanceMut = useUpdateStageAcceptance(patientId);
-  const resultingStateMut = useUpdateStageResultingState(patientId);
   const acceptAllMut = useAcceptAllStages(patientId);
   const planStatusMut = useUpdatePlanStatus(patientId);
   const consentMut = useSignPlanConsent(patientId);
-
-  const onUpdateStage = (id: string, status: TreatmentStageStatus) =>
-    updateStageMut.mutate({ id, status });
-
-  const onSetResultingState = (id: string, resultingToothState: ToothState | null) =>
-    resultingStateMut.mutate({ id, resultingToothState });
-
-  const onSetAcceptance = (id: string, acceptance: TreatmentStageAcceptance) =>
-    acceptanceMut.mutate({ id, acceptance });
 
   const onAcceptAll = (stageIds: string[]) =>
     acceptAllMut.mutate(stageIds, {
@@ -109,13 +95,17 @@ export function TreatmentPlansTab({ patientId }: Props) {
   const onSignConsent = (id: string, body: SignTreatmentPlanConsentBody) =>
     consentMut.mutate({ id, body });
 
+  const stagePlan = plansQuery.data?.find((p) => p.stages.some((s) => s.id === stageId));
+  const stage = stagePlan?.stages.find((s) => s.id === stageId);
+
   return (
-    <Stack gap="md">
-      <Group justify="space-between">
-        <Title order={4}>{t('treatment_plan.works')}</Title>
-        {canEdit && (
-          <Group gap="xs">
-            <Button h={44} leftSection={<IconPlus size={16} />} onClick={open}>
+    <SectionCard
+      title={t('treatment_plan.works')}
+      note={canEdit ? t('treatment_plan.works_note') : undefined}
+      actions={
+        canEdit && (
+          <>
+            <Button h={44} variant="default" leftSection={<IconPlus size={16} />} onClick={open}>
               {t('treatment_plan.create')}
             </Button>
             {canRecord && (
@@ -123,10 +113,10 @@ export function TreatmentPlansTab({ patientId }: Props) {
                 {t('treatment_plan.completed_work')}
               </Button>
             )}
-          </Group>
-        )}
-      </Group>
-
+          </>
+        )
+      }
+    >
       {isForbiddenError(plansQuery.error) ? (
         <ForbiddenState error={plansQuery.error} />
       ) : plansQuery.isError ? (
@@ -146,10 +136,7 @@ export function TreatmentPlansTab({ patientId }: Props) {
             key={plan.id}
             plan={plan}
             canEdit={canEdit}
-            onUpdateStage={onUpdateStage}
-            onSetAcceptance={onSetAcceptance}
-            acceptancePending={acceptanceMut.isPending}
-            onSetResultingState={onSetResultingState}
+            onOpenStage={setStageId}
             onAcceptAll={onAcceptAll}
             acceptAllPending={acceptAllMut.isPending}
             onPresentPlan={onPresentPlan}
@@ -160,6 +147,16 @@ export function TreatmentPlansTab({ patientId }: Props) {
             consentPending={consentMut.isPending}
           />
         ))
+      )}
+
+      {stage && stagePlan && (
+        <StageModal
+          key={stage.id}
+          patientId={patientId}
+          planStatus={stagePlan.status}
+          stage={stage}
+          onClose={() => setStageId(null)}
+        />
       )}
 
       {workOpened && user && (
@@ -181,6 +178,6 @@ export function TreatmentPlansTab({ patientId }: Props) {
           onCreate={(body, callbacks) => createMut.mutate(body, callbacks)}
         />
       )}
-    </Stack>
+    </SectionCard>
   );
 }

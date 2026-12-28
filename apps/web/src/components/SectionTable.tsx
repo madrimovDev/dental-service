@@ -3,17 +3,22 @@ import classes from './SectionTable.module.css';
 
 export function SectionCard({
   title,
+  note,
   actions,
   children,
 }: {
   title: string;
+  note?: string;
   actions?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section className={classes.card}>
       <div className={classes.head}>
-        <h2 className={classes.title}>{title}</h2>
+        <div>
+          <h2 className={classes.title}>{title}</h2>
+          {note && <span className={classes.note}>{note}</span>}
+        </div>
         {actions && <div className={classes.actions}>{actions}</div>}
       </div>
       {children}

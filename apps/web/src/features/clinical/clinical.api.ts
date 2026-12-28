@@ -43,10 +43,8 @@ import {
   signConsentForm,
   signTreatmentPlanConsent,
   signVisitNote,
-  type ToothState,
-  type TreatmentStageAcceptance,
-  type TreatmentStageStatus,
   type UpdateTreatmentPlanBodyStatus,
+  type UpdateTreatmentStageBody,
   type UpdateVisitNoteInput,
   updateLabOrder,
   updateTreatmentPlan,
@@ -205,8 +203,8 @@ export function fetchServicePrices(qc: QueryClient, id: string): Promise<Service
 export function useUpdateStage(patientId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, status }: { id: string; status: TreatmentStageStatus }) =>
-      updateTreatmentStage(id, { status }).then((r) => r.data),
+    mutationFn: ({ id, ...body }: { id: string } & UpdateTreatmentStageBody) =>
+      updateTreatmentStage(id, body).then((r) => r.data),
     // CLI-436: bosqich status o'zgarsa (masalan `completed`) smeta (estimate) + recall ro'yxati
     // ham o'zgaradi — ularni ham invalidate qilamiz (aks holda 30s stale balans/paid).
     onSuccess: (stage) => {
@@ -245,44 +243,12 @@ export function useRecordCompletedWork(patientId: string) {
   });
 }
 
-/** FX-27: bosqichning natijaviy tish holatini belgilash (`null` — odontogrammaga tegmaydi). */
-export function useUpdateStageResultingState(patientId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({
-      id,
-      resultingToothState,
-    }: {
-      id: string;
-      resultingToothState: ToothState | null;
-    }) => updateTreatmentStage(id, { resultingToothState }).then((r) => r.data),
-    onSuccess: () => invalidatePlanFinancials(qc, patientId),
-  });
-}
-
 // CLI-223/224: smeta (estimate) — bemorga taqdim qilish + balans yakuniy manbasi.
 export function useTreatmentPlanEstimate(planId: string, enabled = true) {
   return useQuery({
     queryKey: clinicalKeys.planEstimate(planId),
     queryFn: () => getTreatmentPlanEstimate(planId).then((r) => r.data),
     enabled,
-  });
-}
-
-/**
- * CLI-224: bosqich qabul/rad qilish (acceptance — status'dan alohida o'q).
- * Qabul qilingach bosqich qarzga kiradi (Qaror #24/#25) → smeta + balanslarni yangilaymiz.
- * Plan-estimate keshini ham bekor qilamiz; planId stage javobidan olinadi.
- */
-export function useUpdateStageAcceptance(patientId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, acceptance }: { id: string; acceptance: TreatmentStageAcceptance }) =>
-      updateTreatmentStage(id, { acceptance }).then((r) => r.data),
-    onSuccess: (stage) => {
-      invalidatePlanFinancials(qc, patientId);
-      void qc.invalidateQueries({ queryKey: clinicalKeys.planEstimate(stage.treatmentPlanId) });
-    },
   });
 }
 
