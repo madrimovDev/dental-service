@@ -86,7 +86,7 @@ export function RecallDialog({
     if (reason === 'implant') {
       create.mutate({ patientId, reason: 'post_op_check', dueDate, notes }, done);
     } else if (openPreventive) {
-      update.mutate({ id: openPreventive.id, body: { dueDate, notes } }, done);
+      update.mutate({ id: openPreventive.id, body: { status: 'pending', dueDate, notes } }, done);
     } else {
       create.mutate({ patientId, reason: 'preventive', dueDate, notes }, done);
     }

@@ -73,14 +73,22 @@ export function QueueDisplayBoard() {
         <div className={`${classes.called} ${stale ? classes.stale : ''}`} aria-live="polite">
           {called ? (
             <>
+              <span>{t('queueBoard.tv_called')}</span>
               <span className={`${classes.cabinetNumber} ${classes.lead}`}>
                 {called.queueNumber}
               </span>
-              {doctorName && <strong className={classes.doctor}>{doctorName}</strong>}
-              <span>{t('queueBoard.tv_enter')}</span>
+              {doctorName && (
+                <>
+                  <strong className={classes.doctor}>{doctorName}</strong>
+                  <span>{t('queueBoard.tv_enter')}</span>
+                </>
+              )}
             </>
           ) : (
-            <strong className={classes.doctor}>{t('queueBoard.tv_welcome')}</strong>
+            <>
+              <strong className={classes.doctor}>{t('queueBoard.tv_welcome')}</strong>
+              <span>{t('queueBoard.tv_number_here')}</span>
+            </>
           )}
         </div>
         {others.length > 0 && (

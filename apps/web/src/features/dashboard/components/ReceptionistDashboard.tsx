@@ -30,11 +30,34 @@ const fmtTime = (iso: string) =>
     minute: '2-digit',
   });
 
-function Section({ title, empty, rows }: { title: string; empty: string; rows: ReactNode[] }) {
+function Section({
+  title,
+  empty,
+  rows,
+  query,
+}: {
+  title: string;
+  empty: string;
+  rows: ReactNode[];
+  query?: { isLoading: boolean; isError: boolean; refetch: () => unknown };
+}) {
+  const { t } = useTranslation();
+  let body: ReactNode = rows.length === 0 ? <div className={classes.empty}>{empty}</div> : rows;
+  if (query?.isLoading) body = <StateView status="loading" />;
+  if (query?.isError) {
+    body = (
+      <StateView
+        status="error"
+        title={t('states.error_title')}
+        retryLabel={t('states.retry')}
+        onRetry={() => void query.refetch()}
+      />
+    );
+  }
   return (
     <section className={classes.card} aria-label={title}>
       <h2 className={classes.title}>{title}</h2>
-      {rows.length === 0 ? <div className={classes.empty}>{empty}</div> : rows}
+      {body}
     </section>
   );
 }
@@ -78,7 +101,10 @@ export function ReceptionistDashboard() {
     doctors.data?.find((d) => d.id === id)?.name;
   const patientName = (id: string | null | undefined) =>
     (id ? names.get(id) : undefined) ?? t('receptionToday.patient_unknown');
-  const serviceName = (id: string | undefined) => services.data?.find((s) => s.id === id)?.nameUz;
+  const serviceName = (id: string | undefined) => {
+    const service = services.data?.find((s) => s.id === id);
+    return i18n.language === 'ru' ? (service?.nameRu ?? service?.nameUz) : service?.nameUz;
+  };
 
   const waitingRows = waiting.map((q) => {
     const minutes = waitMinutes(q.createdAt, now);
@@ -186,7 +212,11 @@ export function ReceptionistDashboard() {
       {t('receptionToday.book')}
     </Button>
   );
-  const dayEmpty = appts.length === 0 && tickets.length === 0 && toPay.length === 0;
+  const dayEmpty =
+    appts.length === 0 &&
+    tickets.length === 0 &&
+    toPay.length === 0 &&
+    (!canCashier || pendingVisits.isSuccess);
 
   return (
     <Stack gap="lg">
@@ -252,6 +282,7 @@ export function ReceptionistDashboard() {
               <Section
                 title={t('receptionToday.not_arrived')}
                 empty={t('receptionToday.not_arrived_empty')}
+                query={candidates}
                 rows={expectedRows}
               />
             )}
@@ -262,6 +293,7 @@ export function ReceptionistDashboard() {
                 title={t('receptionToday.to_pay')}
                 empty={t('receptionToday.to_pay_empty')}
                 rows={toPayRows}
+                query={pendingVisits}
               />
             )}
             {canQueue && (
