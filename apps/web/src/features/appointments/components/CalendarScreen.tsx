@@ -647,6 +647,7 @@ export function CalendarScreen() {
           appointment={dialog.appointment}
           patientName={patientName(dialog.appointment.patientId)}
           onClose={() => setDialog(null)}
+          onSuccess={closeDetail}
         />
       )}
 

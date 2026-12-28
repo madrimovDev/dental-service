@@ -15,6 +15,15 @@ function addMonths(isoDate: string, months: number) {
   return new Date(Date.UTC(y, m - 1 + months, Math.min(d, lastDay))).toISOString().slice(0, 10);
 }
 
+function mergeNotes(previous: string | null | undefined, label: string, known: string[]): string {
+  const rest = (previous ?? '')
+    .split('\n')
+    .filter((line) => !known.includes(line.trim()))
+    .join('\n')
+    .trim();
+  return rest ? `${label}\n${rest.slice(label.length + 1 - 1000)}` : label;
+}
+
 function ChipChoice({
   label,
   options,
@@ -53,16 +62,18 @@ export function RecallDialog({
   opened: boolean;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const recalls = usePatientRecalls(patientId);
   const create = useCreateRecall();
   const update = useUpdateRecall();
   const [term, setTerm] = useState<string>('6');
   const [reason, setReason] = useState<string>('exam');
 
-  const openPreventive = recalls.data?.find(
-    (r) => r.reason === 'preventive' && (r.status === 'pending' || r.status === 'contacted'),
-  );
+  const openRecall = (kind: 'preventive' | 'post_op_check') =>
+    recalls.data?.find(
+      (r) => r.reason === kind && (r.status === 'pending' || r.status === 'contacted'),
+    );
+  const openPreventive = openRecall('preventive');
   const never = term === 'none';
   const nothingToClose = never && recalls.isSuccess && !openPreventive;
 
@@ -82,13 +93,17 @@ export function RecallDialog({
       return;
     }
     const dueDate = addMonths(localToday(), Number(term));
-    const notes = t(`recall.dialog.reason_${reason}`);
-    if (reason === 'implant') {
-      create.mutate({ patientId, reason: 'post_op_check', dueDate, notes }, done);
-    } else if (openPreventive) {
-      update.mutate({ id: openPreventive.id, body: { status: 'pending', dueDate, notes } }, done);
+    const kind = reason === 'implant' ? 'post_op_check' : 'preventive';
+    const open = openRecall(kind);
+    const label = t(`recall.dialog.reason_${reason}`);
+    const known = ['uz', 'ru'].flatMap((lng) =>
+      REASONS.map((v) => i18n.getFixedT(lng)(`recall.dialog.reason_${v}`)),
+    );
+    const notes = mergeNotes(open?.notes, label, known);
+    if (open) {
+      update.mutate({ id: open.id, body: { status: 'pending', dueDate, notes } }, done);
     } else {
-      create.mutate({ patientId, reason: 'preventive', dueDate, notes }, done);
+      create.mutate({ patientId, reason: kind, dueDate, notes }, done);
     }
   };
 

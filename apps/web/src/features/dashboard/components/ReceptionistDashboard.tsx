@@ -1,4 +1,4 @@
-import { StateView } from '@dental/ui';
+import { AlertBanner, StateView } from '@dental/ui';
 import { Button, Group, Stack, Title } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
 import { type ReactNode, useState } from 'react';
@@ -39,12 +39,12 @@ function Section({
   title: string;
   empty: string;
   rows: ReactNode[];
-  query?: { isLoading: boolean; isError: boolean; refetch: () => unknown };
+  query?: { isLoading: boolean; isLoadingError: boolean; refetch: () => unknown };
 }) {
   const { t } = useTranslation();
   let body: ReactNode = rows.length === 0 ? <div className={classes.empty}>{empty}</div> : rows;
   if (query?.isLoading) body = <StateView status="loading" />;
-  if (query?.isError) {
+  if (query?.isLoadingError) {
     body = (
       <StateView
         status="error"
@@ -74,8 +74,11 @@ export function ReceptionistDashboard() {
   const [walkInOpen, setWalkInOpen] = useState(false);
 
   const range = useTodayRange();
-  const appointments = useAppointments({ branchId: activeBranchId ?? undefined, ...range });
-  const queue = useQueueToday(activeBranchId);
+  const appointments = useAppointments(
+    { branchId: activeBranchId ?? undefined, ...range },
+    { enabled: canAppointment },
+  );
+  const queue = useQueueToday(canQueue ? activeBranchId : null);
   const candidates = useCheckInCandidates(activeBranchId, canCheckIn);
   const pendingVisits = usePendingVisits(activeBranchId);
   const doctors = useDoctors(undefined, { enabled: canAppointment });
@@ -137,9 +140,8 @@ export function ReceptionistDashboard() {
   });
 
   const expectedRows = expected.map((a) => {
-    const doctorId = appts.find((x) => x.id === a.id)?.doctorId;
     const meta = [
-      [fmtTime(a.startTime), doctorName(doctorId)].filter(Boolean).join(', '),
+      [fmtTime(a.startTime), doctorName(a.doctorId)].filter(Boolean).join(', '),
       serviceName(a.serviceIds?.[0]),
     ]
       .filter(Boolean)
@@ -215,8 +217,11 @@ export function ReceptionistDashboard() {
   const dayEmpty =
     appts.length === 0 &&
     tickets.length === 0 &&
+    expected.length === 0 &&
     toPay.length === 0 &&
-    (!canCashier || pendingVisits.isSuccess);
+    (!canCashier || pendingVisits.data !== undefined);
+  const polled = [appointments, queue, candidates, pendingVisits];
+  const stale = polled.some((q) => q.isRefetchError);
 
   return (
     <Stack gap="lg">
@@ -246,9 +251,23 @@ export function ReceptionistDashboard() {
         </Group>
       </Group>
 
+      {stale && (
+        <AlertBanner
+          tier={2}
+          action={{
+            label: t('states.retry'),
+            onClick: () => {
+              for (const q of polled) if (q.isRefetchError) void q.refetch();
+            },
+          }}
+        >
+          {t('receptionToday.stale')}
+        </AlertBanner>
+      )}
+
       {appointments.isLoading || queue.isLoading ? (
         <StateView status="loading" skeleton="cards" />
-      ) : appointments.isError || queue.isError ? (
+      ) : appointments.isLoadingError || queue.isLoadingError ? (
         <StateView
           status="error"
           title={t('states.error_title')}

@@ -14,10 +14,12 @@ export function NoShowDialog({
   appointment,
   patientName,
   onClose,
+  onSuccess,
 }: {
   appointment: Appointment;
   patientName: string;
   onClose: () => void;
+  onSuccess: () => void;
 }) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
@@ -52,6 +54,7 @@ export function NoShowDialog({
                 : previous != null && t('noShow.recorded', { n: previous + 1 }),
             });
           }
+          onSuccess();
           onClose();
         },
       },

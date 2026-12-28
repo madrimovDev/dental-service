@@ -1840,7 +1840,8 @@
     "in_room_empty": "Hozir qabulda bemor yo‘q.",
     "since": "{{time}} dan beri",
     "empty_title": "Bugun qabul yo‘q",
-    "empty_text": "Bemor yozilsa, shu yerda chiqadi."
+    "empty_text": "Bemor yozilsa, shu yerda chiqadi.",
+    "stale": "Ma’lumot yangilanmadi, ekranda eski holat turibdi."
   },
   "calendar": {
     "new_appt_at": "{{doctor}} — {{time}}: yangi yozilish",

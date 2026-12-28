@@ -77,12 +77,8 @@ export function QueueDisplayBoard() {
               <span className={`${classes.cabinetNumber} ${classes.lead}`}>
                 {called.queueNumber}
               </span>
-              {doctorName && (
-                <>
-                  <strong className={classes.doctor}>{doctorName}</strong>
-                  <span>{t('queueBoard.tv_enter')}</span>
-                </>
-              )}
+              {doctorName && <strong className={classes.doctor}>{doctorName}</strong>}
+              <span>{t('queueBoard.tv_enter')}</span>
             </>
           ) : (
             <>
