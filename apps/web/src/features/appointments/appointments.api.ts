@@ -29,8 +29,12 @@ const MAX_PAGES = 30;
  * olinardi va ortig'i jim kesilardi (SC-02). Server tartibi barqaror
  * (startTime, id) — sahifalar takrorlanmaydi.
  */
-export function useAppointments(range: { branchId?: string; from: string; to: string }) {
+export function useAppointments(
+  range: { branchId?: string; from: string; to: string },
+  opts?: { enabled?: boolean },
+) {
   return useQuery({
+    enabled: opts?.enabled,
     queryKey: appointmentKeys.list(range),
     queryFn: async (): Promise<Appointment[]> => {
       const all: Appointment[] = [];

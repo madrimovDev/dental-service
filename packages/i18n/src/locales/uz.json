@@ -1251,6 +1251,8 @@
     "work_hours_not_configured": "Filial ish soati sozlanmagan — Sozlamalar → Filiallar",
     "outside_working_hours": "Bu vaqt doktor ish jadvalidan tashqarida",
     "doctor_not_in_branch": "Bu shifokor tanlangan filialda ishlamaydi",
+    "doctor_on_time_off": "Doktor shu kuni ta'tilda",
+    "in_past": "O'tgan vaqtga yozib bo'lmaydi",
     "services": "Xizmatlar",
     "notes": "Eslatma",
     "conflict": "Doktor bu vaqtda band",
@@ -1262,7 +1264,7 @@
     "resized": "{{name}} — tugash {{time}} ga o'zgartirildi",
     "move_failed": "Ko'chirib bo'lmadi — yozilish joyiga qaytarildi",
     "move_action": "Ko'chirish",
-    "move_time": "Yangi vaqt (shu kun)",
+    "move_time": "Yangi vaqt",
     "move_doctor": "Shifokor",
     "move_apply": "Ko'chirish",
     "slot_busy": "Bu vaqt hozirgina band qilindi — boshqa vaqtni tanlang",
@@ -1286,7 +1288,11 @@
     },
     "minuteShort": "daq",
     "serviceShort": "xizmat",
-    "day_total": "Kun jami"
+    "day_total": "Kun jami",
+    "move_title": "Vaqtini ko'chirish",
+    "move_current": "Hozirgi vaqti",
+    "tomorrow": "Ertaga",
+    "create_patient": "Bemor yozish"
   },
   "schedule": {
     "title": "Ish jadvali",
@@ -1328,7 +1334,8 @@
       "sick": "Kasallik",
       "personal": "Shaxsiy",
       "other": "Boshqa"
-    }
+    },
+    "active_appointments": "Bu davrda faol yozilishlar: {{count}}"
   },
   "queue": {
     "title": "Bugungi navbat",
@@ -1850,7 +1857,6 @@
     "action_patient_card": "Bemor kartasi",
     "undo": "Qaytarish",
     "seconds": "s",
-    "marked_cancelled": "{{name}} — Bekor qilindi",
     "history": "Holat tarixi",
     "history_booked": "Yozildi — {{date}}",
     "history_confirmed": "Tasdiqlandi",
@@ -1866,12 +1872,18 @@
     "zoom_compact": "Kichik",
     "zoom_normal": "Oddiy",
     "zoom_comfortable": "Katta",
-    "rail_open": "Panel"
+    "cancel_title": "Yozilishni bekor qilish",
+    "cancelled_title": "Yozilish bekor qilindi",
+    "rebook": "Boshqa vaqtga yozish",
+    "cancel_reason": {
+      "patient": "Bemor bekor qildi",
+      "doctor": "Shifokor kelolmaydi",
+      "mistake": "Xato yozilgan"
+    },
+    "allergy": "Allergiya"
   },
   "booking": {
     "title": "Yangi yozilish",
-    "subtitle": "Bitta ekranda: bemor → xizmat → shifokor → vaqt. Qadamlar orasida yurish shart emas.",
-    "back": "Kalendarga qaytish",
     "patient_h": "Bemor",
     "service_h": "Xizmat",
     "doctor_h": "Shifokor",
@@ -1900,7 +1912,8 @@
     "submit": "Yozish",
     "cancel": "Bekor qilish",
     "minutes_short": "daq",
-    "flagged": "Ko'p marta kelmagan: {{count}} ta"
+    "flagged": "Ko'p marta kelmagan: {{count}} ta",
+    "done_title": "Yozildi"
   },
   "queueBoard": {
     "col_waiting": "Kutmoqda",

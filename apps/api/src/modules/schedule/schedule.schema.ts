@@ -110,6 +110,7 @@ export const availabilityQuerySchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD format kutilgan')
     .openapi({ example: '2026-06-22' }),
   slotMinutes: z.coerce.number().int().min(5).max(480).default(30),
+  excludeAppointmentId: z.uuid().optional(),
 });
 export type AvailabilityQuery = z.infer<typeof availabilityQuerySchema>;
 

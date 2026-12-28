@@ -1,4 +1,4 @@
-import { ModalSheet } from '@dental/ui';
+import { ModalSheet, StateView } from '@dental/ui';
 import { Button, Chip, Group, Text } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useState } from 'react';
@@ -113,6 +113,14 @@ export function RecallDialog({
         </>
       }
     >
+      {recalls.isError && (
+        <StateView
+          status="error"
+          title={t('states.error_title')}
+          retryLabel={t('states.retry')}
+          onRetry={() => void recalls.refetch()}
+        />
+      )}
       <ChipChoice
         label={t('recall.dialog.term')}
         options={TERMS.map((v) => ({ value: v, label: t(`recall.dialog.term_${v}`) }))}

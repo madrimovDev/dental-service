@@ -208,7 +208,7 @@ export function ReceptionistDashboard() {
   ));
 
   const bookButton = canBook && (
-    <Button component={Link} to="/appointments" leftSection={<IconPlus size={16} />}>
+    <Button component={Link} to="/appointments/new" leftSection={<IconPlus size={16} />}>
       {t('receptionToday.book')}
     </Button>
   );
