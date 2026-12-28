@@ -1,7 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../../test-utils';
-import { BalanceChip } from './BalanceChip';
 import { PatientsListScreen } from './PatientsListScreen';
 
 const archiveMock = vi.fn();
@@ -19,6 +18,9 @@ const dataResult = {
         flagged: false,
         noShowStrikes: 2,
         nextAppointmentAt: null as string | null,
+        lastVisitAt: null as string | null,
+        recall: null,
+        allergies: [{ substance: 'penitsillin', severity: 'severe' }],
         flags: { allergy: true, debt: true, noShows: 2, telegram: true },
       },
     ],
@@ -64,34 +66,35 @@ describe('PatientsListScreen', () => {
 
   it("bemor balansini ro'yxatda ko'rsatadi", () => {
     renderApp(<PatientsListScreen />);
-    // BalanceChip: 150000 (debt) → formatCurrency → "150 000 so'm"
     expect(screen.getByText(/150/)).toBeInTheDocument();
   });
 
   it('arxiv tugmasi mutatsiyani id bilan chaqiradi (behavioral)', () => {
     renderApp(<PatientsListScreen />);
-    // common.archive uz → "Arxivlash" (IconButton aria-label)
-    fireEvent.click(screen.getByLabelText('Arxivlash'));
-    expect(archiveMock).toHaveBeenCalledWith('p1');
+    fireEvent.click(screen.getByLabelText('Yana'));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Arxivlash' }));
+    expect(archiveMock).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Arxivga olish' }));
+    expect(archiveMock).toHaveBeenCalledWith('p1', expect.anything());
   });
 
-  it("'Arxiv' pill usePatients ni archived:true bilan chaqiradi (behavioral)", () => {
+  it('«Arxivdagi bemorlar» usePatients ni archived:true bilan chaqiradi (behavioral)', () => {
     renderApp(<PatientsListScreen />);
     // Initial render: archived false.
     expect(usePatientsMock).toHaveBeenCalledWith(expect.objectContaining({ archived: false }));
     usePatientsMock.mockClear();
-    fireEvent.click(screen.getByRole('button', { name: 'Arxiv' }));
+    fireEvent.click(screen.getByText('Yana'));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Arxivdagi bemorlar' }));
     expect(usePatientsMock).toHaveBeenCalledWith(expect.objectContaining({ archived: true }));
   });
 
   it("arxivlangan filtrda 'Arxivlash' tugmasi ko'rinmaydi (L11 bug fix)", () => {
     renderApp(<PatientsListScreen />);
-    // Boshida (archived=false) tugma ko'rinadi.
-    expect(screen.getByLabelText('Arxivlash')).toBeInTheDocument();
-    // "Arxiv" filtr pill'ini bosamiz.
-    fireEvent.click(screen.getByRole('button', { name: 'Arxiv' }));
+    expect(screen.getByLabelText('Yana')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Yana'));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Arxivdagi bemorlar' }));
     // Arxivlangan ro'yxatda qayta-arxivlash ma'nosiz (backend unarchive yo'q) — tugma yo'q.
-    expect(screen.queryByLabelText('Arxivlash')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Yana')).not.toBeInTheDocument();
   });
 
   it("bo'sh ro'yxatda empty-state CTA tugmasi ko'rinadi", () => {
@@ -116,10 +119,9 @@ describe('PatientsListScreen — UI-R6', () => {
     usePatientsMock.mockClear();
   });
 
-  it('belgilar MATN bilan ko‘rinadi: allergiya, qarz, kelmagan, Telegram', () => {
+  it('belgilar MATN bilan ko‘rinadi: allergiya nomi, kelmagan, Telegram', () => {
     renderApp(<PatientsListScreen />);
-    expect(screen.getByText('Allergiya')).toBeInTheDocument();
-    expect(screen.getByText('Qarz')).toBeInTheDocument();
+    expect(screen.getByText('Allergiya: penitsillin')).toBeInTheDocument();
     expect(screen.getByText('Kelmagan: 2')).toBeInTheDocument();
     expect(screen.getByText('Telegram')).toBeInTheDocument();
   });
@@ -133,14 +135,15 @@ describe('PatientsListScreen — UI-R6', () => {
           {
             ...dataResult.data.items[0],
             balance: 0,
+            allergies: [],
             flags: { allergy: false, debt: false, noShows: 0, telegram: false },
           },
         ],
       },
     };
     renderApp(<PatientsListScreen />);
-    expect(screen.queryByText('Allergiya')).not.toBeInTheDocument();
-    expect(screen.queryByText('Qarz')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Allergiya/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Telegram')).not.toBeInTheDocument();
   });
 
   it('kirill qidiruvda lotin varianti izohi ko‘rinadi', () => {
@@ -165,13 +168,15 @@ describe('PatientsListScreen — UI-R6', () => {
 
   it('«Yozish» tugmasi appointment.create ruxsati bilan ko‘rinadi', () => {
     renderApp(<PatientsListScreen />);
-    expect(screen.getByRole('button', { name: 'Yozish' })).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Yana'));
+    expect(screen.getByRole('menuitem', { name: 'Yozish' })).toBeInTheDocument();
   });
 
   it('appointment.create yo‘q bo‘lsa «Yozish» ko‘rinmaydi', () => {
     allowedPerms = (code) => code !== 'appointment.create';
     renderApp(<PatientsListScreen />);
-    expect(screen.queryByRole('button', { name: 'Yozish' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Yana'));
+    expect(screen.queryByRole('menuitem', { name: 'Yozish' })).not.toBeInTheDocument();
   });
 });
 
@@ -182,14 +187,14 @@ describe('PatientsListScreen — FU-24', () => {
     usePatientsMock.mockClear();
   });
 
-  it('«Qarzdorlar» chip usePatients ni debt:true bilan chaqiradi va qayta bosilsa o‘chiradi', () => {
+  it('«Qarzdorlar» bandi usePatients ni debt:true bilan chaqiradi, «Hammasi» o‘chiradi', () => {
     renderApp(<PatientsListScreen />);
     expect(usePatientsMock).toHaveBeenCalledWith(expect.objectContaining({ debt: false }));
-    fireEvent.click(screen.getByRole('button', { name: 'Qarzdorlar' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Qarzdorlar' }));
     expect(usePatientsMock).toHaveBeenLastCalledWith(
       expect.objectContaining({ debt: true, archived: false }),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Qarzdorlar' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Hammasi' }));
     expect(usePatientsMock).toHaveBeenLastCalledWith(expect.objectContaining({ debt: false }));
   });
 
@@ -217,34 +222,16 @@ describe('PatientsListScreen — FU-24', () => {
     expect(screen.queryByText('Keyingi tashrif')).not.toBeInTheDocument();
   });
 
-  it("«Excel'dan import» faqat patient.import bilan ko‘rinadi", () => {
+  it('«Exceldan yuklash» faqat patient.import bilan ko‘rinadi', () => {
     renderApp(<PatientsListScreen />);
-    expect(screen.getByRole('button', { name: /Excel/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Yana'));
+    expect(screen.getByRole('menuitem', { name: /Excel/ })).toBeInTheDocument();
   });
 
   it('patient.import yo‘q (Receptionist) → import tugmasi yo‘q', () => {
     allowedPerms = (code) => code !== 'patient.import';
     renderApp(<PatientsListScreen />);
-    expect(screen.queryByRole('button', { name: /Excel/ })).not.toBeInTheDocument();
-  });
-});
-
-describe('BalanceChip', () => {
-  it("balance === 0 → 'paid' tone", () => {
-    const { container } = renderApp(<BalanceChip balance={0} />);
-    expect(container.querySelector('[data-tone="paid"]')).not.toBeNull();
-  });
-
-  it("balance > 0 → 'debt' tone + formatlangan summa", () => {
-    const { container } = renderApp(<BalanceChip balance={150000} />);
-    expect(container.querySelector('[data-tone="debt"]')).not.toBeNull();
-    expect(container.textContent).toMatch(/150/);
-  });
-
-  it("balance < 0 → 'credit' tone + manfiy belgi", () => {
-    const { container } = renderApp(<BalanceChip balance={-50000} />);
-    expect(container.querySelector('[data-tone="credit"]')).not.toBeNull();
-    expect(container.textContent).toMatch(/−/);
-    expect(container.textContent).toMatch(/50/);
+    fireEvent.click(screen.getByText('Yana'));
+    expect(screen.queryByRole('menuitem', { name: /Excel/ })).not.toBeInTheDocument();
   });
 });

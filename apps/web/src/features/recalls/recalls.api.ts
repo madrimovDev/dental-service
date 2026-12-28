@@ -7,9 +7,15 @@ import {
   markRecallContacted,
   updateRecall,
 } from '@dental/api-client';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { patientKeys } from '../patients/patients.keys';
 import { recallKeys } from './recalls.keys';
 import type { RecallListParams } from './recalls.types';
+
+function invalidateRecalls(qc: QueryClient) {
+  qc.invalidateQueries({ queryKey: recallKeys.all });
+  qc.invalidateQueries({ queryKey: patientKeys.lists });
+}
 
 /**
  * Recall ro'yxati — `recall.view`. `date` berilsa shu kunga (yoki undan oldin)
@@ -38,7 +44,7 @@ export function useCreateRecall() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: CreateRecall) => createRecall(body).then((r) => r.data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: recallKeys.all }),
+    onSuccess: () => invalidateRecalls(qc),
   });
 }
 
@@ -48,7 +54,7 @@ export function useUpdateRecall() {
   return useMutation({
     mutationFn: ({ id, body }: { id: string; body: UpdateRecall }) =>
       updateRecall(id, body).then((r) => r.data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: recallKeys.all }),
+    onSuccess: () => invalidateRecalls(qc),
   });
 }
 
@@ -66,6 +72,6 @@ export function useMarkRecallContacted() {
   return useMutation({
     mutationFn: ({ id, notes }: { id: string; notes?: string }) =>
       markRecallContacted(id, { notes }).then((r) => r.data),
-    onSuccess: () => qc.invalidateQueries({ queryKey: recallKeys.all }),
+    onSuccess: () => invalidateRecalls(qc),
   });
 }

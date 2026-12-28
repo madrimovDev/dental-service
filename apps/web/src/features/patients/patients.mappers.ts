@@ -3,6 +3,7 @@ import type {
   PatientDetailDto,
   PatientListItem as PatientListItemDto,
 } from '@dental/api-client';
+import { formatDayMonth } from '@/lib/format';
 import type { PatientDetail, PatientListItem } from './patients.types';
 
 type TFn = (key: string) => string;
@@ -24,6 +25,18 @@ export function formatDate(iso: string | null): string | null {
   const dd = String(d.getUTCDate()).padStart(2, '0');
   const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
   return `${dd}.${mm}.${d.getUTCFullYear()}`;
+}
+
+export function formatVisitDay(iso: string, lang: string, t: TFn, now = new Date()): string {
+  const d = new Date(iso);
+  if (d.toDateString() === now.toDateString()) return t('patientsList.today');
+  const day = formatDayMonth(d, lang, { month: 'short' });
+  return d.getFullYear() === now.getFullYear() ? day : `${day} ${d.getFullYear()}`;
+}
+
+export function formatVisitTime(iso: string, lang: string, t: TFn): string {
+  const time = new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return `${formatVisitDay(iso, lang, t)}, ${time}`;
 }
 
 function genderLabel(g: Patient['gender'], t: TFn): string {

@@ -649,19 +649,20 @@
     "create": "Yangi bemor",
     "count": "{{count}} ta bemor",
     "filter": {
-      "all": "Barchasi",
-      "archived": "Arxiv",
-      "debt": "Qarzdorlar"
+      "all": "Hammasi",
+      "debt": "Qarzdorlar",
+      "recall": "Chaqirish kerak"
     },
     "col": {
       "patient": "Bemor",
       "phone": "Telefon",
-      "age_gender": "Yosh · jins",
-      "balance": "Balans",
-      "next_visit": "Keyingi tashrif"
+      "next_visit": "Keyingi tashrif",
+      "last_visit": "Oxirgi tashrif",
+      "debt": "Qarzi, so'm",
+      "call": "Qo'ng'iroq"
     },
-    "empty_title": "Bu bo'limda bemor yo'q",
-    "empty_desc": "Boshqa filtrni tanlang yoki yangi bemor qo'shing",
+    "empty_title": "Hali bemor yo'q",
+    "empty_desc": "Birinchi bemorni qo'shing yoki Exceldan yuklang.",
     "balance_paid": "To'langan",
     "back_to_list": "‹ Bemorlar ro'yxati",
     "no_show_flag": "{{count}} marta kelmagan",
@@ -695,7 +696,6 @@
     "status": "Status",
     "active": "Faol",
     "archived": "Arxivlangan",
-    "confirm_archive": "Bemorni arxivlash uchun tasdiqlaysizmi?",
     "not_found": "Bemor topilmadi",
     "tab_profile": "Profil",
     "tab_medical": "Tibbiy karta",
@@ -804,7 +804,7 @@
     "payment_history": "To'lov tarixi",
     "no_medical_permission": "Sizda tibbiy kartani ko'rish ruxsati yo'q",
     "collect_payment": "To'lov qabul qilish",
-    "import_button": "Excel'dan import",
+    "import_button": "Exceldan yuklash",
     "dup_desc_count": "Shu raqam bilan ro'yxatdan o'tgan bemorlar: {{count}} ta (ism faqat bemor ma'lumotlarini ko'ra oladiganlarga ko'rinadi).",
     "finance": {
       "plan_debt": "Reja bo'yicha qarz",
@@ -817,6 +817,16 @@
         "completed": "Bajarilgan",
         "voided": "Bekor qilingan"
       }
+    },
+    "more": "Yana",
+    "archived_title": "Arxivdagi bemorlar",
+    "show_active": "Bemorlar ro'yxati",
+    "not_found_hint": "Bunday bemor topilmadi. Ism yoki telefonni tekshiring.",
+    "archive": {
+      "title": "Bemorni arxivga olish",
+      "hint": "Bemor ro'yxatda ko'rinmaydi. Tashriflari, to'lovlari va suratlari saqlanib qoladi.",
+      "confirm": "Arxivga olish",
+      "done": "Bemor arxivga olindi"
     }
   },
   "medical": {
@@ -1791,7 +1801,6 @@
   },
   "patientsList": {
     "flag_allergy": "Allergiya",
-    "flag_debt": "Qarz",
     "flag_no_shows": "Kelmagan: {{count}}",
     "flag_telegram": "Telegram",
     "also_found": "«{{variant}}» ham topiladi",
@@ -1802,7 +1811,25 @@
     "dup_desc": "Shu raqam bilan ro'yxatdan o'tgan: {{names}}",
     "dup_open": "Uni ochish",
     "dup_anyway": "Baribir yangi (oila a'zosi)",
-    "dup_blocked": "Avval tanlang: mavjud bemorni oching yoki «Baribir yangi» ni bosing."
+    "dup_blocked": "Avval tanlang: mavjud bemorni oching yoki «Baribir yangi» ni bosing.",
+    "age": "{{count}} yosh",
+    "today": "Bugun",
+    "no_visits": "Hali kelmagan",
+    "not_booked": "Belgilanmagan",
+    "call": {
+      "title": "{{name}}: qo'ng'iroq natijasi",
+      "when": "{{name}}: qachon qayta qo'ng'iroq qilinsin?",
+      "saved": "Yozib qo'yildi",
+      "none": "Hali yo'q",
+      "write": "Natijani yozish",
+      "coming": "Keladi",
+      "later": "Keyinroq qo'ng'iroq",
+      "no_answer": "Ko'tarmadi",
+      "tomorrow": "Ertaga",
+      "week": "Bir haftadan keyin",
+      "month": "Bir oydan keyin",
+      "book": "Qabulga yozish"
+    }
   },
   "receptionToday": {
     "search_placeholder": "Bemor: ism, familiya yoki telefon",
