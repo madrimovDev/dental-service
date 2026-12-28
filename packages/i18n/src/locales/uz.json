@@ -664,7 +664,6 @@
     "empty_title": "Hali bemor yo'q",
     "empty_desc": "Birinchi bemorni qo'shing yoki Exceldan yuklang.",
     "balance_paid": "To'langan",
-    "back_to_list": "‹ Bemorlar ro'yxati",
     "no_show_flag": "{{count}} marta kelmagan",
     "no_show": {
       "title": "Kelmagan yozilishlar",
@@ -777,15 +776,20 @@
       "coverage_dental": "Stomatologik",
       "coverage_general": "Umumiy",
       "coverage_other": "Boshqa",
-      "section_personal": "Shaxsiy ma'lumot",
-      "section_contact": "Aloqa",
       "section_extra": "Qo'shimcha ma'lumot",
-      "sub_personal": "Bemorning asosiy shaxsiy ma'lumotlari",
-      "sub_contact": "Telefon va manzil ma'lumotlari",
-      "sub_extra": "Pasport, izoh, teglar va sug'urta",
-      "checklist_title": "To'ldirilishi shart",
-      "checklist_name": "Ism",
-      "checklist_phone": "Telefon"
+      "allergy_question": "Allergiyasi bormi?",
+      "allergy_answer": {
+        "no": "Yo'q",
+        "yes": "Bor",
+        "unknown": "Bilmaydi"
+      },
+      "allergy_name": "Nimaga allergiyasi bor?",
+      "allergy_placeholder": "Masalan, penitsillin",
+      "allergy_required": "Nimaga allergiyasi borligini yozing",
+      "allergy_failed_title": "Bemor saqlandi, allergiyasi yozilmadi",
+      "allergy_failed": "Allergiyani qayta saqlang. Bemor ikkinchi marta qo'shilmaydi.",
+      "allergy_retry": "Allergiyani qayta saqlash",
+      "open_card": "Kartani ochish"
     },
     "insurance_status": {
       "active": "Faol",
@@ -2620,7 +2624,7 @@
     "start_failed": "Tasdiqlashni boshlab bo'lmadi. Birozdan keyin qayta urinib ko'ring."
   },
   "patientImport": {
-    "title": "Bemorlarni Excel/CSV'dan import qilish",
+    "title": "Bemorlarni Exceldan yuklash",
     "choose_file": "Faylni tanlang",
     "file_hint": "Birinchi qator — ustun sarlavhalari. .xlsx, .xls yoki .csv, 5 MB gacha. Fayl faqat shu brauzerda o'qiladi; serverga tekshirilgan qatorlar yuboriladi.",
     "reading": "Fayl o'qilmoqda…",

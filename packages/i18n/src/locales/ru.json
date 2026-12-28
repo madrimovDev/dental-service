@@ -664,7 +664,6 @@
     "empty_title": "Пациентов пока нет",
     "empty_desc": "Добавьте первого пациента или загрузите из Excel.",
     "balance_paid": "Оплачено",
-    "back_to_list": "‹ Список пациентов",
     "no_show_flag": "Неявок: {{count}}",
     "no_show": {
       "title": "Пропущенные записи",
@@ -777,15 +776,20 @@
       "coverage_dental": "Стоматологическое",
       "coverage_general": "Общее",
       "coverage_other": "Другое",
-      "section_personal": "Личные данные",
-      "section_contact": "Контакты",
       "section_extra": "Дополнительная информация",
-      "sub_personal": "Основные личные данные пациента",
-      "sub_contact": "Телефон и адрес",
-      "sub_extra": "Паспорт, примечание, теги и страховка",
-      "checklist_title": "Обязательно к заполнению",
-      "checklist_name": "Имя",
-      "checklist_phone": "Телефон"
+      "allergy_question": "Есть ли аллергия?",
+      "allergy_answer": {
+        "no": "Нет",
+        "yes": "Есть",
+        "unknown": "Не знает"
+      },
+      "allergy_name": "На что аллергия?",
+      "allergy_placeholder": "Например, пенициллин",
+      "allergy_required": "Напишите, на что аллергия",
+      "allergy_failed_title": "Пациент сохранён, аллергия не записана",
+      "allergy_failed": "Сохраните аллергию ещё раз. Второй раз пациент не добавится.",
+      "allergy_retry": "Сохранить аллергию ещё раз",
+      "open_card": "Открыть карту"
     },
     "insurance_status": {
       "active": "Активна",
@@ -2620,7 +2624,7 @@
     "start_failed": "Не удалось начать подтверждение. Попробуйте позже."
   },
   "patientImport": {
-    "title": "Импорт пациентов из Excel/CSV",
+    "title": "Загрузить пациентов из Excel",
     "choose_file": "Выберите файл",
     "file_hint": "Первая строка — заголовки столбцов. .xlsx, .xls или .csv, до 5 МБ. Файл читается только в этом браузере; на сервер отправляются проверенные строки.",
     "reading": "Чтение файла…",

@@ -8,6 +8,7 @@ const createMock = vi.fn();
 let phoneCheckData: any[] | undefined;
 vi.mock('../patients.api', () => ({
   useCreatePatient: () => ({ mutate: createMock, isPending: false }),
+  useAddFirstAllergy: () => ({ mutate: vi.fn(), isPending: false }),
   usePhoneCheck: () => ({
     data: phoneCheckData ? { count: phoneCheckData.length, matches: phoneCheckData } : undefined,
   }),
@@ -60,17 +61,6 @@ describe('PatientNewScreen', () => {
     renderApp(<PatientNewScreen />);
     fireEvent.click(screen.getByTestId('back-link'));
     expect(navigateMock).toHaveBeenCalledWith('/patients');
-  });
-
-  it('ism yozilganda checklist nuqtasi to‘ladi (DS2 presentational)', () => {
-    renderApp(<PatientNewScreen />);
-    const dot = screen.getByTestId('checklist-dot-name');
-    // boshida bo'sh → data-filled yo'q
-    expect(dot).not.toHaveAttribute('data-filled');
-    fireEvent.change(screen.getByLabelText("To'liq ism"), {
-      target: { value: 'Ali' },
-    });
-    expect(screen.getByTestId('checklist-dot-name')).toHaveAttribute('data-filled', 'true');
   });
 
   it("sug'urta 'faol' belgilanib provider bo'sh qolsa validatsiya xatosi ko'rinadi va submit bloklanadi (CLI-469)", async () => {

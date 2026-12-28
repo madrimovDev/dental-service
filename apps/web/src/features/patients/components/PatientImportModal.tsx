@@ -1,5 +1,4 @@
-import { AlertBanner, Button, Select } from '@dental/ui';
-import { Modal } from '@mantine/core';
+import { AlertBanner, Button, ModalSheet, Select } from '@dental/ui';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -126,7 +125,12 @@ export function PatientImportModal({ opened, onClose }: { opened: boolean; onClo
   const busy = importMut.isPending;
 
   return (
-    <Modal opened={opened} onClose={close} title={t('patientImport.title')} size="lg" centered>
+    <ModalSheet
+      opened={opened}
+      onClose={close}
+      title={t('patientImport.title')}
+      closeLabel={t('common.close')}
+    >
       <div className={classes.body}>
         {error && (
           <AlertBanner tier={2} title={t('patientImport.error_title')}>
@@ -221,7 +225,7 @@ export function PatientImportModal({ opened, onClose }: { opened: boolean; onClo
           </div>
         )}
       </div>
-    </Modal>
+    </ModalSheet>
   );
 }
 

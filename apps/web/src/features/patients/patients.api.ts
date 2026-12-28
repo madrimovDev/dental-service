@@ -176,6 +176,18 @@ export function useUpdateMedicalRecord(id: string) {
   });
 }
 
+export function useAddFirstAllergy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ patientId, substance }: { patientId: string; substance: string }) =>
+      updateMedicalRecord(patientId, {
+        allergies: [{ type: 'other', substance, severity: 'moderate' }],
+      }).then((r) => r.data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: patientKeys.all }),
+    onError: () => undefined,
+  });
+}
+
 /**
  * UI-D2: anamnezni tasdiqlash (`POST /api/patients/{id}/medical-record/confirm`, `medical_record.edit`).
  */
