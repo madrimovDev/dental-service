@@ -108,6 +108,29 @@ export function toToothEntries(
   return [...byKey.values()];
 }
 
+const toothKey = (entries: ToothEntry[], n: number) =>
+  entries
+    .filter((e) => e.toothNumber === n)
+    .map((e) => `${e.surface}:${e.state}:${e.diagnosisId}`)
+    .sort()
+    .join('|');
+
+export function rebaseToothDraft(
+  base: ToothEntry[],
+  draft: ToothEntry[],
+  next: ToothEntry[],
+): ToothEntry[] {
+  const edited = new Set(
+    [...base, ...draft]
+      .map((e) => e.toothNumber)
+      .filter((n) => toothKey(base, n) !== toothKey(draft, n)),
+  );
+  return [
+    ...next.filter((e) => !edited.has(e.toothNumber)),
+    ...draft.filter((e) => edited.has(e.toothNumber)),
+  ];
+}
+
 export function entriesToCreateInput(entries: ToothEntry[]): CreateToothStateInput[] {
   return entries.map((e) => ({
     toothNumber: e.toothNumber,
@@ -216,6 +239,16 @@ export function currentOpenPlan<P extends Pick<TreatmentPlan, 'id' | 'status' | 
     if (!best || p.createdAt > best.createdAt) best = p;
   }
   return best;
+}
+
+export function activeWorkPlan<
+  P extends Pick<TreatmentPlan, 'id' | 'status' | 'createdAt' | 'doctorId'>,
+>(plans: P[] | undefined, doctorId: string | null): P | null {
+  return currentOpenPlan(
+    plans?.filter(
+      (p) => p.doctorId === doctorId && (p.status === 'accepted' || p.status === 'in_progress'),
+    ),
+  );
 }
 
 /** Davolash rejalaridagi faol (bajarilmagan) bosqichlarning tishlari — «Reja» ko'rinishi. */

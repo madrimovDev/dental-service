@@ -2,6 +2,7 @@ import { Mono, StateView, StatusPill } from '@dental/ui';
 import { Divider, Group, Stack, Text } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@/lib/format.ts';
+import { useAuthStore } from '@/stores/auth-store.ts';
 import { useTreatmentPlanEstimate } from '../../clinical.api';
 import { toEstimateVM } from '../../clinical.mappers';
 
@@ -33,6 +34,7 @@ export function EstimatePanel({ planId }: { planId: string }) {
 
 function EstimateBody({ data }: { data: ReturnType<typeof toEstimateVM> }) {
   const { t } = useTranslation();
+  const canSeeDiscount = useAuthStore().hasPermission('cashier.view');
   return (
     <Stack gap="sm">
       {data.stages.length === 0 ? (
@@ -52,7 +54,7 @@ function EstimateBody({ data }: { data: ReturnType<typeof toEstimateVM> }) {
                 </Text>
               </Group>
               {/* FT-04.3: bosqich chegirmasi smetada — list narx (chizilgan) va foiz. */}
-              {s.listPriceText && s.discountPercent != null && (
+              {canSeeDiscount && s.listPriceText && s.discountPercent != null && (
                 <Text size="xs" c="dimmed" ta="right" data-testid="estimate-stage-discount">
                   <del>{s.listPriceText}</del>{' '}
                   {t('treatment_plan.stage_discount', { pct: s.discountPercent })}

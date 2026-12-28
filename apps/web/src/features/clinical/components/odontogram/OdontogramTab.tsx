@@ -1,23 +1,20 @@
 import type { CreateToothStateInput, Diagnosis } from '@dental/api-client';
-import { StateView } from '@dental/ui';
+import { StateView, Button as UiButton } from '@dental/ui';
 import {
   Alert,
   Badge,
-  Box,
   Button,
   Group,
   Paper,
   SegmentedControl,
   Select,
   Stack,
-  Switch,
   Text,
   Textarea,
-  Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconArrowBack, IconHistory } from '@tabler/icons-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ForbiddenState, isForbiddenError } from '@/components/ForbiddenState';
 import { useAuthStore } from '@/stores/auth-store.ts';
@@ -35,12 +32,15 @@ import {
   currentOpenPlan,
   entriesToCreateInput,
   plannedTeethFromPlans,
+  rebaseToothDraft,
   toothHistoryRows,
   toToothDisplayMap,
   toToothEntries,
 } from '../../clinical.mappers';
 import type { ToothEntry } from '../../clinical.types';
-import { Odontogram } from './Odontogram';
+import { Odontogram, ToothLegend } from './Odontogram';
+import classes from './OdontogramTab.module.css';
+import { TeethHistoryModal } from './TeethHistoryModal';
 import { type AddToPlanRequest, type RecordCompletedRequest, ToothPanel } from './ToothPanel';
 
 type Props = { patientId: string };
@@ -85,15 +85,22 @@ export function OdontogramTab({ patientId }: Props) {
   // FT-01.3: tanlangan tish(lar), o'sish tartibida (Shift/⌘ yoki uzun bosish — ko'p tanlash).
   const [selectedTeeth, setSelectedTeeth] = useState<number[]>([]);
   const selectedTooth = selectedTeeth.length === 1 ? (selectedTeeth[0] ?? null) : null;
+  const [multi, setMulti] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [draft, setDraft] = useState<ToothEntry[]>([]);
   const [draftNotes, setDraftNotes] = useState('');
   // CLI-191: tarix — tanlangan eski snapshot id (null = hozirgi/tahrirlash rejimi).
   const [viewingId, setViewingId] = useState<string | null>(null);
 
+  const loaded = useRef<typeof chartQuery.data>(undefined);
   useEffect(() => {
-    if (!chartQuery.data) return;
-    setDraft(toToothEntries(chartQuery.data));
-    setIsPrimary(chartQuery.data.isPrimaryDentition);
+    const next = chartQuery.data;
+    if (!next) return;
+    const prev = loaded.current;
+    loaded.current = next;
+    const base = prev ? toToothEntries(prev) : [];
+    setDraft((cur) => rebaseToothDraft(base, cur, toToothEntries(next)));
+    if (prev?.isPrimaryDentition !== next.isPrimaryDentition) setIsPrimary(next.isPrimaryDentition);
   }, [chartQuery.data]);
 
   const diagnosisById = useMemo(
@@ -221,44 +228,11 @@ export function OdontogramTab({ patientId }: Props) {
   if (isForbiddenError(chartQuery.error)) return <ForbiddenState error={chartQuery.error} />;
 
   const editing = canEdit && view === 'current' && !isReadOnly;
+  const panelOpen = selectedTeeth.length > 0 && !isReadOnly;
+  const shownPrimary = viewingSnapshot?.isPrimaryDentition ?? isPrimary;
 
   return (
     <Stack gap="md">
-      <Group justify="space-between" wrap="wrap">
-        <Title order={4}>{t('tooth_chart.title')}</Title>
-        <Group gap="sm" wrap="wrap">
-          <SegmentedControl
-            value={view}
-            onChange={changeView}
-            aria-label={t('odontogram.views_label')}
-            data={[
-              { value: 'current', label: t('odontogram.view_current') },
-              { value: 'plan', label: t('odontogram.view_plan') },
-              { value: 'history', label: t('odontogram.view_history') },
-            ]}
-          />
-          <Switch
-            label={t('odontogram.chair_mode')}
-            checked={chairMode}
-            onChange={(e) => {
-              setChairMode(e.currentTarget.checked);
-              writeChairMode(e.currentTarget.checked);
-            }}
-          />
-          <Switch
-            label={t('tooth_chart.primary_dentition')}
-            checked={isReadOnly ? viewingSnapshot.isPrimaryDentition : isPrimary}
-            onChange={(e) => {
-              // FX-122: bu faqat ko'rinish to'plami bayrog'i — draft saqlanadi, aks holda
-              // saqlash boshqa to'plamdagi barcha tish holatlarini snapshot'dan o'chirardi.
-              setIsPrimary(e.currentTarget.checked);
-              setSelectedTeeth([]);
-            }}
-            disabled={!editing}
-          />
-        </Group>
-      </Group>
-
       {chartQuery.isError && (
         <StateView
           status="error"
@@ -307,44 +281,91 @@ export function OdontogramTab({ patientId }: Props) {
         </Alert>
       )}
 
-      <Box
-        style={{
-          display: 'grid',
-          // Kreslo yoni rejimida katta kataklar uchun yagona ustun: chart to'liq kenglikda, panel pastda.
-          gridTemplateColumns: chairMode ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(280px, 360px)',
-          gap: 16,
-          alignItems: 'start',
-        }}
-      >
-        <Paper
-          withBorder
-          p="md"
-          style={{
-            borderRadius: 'var(--radius-card)',
-            boxShadow: 'var(--shadow-sm)',
-            background: 'var(--surface)',
-            overflowX: 'auto',
-          }}
-        >
+      <div className={classes.layout} data-panel={(panelOpen && !chairMode) || undefined}>
+        <section className={classes.card}>
+          <div className={classes.head}>
+            <h2 className={classes.title}>{t('patientCard.section.teeth')}</h2>
+            <ToothLegend />
+            <UiButton variant="ghost" onClick={() => setHistoryOpen(true)}>
+              {t('odontogram.teeth_history')}
+            </UiButton>
+          </div>
+          <div className={classes.toolbar}>
+            <SegmentedControl
+              value={view}
+              onChange={changeView}
+              aria-label={t('odontogram.views_label')}
+              data={[
+                { value: 'current', label: t('odontogram.view_current') },
+                { value: 'plan', label: t('odontogram.view_plan') },
+                { value: 'history', label: t('odontogram.view_history') },
+              ]}
+            />
+            <SegmentedControl
+              className={classes.dentition}
+              value={shownPrimary ? 'primary' : 'permanent'}
+              onChange={(v) => {
+                // FX-122: bu faqat ko'rinish to'plami bayrog'i — draft saqlanadi, aks holda
+                // saqlash boshqa to'plamdagi barcha tish holatlarini snapshot'dan o'chirardi.
+                setIsPrimary(v === 'primary');
+                setSelectedTeeth([]);
+              }}
+              disabled={!editing}
+              aria-label={t('odontogram.dentition')}
+              data={[
+                { value: 'permanent', label: t('tooth_chart.permanent_dentition') },
+                { value: 'primary', label: t('tooth_chart.primary_dentition') },
+              ]}
+            />
+            {editing && (
+              <UiButton
+                onClick={() => {
+                  setMulti(!multi);
+                  setSelectedTeeth([]);
+                }}
+              >
+                {t(multi ? 'odontogram.multi_off' : 'odontogram.multi_on')}
+              </UiButton>
+            )}
+            <UiButton
+              onClick={() => {
+                setChairMode(!chairMode);
+                writeChairMode(!chairMode);
+              }}
+            >
+              {t(chairMode ? 'odontogram.chair_mode_off' : 'odontogram.chair_mode')}
+            </UiButton>
+          </div>
           <Odontogram
             displays={displays}
             plannedTeeth={view === 'history' ? undefined : plannedTeeth}
             chairMode={chairMode}
-            isPrimaryDentition={isReadOnly ? viewingSnapshot.isPrimaryDentition : isPrimary}
+            isPrimaryDentition={shownPrimary}
             selectedTeeth={isReadOnly ? [] : selectedTeeth}
             onSelectTooth={(n, additive) => {
               if (isReadOnly) return;
               setSelectedTeeth((cur) => {
-                if (!additive) return [n];
+                if (!additive && !(multi && editing)) return [n];
                 return cur.includes(n)
                   ? cur.filter((x) => x !== n)
                   : [...cur, n].sort((a, b) => a - b);
               });
             }}
           />
-        </Paper>
+          {selectedTeeth.length === 0 && !isReadOnly && (
+            <p className={classes.hint}>
+              {t(
+                !editing
+                  ? 'odontogram.hint_view'
+                  : multi
+                    ? 'odontogram.hint_multi'
+                    : 'odontogram.hint_edit',
+              )}
+            </p>
+          )}
+        </section>
 
-        {selectedTeeth.length > 0 && !isReadOnly && (
+        {panelOpen && (
           <ToothPanel
             patientId={patientId}
             teeth={selectedTeeth}
@@ -367,9 +388,14 @@ export function OdontogramTab({ patientId }: Props) {
             onSaveOnly={(entries) => save(entries)}
             onAddToPlan={addToPlan}
             onRecordCompleted={recordCompleted}
+            onClose={() => setSelectedTeeth([])}
           />
         )}
-      </Box>
+      </div>
+
+      {historyOpen && (
+        <TeethHistoryModal plans={plansQuery.data} onClose={() => setHistoryOpen(false)} />
+      )}
 
       {view === 'plan' && (
         <Paper

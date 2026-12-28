@@ -51,17 +51,7 @@ export function CompletedWorkForm({
   onRecorded,
 }: Props) {
   const { t } = useTranslation();
-  const record = useRecordCompletedWork(patientId);
   const [open, setOpen] = useState(false);
-  const [serviceId, setServiceId] = useState<string | null>(null);
-  const [teeth, setTeeth] = useState<string[]>([]);
-  const [state, setState] = useState<ToothState | null>(null);
-  const prices = useServicePrices(serviceId ? [serviceId] : [], branchId);
-
-  const toothData = [
-    { group: t('visitNote.completedWork.permanent'), items: PERMANENT_TEETH },
-    { group: t('visitNote.completedWork.primary'), items: PRIMARY_TEETH },
-  ];
 
   if (!visitNoteId) {
     return (
@@ -84,6 +74,45 @@ export function CompletedWorkForm({
     );
   }
 
+  return (
+    <CompletedWorkFields
+      patientId={patientId}
+      target={{ visitNoteId }}
+      serviceOptions={serviceOptions}
+      branchId={branchId}
+      hint={t('visitNote.completedWork.hint')}
+      onRecorded={onRecorded}
+      onClose={() => setOpen(false)}
+    />
+  );
+}
+
+export function CompletedWorkFields({
+  patientId,
+  target,
+  serviceOptions,
+  branchId,
+  hint,
+  onRecorded,
+  onClose,
+}: Pick<Props, 'patientId' | 'serviceOptions' | 'branchId'> & {
+  target: { visitNoteId?: string; planId?: string };
+  hint: string;
+  onRecorded?: (stageId: string) => void;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const record = useRecordCompletedWork(patientId);
+  const [serviceId, setServiceId] = useState<string | null>(null);
+  const [teeth, setTeeth] = useState<string[]>([]);
+  const [state, setState] = useState<ToothState | null>(null);
+  const prices = useServicePrices(serviceId ? [serviceId] : [], branchId);
+
+  const toothData = [
+    { group: t('visitNote.completedWork.permanent'), items: PERMANENT_TEETH },
+    { group: t('visitNote.completedWork.primary'), items: PRIMARY_TEETH },
+  ];
+
   const submit = async () => {
     if (!serviceId) return;
     const label = serviceOptions.find((o) => o.value === serviceId)?.label ?? serviceId;
@@ -96,14 +125,11 @@ export function CompletedWorkForm({
       ...(toothNumbers.length > 0 ? { toothNumbers } : {}),
       ...(state && toothNumbers.length > 0 ? { resultingToothState: state } : {}),
     };
-    const res = await record.mutateAsync({ visitNoteId, items: [item] });
+    const res = await record.mutateAsync({ ...target, items: [item] });
     const stage = res.stages[0];
     notifications.show({ message: t('visitNote.completedWork.done'), color: 'teal' });
-    setOpen(false);
-    setServiceId(null);
-    setTeeth([]);
-    setState(null);
-    if (stage) onRecorded(stage.id);
+    onClose();
+    if (stage) onRecorded?.(stage.id);
   };
 
   return (
@@ -111,9 +137,7 @@ export function CompletedWorkForm({
       aria-label={t('visitNote.completedWork.title')}
       style={{ border: 0, padding: 0, margin: 0, display: 'grid', gap: 8 }}
     >
-      <span style={{ fontSize: 13, color: 'var(--text-2)' }}>
-        {t('visitNote.completedWork.hint')}
-      </span>
+      <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{hint}</span>
       <Select
         label={t('visitNote.completedWork.service')}
         placeholder={t('visitNote.completedWork.servicePlaceholder')}
@@ -147,7 +171,7 @@ export function CompletedWorkForm({
         >
           {t('visitNote.completedWork.submit')}
         </Button>
-        <Button variant="default" onClick={() => setOpen(false)}>
+        <Button variant="default" onClick={onClose}>
           {t('common.cancel')}
         </Button>
       </div>

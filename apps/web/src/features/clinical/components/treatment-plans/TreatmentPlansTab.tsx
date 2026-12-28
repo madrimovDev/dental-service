@@ -13,6 +13,7 @@ import { notifications } from '@mantine/notifications';
 import { IconPlus } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { ForbiddenState, isForbiddenError } from '@/components/ForbiddenState';
+import { useMe } from '@/features/auth/auth.api';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import {
   useAcceptAllStages,
@@ -24,6 +25,8 @@ import {
   useUpdateStageAcceptance,
   useUpdateStageResultingState,
 } from '../../clinical.api';
+import { isSelfPractitioner } from '../../clinical-author';
+import { CompletedWorkModal } from './CompletedWorkModal';
 import { PlanCard } from './PlanCard';
 import { PlanFormModal } from './PlanFormModal';
 
@@ -31,9 +34,12 @@ type Props = { patientId: string };
 
 export function TreatmentPlansTab({ patientId }: Props) {
   const { t } = useTranslation();
-  const { user, hasPermission } = useAuthStore();
+  const { user, activeTenantId, hasPermission } = useAuthStore();
   const [opened, { open, close }] = useDisclosure(false);
+  const [workOpened, work] = useDisclosure(false);
   const canEdit = hasPermission('medical_record.edit');
+  const me = useMe();
+  const canRecord = canEdit && isSelfPractitioner(me.data, activeTenantId);
 
   const plansQuery = useTreatmentPlans(patientId);
   const createMut = useCreatePlan(patientId);
@@ -106,11 +112,18 @@ export function TreatmentPlansTab({ patientId }: Props) {
   return (
     <Stack gap="md">
       <Group justify="space-between">
-        <Title order={4}>{t('treatment_plan.title')}</Title>
+        <Title order={4}>{t('treatment_plan.works')}</Title>
         {canEdit && (
-          <Button leftSection={<IconPlus size={16} />} onClick={open}>
-            {t('treatment_plan.create')}
-          </Button>
+          <Group gap="xs">
+            <Button h={44} leftSection={<IconPlus size={16} />} onClick={open}>
+              {t('treatment_plan.create')}
+            </Button>
+            {canRecord && (
+              <Button h={44} variant="default" onClick={work.open}>
+                {t('treatment_plan.completed_work')}
+              </Button>
+            )}
+          </Group>
         )}
       </Group>
 
@@ -147,6 +160,15 @@ export function TreatmentPlansTab({ patientId }: Props) {
             consentPending={consentMut.isPending}
           />
         ))
+      )}
+
+      {workOpened && user && (
+        <CompletedWorkModal
+          patientId={patientId}
+          doctorId={user.id}
+          plans={plansQuery.data}
+          onClose={work.close}
+        />
       )}
 
       {user && (

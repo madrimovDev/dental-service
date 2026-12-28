@@ -961,7 +961,12 @@
       "col_updated": "Yangilangan"
     },
     "more_actions": "Boshqa amallar",
-    "estimate_hide": "Smetani yashirish"
+    "estimate_hide": "Smetani yashirish",
+    "works": "Muolajalar",
+    "completed_work": "Bajarilgan ish",
+    "progress": "Bajarilishi",
+    "completed_to_plan": "Ish «{{title}}» rejasiga tushadi. Narx ro'yxatdan olinadi.",
+    "completed_no_plan": "Joriy reja yo'q, shuning uchun shu oy rejasi o'zi ochiladi. Narx ro'yxatdan olinadi."
   },
   "visit_note": {
     "title": "Vizit yozuvlari",
@@ -2105,7 +2110,7 @@
     "view_current": "Hozirgi holat",
     "view_plan": "Reja",
     "view_history": "Tarix",
-    "chair_mode": "Kreslo yoni rejimi",
+    "chair_mode": "Kreslo rejimi",
     "planned": "rejada",
     "tooth_title": "Tish {{n}}",
     "surfaces": "Yuzalar",
@@ -2157,7 +2162,33 @@
     "visit_draft": "qoralama",
     "visit_no_text": "Matnsiz yozuv",
     "record_completed": "Bajarilgan ishni yozish",
-    "completed_recorded": "Bajarilgan ish yozildi"
+    "completed_recorded": "Bajarilgan ish yozildi",
+    "row_outer": "Tashqi",
+    "row_chewing": "Chaynov",
+    "row_inner": "Ichki",
+    "legend": {
+      "bad": "Davolash kerak",
+      "plan": "Rejada",
+      "done": "Davolangan",
+      "gone": "Tish yo'q"
+    },
+    "dentition": "Tishlar to'plami",
+    "multi_on": "Bir nechta tish",
+    "multi_off": "Bittadan tanlash",
+    "chair_mode_off": "Kreslo rejimidan chiqish",
+    "hint_edit": "Muolaja qo'shish uchun tishni bosing.",
+    "hint_view": "Tish holatini ko'rish uchun tishni bosing.",
+    "hint_multi": "Kerakli tishlarni ketma-ket bosing, keyin muolajani tanlang.",
+    "multi_note": "Tanlangan muolaja har bir tishga alohida yoziladi.",
+    "close": "Yopish",
+    "teeth_history": "Davolash tarixi",
+    "teeth_history_title": "Tishlar tarixi",
+    "teeth_history_empty": "Bu tishda hali hech narsa qilinmagan.",
+    "tooth": "Tish",
+    "all_teeth": "Hammasi",
+    "tooth_work": "{{n}}-tish: {{work}}",
+    "total_done": "Bajarilgan ishlar",
+    "total_planned": "Rejadagi ishlar"
   },
   "visitNote": {
     "title": "Vizit yozuvi",

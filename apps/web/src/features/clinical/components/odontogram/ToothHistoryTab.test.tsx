@@ -122,7 +122,12 @@ const renderTab = () =>
 describe('ToothHistoryTab (FT-01.4, CF-10)', () => {
   beforeEach(() => {
     toothImageCalls.length = 0;
-    perms = new Set(['patient_image.view', 'patient_image.upload', 'medical_record.view']);
+    perms = new Set([
+      'patient_image.view',
+      'patient_image.upload',
+      'medical_record.view',
+      'medical_record.edit',
+    ]);
   });
 
   it('holat snapshoti, shu tishli bosqich (reja/holat/narx), vizit va rasmni ko‘rsatadi', () => {

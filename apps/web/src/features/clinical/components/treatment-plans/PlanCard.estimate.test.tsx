@@ -99,10 +99,10 @@ describe("PlanCard — FT-01.5 smeta o'ng panelda", () => {
     expect(within(aside).queryByText('Plomba 36')).toBeNull();
   });
 
-  it("canEdit=false (faqat ko'rish) rolda ham smeta o'ng panelda ochiladi", async () => {
+  it("canEdit=false (faqat ko'rish) rolda narx va smeta yo'q", () => {
     renderApp(<PlanCard plan={plan()} canEdit={false} {...handlers} />);
     const aside = screen.getByRole('complementary');
-    fireEvent.click(within(aside).getByRole('button', { name: "Smetani ko'rsatish" }));
-    expect(await within(aside).findByText('Plomba 36')).toBeInTheDocument();
+    expect(within(aside).queryByRole('button', { name: "Smetani ko'rsatish" })).toBeNull();
+    expect(screen.queryByText(/500[\s ,.]?000/)).toBeNull();
   });
 });

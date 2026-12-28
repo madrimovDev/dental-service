@@ -1,38 +1,35 @@
 .cell {
+  --line: var(--tooth-line);
+  --fill: var(--surface);
+
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 2px;
-  padding: 3px;
-  border-radius: 8px;
+  padding: 2px 0;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   user-select: none;
-  background: transparent;
-  transition:
-    transform 0.1s var(--ease, ease),
-    box-shadow 0.1s var(--ease, ease);
+  color: var(--text-2);
+}
+
+.cell[data-lower] {
+  flex-direction: column-reverse;
 }
 
 .cell:hover {
-  transform: scale(1.08);
+  background: var(--surface-2);
 }
 
-/* Tanlangan: --primary halqa (DS3 spec §4.2) — light+dark ikkalasida token. */
 .cell[data-selected] {
-  box-shadow: 0 0 0 2.5px var(--primary);
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 2px var(--primary);
 }
 
-/* Rejadagi tish: matndan tashqari (label «rejada») punktir halqa. */
-.cell[data-planned] {
-  outline: 1.5px dashed var(--warning);
-  outline-offset: 1px;
-}
-
-/* Kreslo yoni rejimi (UI-D3): bosish zonasi --tap-chair (60px). */
 .cell[data-chair] {
   min-width: var(--tap-chair);
-  min-height: var(--tap-chair);
 }
 
 .cell:focus-visible {
@@ -40,36 +37,99 @@
   outline-offset: 1px;
 }
 
-.cellStatic {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+.cell[data-tone="bad"] {
+  --line: var(--tooth-bad);
+  --fill: var(--tooth-bad-bg);
 }
 
-.svg {
+.cell[data-tone="plan"] {
+  --line: var(--tooth-plan);
+  --fill: var(--tooth-plan-bg);
+}
+
+.cell[data-tone="done"] {
+  --line: var(--tooth-done);
+  --fill: var(--tooth-done-bg);
+}
+
+.cell[data-tone="gone"] {
+  --line: var(--tooth-gone);
+  --fill: transparent;
+}
+
+.outer,
+.chewing,
+.inner {
   display: block;
+  width: 100%;
 }
 
-/* FDI raqam — mono, tabular (DS3 spec). */
+.outer {
+  height: var(--tooth-h);
+}
+
+.chewing {
+  height: calc(var(--tooth-h) * 42 / 92);
+}
+
+.inner {
+  height: calc(var(--tooth-h) * 44 / 92);
+}
+
+.root,
+.crown,
+.detail {
+  stroke: var(--line);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.root,
+.crown {
+  fill: var(--fill);
+}
+
+.detail {
+  fill: none;
+  opacity: 0.6;
+}
+
+.cell[data-tone="gone"] .root,
+.cell[data-tone="gone"] .crown {
+  stroke-dasharray: 3 4;
+}
+
 .fdi {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  height: 24px;
+  line-height: 24px;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--ink-3);
 }
 
-.fdi[data-selected] {
-  color: var(--primary);
-  font-weight: 700;
+.cell:is([data-tone="bad"], [data-tone="plan"], [data-tone="done"]) .fdi {
+  color: var(--line);
+  font-weight: var(--fw-bold);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cell {
-    transition: none;
-  }
-  .cell:hover {
-    transform: none;
+.cell[data-tone="gone"] .fdi {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.caption {
+  height: 14px;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (max-width: 859px) {
+  .caption {
+    display: none;
   }
 }

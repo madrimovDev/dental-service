@@ -104,6 +104,7 @@ export function ToothHistoryTab({
   const { hasPermission } = useAuthStore();
   const canViewImages = hasPermission('patient_image.view');
   const canUpload = hasPermission('patient_image.upload');
+  const canEdit = hasPermission('medical_record.edit');
   const canViewNotes = hasPermission('medical_record.view');
 
   const imagesQuery = usePatientToothImages(patientId, tooth, canViewImages);
@@ -190,9 +191,11 @@ export function ToothHistoryTab({
                   <Text style={{ fontSize: 12, color: 'var(--ink-2)' }}>
                     {s.planTitle} · {t(`treatment_plan.status_${s.planStatus}`)}
                   </Text>
-                  <Text style={{ fontSize: 12, color: 'var(--ink-2)', marginLeft: 'auto' }}>
-                    {formatCurrency(Number(s.cost), t)}
-                  </Text>
+                  {canEdit && (
+                    <Text style={{ fontSize: 12, color: 'var(--ink-2)', marginLeft: 'auto' }}>
+                      {formatCurrency(Number(s.cost), t)}
+                    </Text>
+                  )}
                 </Group>
               </Box>
             ))}

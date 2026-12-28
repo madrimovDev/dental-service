@@ -159,7 +159,7 @@ export function PatientCard() {
       case 'odontogram':
         return (
           <Stack gap="md">
-            {showChart && <OdontogramTab patientId={id} />}
+            {showChart && <OdontogramTab key={id} patientId={id} />}
             <TreatmentPlansTab patientId={id} />
           </Stack>
         );

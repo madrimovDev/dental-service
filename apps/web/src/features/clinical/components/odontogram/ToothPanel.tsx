@@ -136,6 +136,7 @@ type Props = {
    * `entries` — `onAddToPlan` bilan bir xil (yangi tashxis bo'lsa avval snapshot).
    */
   onRecordCompleted?: (entries: ToothEntry[] | null, req: RecordCompletedRequest) => void;
+  onClose: () => void;
 };
 
 export function ToothPanel({
@@ -155,6 +156,7 @@ export function ToothPanel({
   onSaveOnly,
   onAddToPlan,
   onRecordCompleted,
+  onClose,
 }: Props) {
   const { t } = useTranslation();
   const [surfaces, setSurfaces] = useState<ToothSurface[]>([]);
@@ -262,17 +264,22 @@ export function ToothPanel({
       }}
     >
       <Stack gap="md">
-        <Group justify="space-between" align="baseline" wrap="nowrap">
-          <Text style={{ fontSize: 22, fontWeight: 700, color: 'var(--ink)' }}>{title}</Text>
-          {tooth !== null && (
-            <Text style={{ fontSize: 13, color: 'var(--ink-3)' }}>
-              {t(`tooth_chart.${quadrantKey(tooth)}`)}
-            </Text>
-          )}
+        <Group justify="space-between" align="flex-start" wrap="nowrap">
+          <Box>
+            <Text style={{ fontSize: 22, fontWeight: 700, color: 'var(--ink)' }}>{title}</Text>
+            {tooth !== null && (
+              <Text style={{ fontSize: 13, color: 'var(--ink-3)' }}>
+                {t(`tooth_chart.${quadrantKey(tooth)}`)}
+              </Text>
+            )}
+          </Box>
+          <Button variant="subtle" onClick={onClose} style={{ minHeight: minH, flexShrink: 0 }}>
+            {t('odontogram.close')}
+          </Button>
         </Group>
-        {canEdit && tooth !== null && (
-          <Text style={{ fontSize: 12, color: 'var(--ink-3)', marginTop: -8 }}>
-            {t('odontogram.multi_hint')}
+        {canEdit && (
+          <Text style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: -8 }}>
+            {t(tooth === null ? 'odontogram.multi_note' : 'odontogram.multi_hint')}
           </Text>
         )}
 

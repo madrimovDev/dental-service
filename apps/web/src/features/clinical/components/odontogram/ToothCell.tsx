@@ -1,4 +1,4 @@
-import type { ToothState, ToothSurface } from '@dental/api-client';
+import type { ToothState } from '@dental/api-client';
 import { UnstyledButton } from '@mantine/core';
 import { type MouseEvent, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,14 +11,10 @@ import classes from './ToothCell.module.css';
  *   - 'fill'  → to'liq token rangi bilan to'ldiriladi
  *   - 'soft'  → soft (yumshoq) token bilan to'ldiriladi
  *   - 'empty' → --surface-2 fon (sog'lom / yo'q)
- * `mark` — rangdan tashqari ajratuvchi belgi (WCAG 1.4.1):
- *   - 'x'      → diagonal X (missing)
- *   - 'extract'→ qalin diagonal + tashqi halqa (to_extract, caries'dan farqli)
  */
 type StatusMeta = {
   token: string;
   fill: 'fill' | 'soft' | 'empty';
-  mark?: 'x' | 'extract';
 };
 
 const STATUS: Record<ToothState, StatusMeta> = {
@@ -28,13 +24,13 @@ const STATUS: Record<ToothState, StatusMeta> = {
   crown: { token: '--warning', fill: 'fill' },
   root_canal: { token: '--primary', fill: 'fill' },
   implant: { token: '--violet', fill: 'fill' },
-  missing: { token: '--ink-3', fill: 'empty', mark: 'x' },
-  to_extract: { token: '--danger', fill: 'fill', mark: 'extract' },
+  missing: { token: '--ink-3', fill: 'empty' },
+  to_extract: { token: '--danger', fill: 'fill' },
   temporary: { token: '--warning-soft', fill: 'soft' },
   veneer: { token: '--violet-soft', fill: 'soft' },
 };
 
-/** Status swatch foni (legend + palette + tooth surfaces uchun yagona manba). */
+/** Status swatch foni (ToothPanel palitrasi). */
 function statusFill(state: ToothState): string {
   const meta = STATUS[state];
   if (meta.fill === 'empty') return 'var(--surface-2)';
@@ -44,37 +40,87 @@ function statusFill(state: ToothState): string {
 
 export { STATUS, statusFill };
 
-/**
- * Per-surface FDI trapezoid path'lari (36×36 viewBox).
- * B=top, D=right, L=bottom, M=left, O=center kvadrat.
- * `I` (insizal) → markaz mintaqasiga map (O bilan bir xil region; tushib qolmaydi).
- */
-const SURFACE_PATHS: Record<Exclude<ToothSurface, 'whole'>, string> = {
-  B: 'M2 2 L34 2 L24 12 L12 12 Z',
-  D: 'M34 2 L34 34 L24 24 L24 12 Z',
-  L: 'M2 34 L34 34 L24 24 L12 24 Z',
-  M: 'M2 2 L12 12 L12 24 L2 34 Z',
-  O: 'M12 12 L24 12 L24 24 L12 24 Z',
-  I: 'M12 12 L24 12 L24 24 L12 24 Z',
+export type ToothTone = 'bad' | 'plan' | 'done' | 'gone' | 'none';
+
+const TONE: Record<ToothState, ToothTone> = {
+  healthy: 'none',
+  caries: 'bad',
+  to_extract: 'bad',
+  filling: 'done',
+  crown: 'done',
+  root_canal: 'done',
+  implant: 'done',
+  veneer: 'done',
+  temporary: 'done',
+  missing: 'gone',
+};
+
+const toothTone = (state: ToothState, planned: boolean): ToothTone =>
+  planned && state !== 'missing' ? 'plan' : TONE[state];
+
+type Shape = { width: number; root: string; crown: string; detail: string };
+
+const MOLAR: Shape = {
+  width: 42,
+  root: 'M5 57C2 42 4 20 9 8 11 3 15 5 15 12 15 26 16 35 21 42 26 35 27 26 27 12 27 5 31 3 33 8 38 20 40 42 37 57Z',
+  crown:
+    'M5 57C1 66 3 80 8 85 12 89 16 85 21 86 26 85 30 89 34 85 39 80 41 66 37 57 28 52 14 52 5 57Z',
+  detail: 'M12 68C14 74 13 78 12 81M21 66V80M30 68C28 74 29 78 30 81',
+};
+const PREMOLAR: Shape = {
+  width: 30,
+  root: 'M5 57C4 40 9 18 12 7 13 3 17 3 18 7 21 18 26 40 25 57Z',
+  crown:
+    'M5 57C1 66 3 78 8 84 11 88 13 84 15 84 17 84 19 88 22 84 27 78 29 66 25 57 19 53 11 53 5 57Z',
+  detail: 'M15 68V79',
+};
+const CANINE: Shape = {
+  width: 28,
+  root: 'M5 56C4 36 8 14 11 4 12 0 16 0 17 4 20 14 24 36 23 56Z',
+  crown: 'M5 56C1 66 3 77 8 82L14 90 20 82C25 77 27 66 23 56 17 52 11 52 5 56Z',
+  detail: 'M14 66V80',
+};
+const INCISOR: Shape = {
+  width: 28,
+  root: 'M6 57C6 40 9 22 12 11 13 7 15 7 16 11 19 22 22 40 22 57Z',
+  crown: 'M6 57C3 66 2 76 3 84 4 88 24 88 25 84 26 76 25 66 22 57 17 53 11 53 6 57Z',
+  detail: 'M10 72V82M18 72V82',
+};
+
+const CHEWING = new Map<Shape, { outline: string; detail: string }>([
+  [
+    MOLAR,
+    {
+      outline:
+        'M-13-17C-6-20-3-16 0-16 3-16 6-20 13-17 20-14 18-6 17 0 18 6 20 14 13 17 6 20 3 16 0 16-3 16-6 20-13 17-20 14-18 6-17 0-18-6-20-14-13-17Z',
+      detail: 'M-9-8C-5-3 5-3 9-8M-9 8C-5 3 5 3 9 8M0-5V5',
+    },
+  ],
+  [
+    PREMOLAR,
+    {
+      outline: 'M0-16C9-16 13-9 13 0 13 9 9 16 0 16-9 16-13 9-13 0-13-9-9-16 0-16Z',
+      detail: 'M-6 0H6M-6-3V3M6-3V3',
+    },
+  ],
+]);
+
+const shapeOf = (number: number): Shape => {
+  const digit = number % 10;
+  if (digit <= 2) return INCISOR;
+  if (digit === 3) return CANINE;
+  return number < 50 && digit <= 5 ? PREMOLAR : MOLAR;
 };
 
 const LONG_PRESS_MS = 500;
 
-const SURFACE_ORDER: Array<Exclude<ToothSurface, 'whole' | 'I'>> = ['B', 'D', 'L', 'M', 'O'];
-
 type Props = {
   number: number;
   state: ToothState;
-  /** Tanlangan tish surface→state map (markerli tish uchun). Yo'q bo'lsa whole=state. */
-  surfaceStates?: Partial<Record<ToothSurface, ToothState>>;
   selected: boolean;
   onClick: (e: MouseEvent<HTMLButtonElement>) => void;
   /** FT-01.3: uzun bosish (~500ms, planshet) — tishni ko'p tanlovga qo'shish/olish. */
   onLongPress?: () => void;
-  /** Detail panel uchun katta render (px). @default 36 */
-  size?: number;
-  /** Faqat ko'rsatuv — bosish/tanlash o'chiriladi. */
-  readOnly?: boolean;
   /** Davolash rejasida bosqichi bor tish (UI-D3 «Reja»). */
   planned?: boolean;
   /** Kreslo yoni rejimi: bosish zonasi `--tap-chair` (≥60px). */
@@ -84,12 +130,9 @@ type Props = {
 export function ToothCell({
   number,
   state,
-  surfaceStates,
   selected,
   onClick,
   onLongPress,
-  size = 36,
-  readOnly = false,
   planned = false,
   chair = false,
 }: Props) {
@@ -110,72 +153,18 @@ export function ToothCell({
     [],
   );
 
-  // Har yuza uchun fill: surfaceStates bo'lsa undan, aks holda butun tish = state.
-  const fillFor = (surf: Exclude<ToothSurface, 'whole'>): string => {
-    const s = surfaceStates?.[surf] ?? surfaceStates?.whole ?? state;
-    if (!s || s === 'healthy') return 'var(--surface)';
-    return statusFill(s);
-  };
-
-  const meta = STATUS[state];
-  const showX =
-    meta.mark === 'x' || (surfaceStates?.whole && STATUS[surfaceStates.whole].mark === 'x');
-  const showExtract =
-    meta.mark === 'extract' ||
-    (surfaceStates?.whole && STATUS[surfaceStates.whole].mark === 'extract');
-
-  const svg = (
-    <svg
-      viewBox="0 0 36 36"
-      width={size}
-      height={size}
-      role="presentation"
-      aria-hidden="true"
-      className={classes.svg}
-    >
-      {SURFACE_ORDER.map((surf) => (
-        <path
-          key={surf}
-          d={SURFACE_PATHS[surf]}
-          fill={fillFor(surf)}
-          stroke="var(--border-strong)"
-          strokeWidth={0.8}
-        />
-      ))}
-      {showX && (
-        <g stroke="var(--ink-3)" strokeWidth={2.4} strokeLinecap="round">
-          <line x1="6" y1="6" x2="30" y2="30" />
-          <line x1="30" y1="6" x2="6" y2="30" />
-        </g>
-      )}
-      {showExtract && (
-        <g>
-          <rect
-            x="3"
-            y="3"
-            width="30"
-            height="30"
-            fill="none"
-            stroke="var(--danger)"
-            strokeWidth={2.2}
-          />
-          <g stroke="var(--text-on-danger)" strokeWidth={2.6} strokeLinecap="round">
-            <line x1="9" y1="9" x2="27" y2="27" />
-            <line x1="27" y1="9" x2="9" y2="27" />
-          </g>
-        </g>
-      )}
-    </svg>
+  const shape = shapeOf(number);
+  const chewing = CHEWING.get(shape);
+  const lower = [3, 4, 7, 8].includes(Math.floor(number / 10));
+  const caption = state !== 'healthy' ? stateLabel : planned ? t('odontogram.planned') : '';
+  const flip = lower ? 'translate(0 92) scale(1 -1)' : undefined;
+  const side = (
+    <g transform={flip}>
+      <path className={classes.root} d={shape.root} />
+      <path className={classes.crown} d={shape.crown} />
+      <path className={classes.detail} d={shape.detail} />
+    </g>
   );
-
-  if (readOnly) {
-    return (
-      <div className={classes.cellStatic} role="img" aria-label={`${number} — ${stateLabel}`}>
-        {svg}
-        <span className={classes.fdi}>{number}</span>
-      </div>
-    );
-  }
 
   return (
     <UnstyledButton
@@ -212,13 +201,37 @@ export function ToothCell({
       aria-label={`${number} — ${stateLabel}`}
       aria-pressed={selected}
       data-selected={selected || undefined}
-      data-planned={planned || undefined}
+      data-tone={toothTone(state, planned)}
+      data-lower={lower || undefined}
+      style={{ flexGrow: shape.width / 30 }}
       data-chair={chair || undefined}
     >
-      {svg}
-      <span className={classes.fdi} data-selected={selected || undefined}>
-        {number}
+      <span className={classes.fdi}>{number}</span>
+      <span className={classes.caption} title={caption || undefined}>
+        {caption}
       </span>
+      <svg className={classes.outer} viewBox={`0 0 ${shape.width} 92`} aria-hidden="true">
+        {side}
+      </svg>
+      <svg
+        className={classes.chewing}
+        viewBox={`${-shape.width / 2} -21 ${shape.width} 42`}
+        aria-hidden="true"
+      >
+        {chewing && (
+          <>
+            <path className={classes.crown} d={chewing.outline} />
+            {state !== 'missing' && <path className={classes.detail} d={chewing.detail} />}
+          </>
+        )}
+      </svg>
+      <svg
+        className={classes.inner}
+        viewBox={`0 ${lower ? -2 : 50} ${shape.width} 44`}
+        aria-hidden="true"
+      >
+        {side}
+      </svg>
     </UnstyledButton>
   );
 }

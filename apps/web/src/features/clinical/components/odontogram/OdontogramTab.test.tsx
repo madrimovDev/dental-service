@@ -128,7 +128,7 @@ describe('OdontogramTab', () => {
       states: [{ toothNumber: 16, surface: 'whole', state: 'caries' }],
     };
     renderApp(<OdontogramTab patientId="p1" />);
-    fireEvent.click(screen.getByRole('switch', { name: /Sut tishlar|Молочные/i }));
+    fireEvent.click(screen.getByRole('radio', { name: /Sut tishlar|Молочные/i }));
     expect(saveSnapshot()).toBeEnabled();
     fireEvent.click(saveSnapshot());
     const arg = mutate.mock.calls[0]?.[0];
@@ -219,7 +219,7 @@ describe('OdontogramTab', () => {
 
   it('UI-D3: kreslo yoni rejimi localStorage’da saqlanadi va bosish zonasini kattalashtiradi', () => {
     renderApp(<OdontogramTab patientId="p1" />);
-    fireEvent.click(screen.getByRole('switch', { name: /Kreslo yoni rejimi/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Kreslo rejimi' }));
     expect(window.localStorage.getItem('dental.odontogram.chairMode')).toBe('1');
     expect(document.querySelector('[data-chair]')).toBeTruthy();
   });

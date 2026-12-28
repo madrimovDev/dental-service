@@ -62,9 +62,7 @@ export function StageRow({
         {vm.toothNumbers.length > 0 ? <Mono>{vm.toothNumbers.join(', ')}</Mono> : '—'}
       </div>
 
-      <div className={classes.cellCost}>
-        <Mono>{vm.costText}</Mono>
-      </div>
+      <div className={classes.cellCost}>{canEdit && <Mono>{vm.costText}</Mono>}</div>
 
       <div className={classes.cellActions}>
         {canEdit && (

@@ -310,7 +310,7 @@ export function PlanCard({
               <span className={classes.colNum}>#</span>
               <span>{t('treatment_plan.stages')}</span>
               <span className={classes.colTeeth}>{t('treatment_plan.tooth_numbers_short')}</span>
-              <span className={classes.colCost}>{t('treatment_plan.cost')}</span>
+              <span className={classes.colCost}>{canEdit && t('treatment_plan.cost')}</span>
               <span className={classes.colStatus}>{t('treatment_plan.status')}</span>
             </div>
             <div className={classes.stageList}>
@@ -332,16 +332,20 @@ export function PlanCard({
 
       {/* ===== O'ng: moliyaviy xulosa ===== */}
       <aside className={classes.summaryCard}>
-        <div className={classes.summaryTitle}>{t('treatment_plan.estimate')}</div>
-
-        <div className={classes.summaryRow}>
-          <span className={classes.summaryLabel}>{t('treatment_plan.total_cost')}</span>
-          <Mono>
-            <span className={classes.summaryValue}>
-              {vm.totalCostText} {t('common.currency')}
-            </span>
-          </Mono>
+        <div className={classes.summaryTitle}>
+          {t(canEdit ? 'treatment_plan.estimate' : 'treatment_plan.progress')}
         </div>
+
+        {canEdit && (
+          <div className={classes.summaryRow}>
+            <span className={classes.summaryLabel}>{t('treatment_plan.total_cost')}</span>
+            <Mono>
+              <span className={classes.summaryValue}>
+                {vm.totalCostText} {t('common.currency')}
+              </span>
+            </Mono>
+          </div>
+        )}
 
         <div>
           <div className={classes.progressTrack}>
@@ -356,17 +360,19 @@ export function PlanCard({
         </div>
 
         {/* FT-01.5 (spec §3): smeta/taqdimot — modal emas, shu panelning o'zida. */}
-        <Button
-          size="sm"
-          h={44}
-          variant="light"
-          leftSection={<IconReceipt2 size={16} />}
-          aria-expanded={estimateOpened}
-          onClick={estimate.toggle}
-        >
-          {t(estimateOpened ? 'treatment_plan.estimate_hide' : 'treatment_plan.estimate_open')}
-        </Button>
-        {estimateOpened && <EstimatePanel planId={plan.id} />}
+        {canEdit && (
+          <Button
+            size="sm"
+            h={44}
+            variant="light"
+            leftSection={<IconReceipt2 size={16} />}
+            aria-expanded={estimateOpened}
+            onClick={estimate.toggle}
+          >
+            {t(estimateOpened ? 'treatment_plan.estimate_hide' : 'treatment_plan.estimate_open')}
+          </Button>
+        )}
+        {canEdit && estimateOpened && <EstimatePanel planId={plan.id} />}
       </aside>
 
       <Modal opened={consentOpened} onClose={closeConsent} title={t(consentActionKey)}>
