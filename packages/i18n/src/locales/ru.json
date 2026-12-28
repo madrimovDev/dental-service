@@ -1264,7 +1264,7 @@
     "resized": "{{name}} — окончание изменено на {{time}}",
     "move_failed": "Не удалось перенести — запись возвращена на место",
     "move_action": "Перенести",
-    "move_time": "Новое время (этот день)",
+    "move_time": "Новое время",
     "move_doctor": "Врач",
     "move_apply": "Перенести",
     "slot_busy": "Это время только что заняли — выберите другое",
@@ -1288,7 +1288,10 @@
     },
     "minuteShort": "мин",
     "serviceShort": "услуг",
-    "day_total": "Всего за день"
+    "day_total": "Всего за день",
+    "move_title": "Перенос записи",
+    "move_current": "Текущее время",
+    "tomorrow": "Завтра"
   },
   "schedule": {
     "title": "График работы",
@@ -1885,7 +1888,15 @@
     "zoom_compact": "Мелко",
     "zoom_normal": "Обычно",
     "zoom_comfortable": "Крупно",
-    "rail_open": "Панель"
+    "rail_open": "Панель",
+    "cancel_title": "Отмена записи",
+    "cancelled_title": "Запись отменена",
+    "rebook": "Записать на другое время",
+    "cancel_reason": {
+      "patient": "Пациент отменил",
+      "doctor": "Врач не сможет",
+      "mistake": "Записано по ошибке"
+    }
   },
   "booking": {
     "title": "Новая запись",

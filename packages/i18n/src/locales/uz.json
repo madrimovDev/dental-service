@@ -1264,7 +1264,7 @@
     "resized": "{{name}} — tugash {{time}} ga o'zgartirildi",
     "move_failed": "Ko'chirib bo'lmadi — yozilish joyiga qaytarildi",
     "move_action": "Ko'chirish",
-    "move_time": "Yangi vaqt (shu kun)",
+    "move_time": "Yangi vaqt",
     "move_doctor": "Shifokor",
     "move_apply": "Ko'chirish",
     "slot_busy": "Bu vaqt hozirgina band qilindi — boshqa vaqtni tanlang",
@@ -1288,7 +1288,10 @@
     },
     "minuteShort": "daq",
     "serviceShort": "xizmat",
-    "day_total": "Kun jami"
+    "day_total": "Kun jami",
+    "move_title": "Vaqtini ko'chirish",
+    "move_current": "Hozirgi vaqti",
+    "tomorrow": "Ertaga"
   },
   "schedule": {
     "title": "Ish jadvali",
@@ -1885,7 +1888,15 @@
     "zoom_compact": "Kichik",
     "zoom_normal": "Oddiy",
     "zoom_comfortable": "Katta",
-    "rail_open": "Panel"
+    "rail_open": "Panel",
+    "cancel_title": "Yozilishni bekor qilish",
+    "cancelled_title": "Yozilish bekor qilindi",
+    "rebook": "Boshqa vaqtga yozish",
+    "cancel_reason": {
+      "patient": "Bemor bekor qildi",
+      "doctor": "Shifokor kelolmaydi",
+      "mistake": "Xato yozilgan"
+    }
   },
   "booking": {
     "title": "Yangi yozilish",

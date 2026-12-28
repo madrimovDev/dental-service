@@ -1,4 +1,3 @@
-import { ApiError } from '@dental/api-client';
 import { Button, IconButton, StateView, StatusPill, Tabs, UndoToast } from '@dental/ui';
 import { Drawer, Group, Select, UnstyledButton } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
@@ -22,6 +21,7 @@ import {
 } from '../appointments.api';
 import {
   addDaysToDateKey,
+  appointmentErrorKey,
   CALENDAR_ZOOMS,
   type CalendarZoom,
   gridFromWorkHours,
@@ -41,6 +41,7 @@ import { AppointmentPanel } from './AppointmentPanel';
 import { CalendarGrid } from './CalendarGrid';
 import { DayStatsCard } from './DayStatsCard';
 import { FreeSlotsCard } from './FreeSlotsCard';
+import { MoveDialog } from './MoveDialog';
 import { StatusLegend } from './StatusLegend';
 import { WaitlistCard } from './WaitlistCard';
 import { WeekGrid } from './WeekGrid';
@@ -75,6 +76,7 @@ export function CalendarScreen() {
   /** FT-05.1: bo'sh katak / bo'sh slot → yangi yozilish (doktor, filial, sana, vaqt oldindan). */
   const canCreate = hasPermission('appointment.create');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<{ kind: 'move'; appointment: Appointment } | null>(null);
   /** FT-05.4: zoom 3 daraja (slot balandligi), `localStorage`da. */
   const [zoom, setZoom] = useState<CalendarZoom>(() =>
     readStoredZoom(typeof window === 'undefined' ? undefined : window.localStorage),
@@ -352,14 +354,8 @@ export function CalendarScreen() {
 
   /** 409 va boshqa xatolar → aniq xabar (joyiga qaytadi). */
   const moveErrorMessage = (err: unknown): string => {
-    if (err instanceof ApiError) {
-      if (err.code === 'conflict.doctor_busy') return t('appointments.conflict');
-      if (err.code === 'conflict.patient_busy') return t('appointments.patient_conflict');
-      if (err.code === 'conflict.slot_busy') return t('appointments.slot_busy');
-      if (err.code === 'schedule.outside_working_hours')
-        return t('appointments.outside_working_hours');
-    }
-    return t('appointments.move_failed');
+    const key = appointmentErrorKey(err);
+    return t(key === 'common.error' ? 'appointments.move_failed' : key);
   };
 
   /**
@@ -478,10 +474,9 @@ export function CalendarScreen() {
           onNoShow={() => markNoShow(selected)}
           onCancel={() => markCancelled(selected)}
           onClose={closeDetail}
-          doctors={doctors ?? []}
-          onMove={(doctorId, hhmm) => {
-            const [h, m] = hhmm.split(':').map(Number);
-            moveAppointment(selected, doctorId, (h ?? 0) * 60 + (m ?? 0));
+          onMove={() => {
+            flushPending();
+            setDialog({ kind: 'move', appointment: selected });
           }}
         />
       )}
@@ -711,6 +706,14 @@ export function CalendarScreen() {
         >
           {rail}
         </Drawer>
+      )}
+
+      {dialog?.kind === 'move' && (
+        <MoveDialog
+          appointment={dialog.appointment}
+          patientName={patientName(dialog.appointment.patientId)}
+          onClose={() => setDialog(null)}
+        />
       )}
 
       {pending != null && (
