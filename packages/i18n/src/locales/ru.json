@@ -1251,6 +1251,8 @@
     "work_hours_not_configured": "Рабочие часы филиала не настроены — Настройки → Филиалы",
     "outside_working_hours": "Это время вне рабочего графика доктора",
     "doctor_not_in_branch": "Этот врач не работает в выбранном филиале",
+    "doctor_on_time_off": "Доктор в этот день в отпуске",
+    "in_past": "Нельзя записать на прошедшее время",
     "services": "Услуги",
     "notes": "Заметка",
     "conflict": "Врач занят в это время",
@@ -1262,7 +1264,7 @@
     "resized": "{{name}} — окончание изменено на {{time}}",
     "move_failed": "Не удалось перенести — запись возвращена на место",
     "move_action": "Перенести",
-    "move_time": "Новое время (этот день)",
+    "move_time": "Новое время",
     "move_doctor": "Врач",
     "move_apply": "Перенести",
     "slot_busy": "Это время только что заняли — выберите другое",
@@ -1286,7 +1288,11 @@
     },
     "minuteShort": "мин",
     "serviceShort": "услуг",
-    "day_total": "Всего за день"
+    "day_total": "Всего за день",
+    "move_title": "Перенос записи",
+    "move_current": "Текущее время",
+    "tomorrow": "Завтра",
+    "create_patient": "Записать пациента"
   },
   "schedule": {
     "title": "График работы",
@@ -1328,7 +1334,8 @@
       "sick": "Больничный",
       "personal": "Личное",
       "other": "Другое"
-    }
+    },
+    "active_appointments": "Активные записи в этот период: {{count}}"
   },
   "queue": {
     "title": "Очередь на сегодня",
@@ -1867,7 +1874,6 @@
     "undo": "Вернуть",
     "seconds": "с",
     "marked_no_show": "{{name}} — не пришёл",
-    "marked_cancelled": "{{name}} — запись отменена",
     "history": "История статусов",
     "history_booked": "Записан — {{date}}",
     "history_confirmed": "Подтверждена",
@@ -1883,12 +1889,18 @@
     "zoom_compact": "Мелко",
     "zoom_normal": "Обычно",
     "zoom_comfortable": "Крупно",
-    "rail_open": "Панель"
+    "cancel_title": "Отмена записи",
+    "cancelled_title": "Запись отменена",
+    "rebook": "Записать на другое время",
+    "cancel_reason": {
+      "patient": "Пациент отменил",
+      "doctor": "Врач не сможет",
+      "mistake": "Записано по ошибке"
+    },
+    "allergy": "Аллергия"
   },
   "booking": {
     "title": "Новая запись",
-    "subtitle": "На одном экране: пациент → услуга → врач → время. Переходить между шагами не нужно.",
-    "back": "Назад к календарю",
     "patient_h": "Пациент",
     "service_h": "Услуга",
     "doctor_h": "Врач",
@@ -1917,7 +1929,8 @@
     "submit": "Записать",
     "cancel": "Отмена",
     "minutes_short": "мин",
-    "flagged": "Не приходил(а) раз: {{count}}"
+    "flagged": "Не приходил(а) раз: {{count}}",
+    "done_title": "Запись создана"
   },
   "queueBoard": {
     "col_waiting": "Ожидают",

@@ -1,12 +1,12 @@
-import { ApiError } from '@dental/api-client';
 import { Button, IconButton, StateView, StatusPill, Tabs, UndoToast } from '@dental/ui';
-import { Drawer, Group, Select, UnstyledButton } from '@mantine/core';
+import { Group, Select, UnstyledButton } from '@mantine/core';
+import { DatePicker } from '@mantine/dates';
 import { useMediaQuery } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { fullDayRangeToInstants } from '@/features/schedule/schedule.mappers';
 import { formatDayMonth, formatWeekday } from '@/lib/format';
 import { useAuthStore } from '@/stores/auth-store.ts';
@@ -14,7 +14,6 @@ import {
   useAppointments,
   useBranchAvailability,
   useBranches,
-  useCancelAppointment,
   useDoctors,
   useMoveAppointment,
   useServices,
@@ -22,6 +21,7 @@ import {
 } from '../appointments.api';
 import {
   addDaysToDateKey,
+  appointmentErrorKey,
   CALENDAR_ZOOMS,
   type CalendarZoom,
   gridFromWorkHours,
@@ -39,10 +39,9 @@ import {
 import type { Appointment, AppointmentStatus, CalendarEvent } from '../appointments.types';
 import { AppointmentPanel } from './AppointmentPanel';
 import { CalendarGrid } from './CalendarGrid';
-import { DayStatsCard } from './DayStatsCard';
-import { FreeSlotsCard } from './FreeSlotsCard';
+import { CancelDialog } from './CancelDialog';
+import { MoveDialog } from './MoveDialog';
 import { StatusLegend } from './StatusLegend';
-import { WaitlistCard } from './WaitlistCard';
 import { WeekGrid } from './WeekGrid';
 
 /**
@@ -68,13 +67,24 @@ export function CalendarScreen() {
   const { t, i18n } = useTranslation();
   const { hasPermission, activeBranchId } = useAuthStore();
   const [view, setView] = useState<'day' | 'week'>('day');
-  const [branchId, setBranchId] = useState<string | null>(activeBranchId);
-  const [date, setDate] = useState(() => new Date());
+  const [params] = useSearchParams();
+  const [branchId, setBranchId] = useState<string | null>(
+    () => params.get('branchId') ?? activeBranchId,
+  );
+  const [date, setDate] = useState(() => {
+    const d = new Date(`${params.get('date')}T12:00:00+05:00`);
+    return Number.isNaN(d.getTime()) ? new Date() : d;
+  });
+  const [month, setMonth] = useState(date);
+  useEffect(() => setMonth(date), [date]);
   const navigate = useNavigate();
-  const open = () => navigate('/appointments/new');
   /** FT-05.1: bo'sh katak / bo'sh slot → yangi yozilish (doktor, filial, sana, vaqt oldindan). */
   const canCreate = hasPermission('appointment.create');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<{
+    kind: 'move' | 'cancel';
+    appointment: Appointment;
+  } | null>(null);
   /** FT-05.4: zoom 3 daraja (slot balandligi), `localStorage`da. */
   const [zoom, setZoom] = useState<CalendarZoom>(() =>
     readStoredZoom(typeof window === 'undefined' ? undefined : window.localStorage),
@@ -87,9 +97,7 @@ export function CalendarScreen() {
       // saqlash imkoni yo'q (private rejim) — daraja faqat shu sessiyada
     }
   };
-  /** FT-05.4: planshet (<1024px) — o'ng panel drawer'ga, doktor ustunlari gorizontal scroll. */
   const isTablet = useMediaQuery('(max-width: 1023px)') ?? false;
-  const [railOpen, setRailOpen] = useState(false);
   const [pending, setPending] = useState<PendingAction | null>(null);
   const pendingRef = useRef<PendingAction | null>(null);
   /** Kutilayotgan (UndoToast) yoki yuborilgan, hali refetch bo'lmagan holatlar — optimistik ko'rinish. */
@@ -133,7 +141,6 @@ export function CalendarScreen() {
   const { data: doctors } = useDoctors(branchId ?? undefined);
   const { data: servicesData } = useServices({ enabled: hasPermission('service.view') });
   const { data: branchesData } = useBranches();
-  const cancelMut = useCancelAppointment();
   const statusMut = useUpdateAppointmentStatus();
   const moveMut = useMoveAppointment();
   const canViewSchedule = hasPermission('schedule.view');
@@ -170,8 +177,6 @@ export function CalendarScreen() {
     [date, i18n.language],
   );
 
-  // Rail kartalari `Appointment[]` kutadi (DS4-2 DayStatsCard/WaitlistCard) —
-  // `useAppointments` allaqachon `Appointment[]` qaytaradi.
   const apptList = useMemo<Appointment[]>(
     () =>
       (appts ?? []).map((a) => {
@@ -277,15 +282,8 @@ export function CalendarScreen() {
     });
   };
 
-  const openDetail = (event: CalendarEvent) => {
-    setSelectedId(event.appointment.id);
-    if (isTablet) setRailOpen(true);
-  };
+  const openDetail = (event: CalendarEvent) => setSelectedId(event.appointment.id);
   const closeDetail = () => setSelectedId(null);
-  const closeRail = () => {
-    setRailOpen(false);
-    setSelectedId(null);
-  };
 
   const selected = selectedId == null ? null : (apptList.find((a) => a.id === selectedId) ?? null);
 
@@ -317,18 +315,14 @@ export function CalendarScreen() {
   // Sahifadan chiqilsa kutilayotgan amal yo'qolmaydi — bajariladi (UndoToast unmount'da commit qilmaydi).
   useEffect(() => () => flushPending(), [flushPending]);
 
-  const startUndoable = (
-    appt: Appointment,
-    status: 'no_show' | 'cancelled',
-    commit: () => void,
-  ) => {
+  const startUndoable = (appt: Appointment, status: 'no_show', commit: () => void) => {
     flushPending(); // oldingi kutilayotgan amal bo'lsa — avval uni yakunla
     setOverrides((prev) => ({ ...prev, [appt.id]: status }));
     const action: PendingAction = {
       key: `${appt.id}:${status}`,
       id: appt.id,
       status,
-      label: t(status === 'no_show' ? 'calendar.marked_no_show' : 'calendar.marked_cancelled', {
+      label: t('calendar.marked_no_show', {
         name: patientName(appt.patientId),
       }),
       commit,
@@ -345,21 +339,9 @@ export function CalendarScreen() {
       ),
     );
 
-  const markCancelled = (appt: Appointment) =>
-    startUndoable(appt, 'cancelled', () =>
-      cancelMut.mutate({ id: appt.id }, { onError: () => clearOverride(appt.id) }),
-    );
-
-  /** 409 va boshqa xatolar → aniq xabar (joyiga qaytadi). */
   const moveErrorMessage = (err: unknown): string => {
-    if (err instanceof ApiError) {
-      if (err.code === 'conflict.doctor_busy') return t('appointments.conflict');
-      if (err.code === 'conflict.patient_busy') return t('appointments.patient_conflict');
-      if (err.code === 'conflict.slot_busy') return t('appointments.slot_busy');
-      if (err.code === 'schedule.outside_working_hours')
-        return t('appointments.outside_working_hours');
-    }
-    return t('appointments.move_failed');
+    const key = appointmentErrorKey(err);
+    return t(key === 'common.error' ? 'appointments.move_failed' : key);
   };
 
   /**
@@ -463,57 +445,19 @@ export function CalendarScreen() {
   const changeStatus = (appt: Appointment, to: AppointmentStatus) =>
     statusMut.mutate({ id: appt.id, status: to });
 
-  const rail = (
-    <div data-testid="calendar-rail" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {selected != null && (
-        <AppointmentPanel
-          appointment={selected}
-          patientName={patientName(selected.patientId)}
-          doctorName={doctorNameMap.get(selected.doctorId) ?? '—'}
-          serviceNames={(selected.serviceIds ?? []).map((id) => serviceNameMap.get(id) ?? id)}
-          canEdit={hasPermission('appointment.edit')}
-          canCancel={hasPermission('appointment.cancel')}
-          canOpenPatient={hasPermission('patient.view')}
-          onStatus={(to) => changeStatus(selected, to)}
-          onNoShow={() => markNoShow(selected)}
-          onCancel={() => markCancelled(selected)}
-          onClose={closeDetail}
-          doctors={doctors ?? []}
-          onMove={(doctorId, hhmm) => {
-            const [h, m] = hhmm.split(':').map(Number);
-            moveAppointment(selected, doctorId, (h ?? 0) * 60 + (m ?? 0));
-          }}
-        />
-      )}
-      <DayStatsCard
-        appts={apptList}
-        isToday={isToday(pivotKey)}
-        dayLabel={formatDayMonth(date, i18n.language)}
-      />
-      {/* DS12: jonli "Bo'sh slot" kartasi — faqat `schedule.view` ruxsati
-          bo'lganda render (cheklangan rollarda 403 oldini olish, CLI-153). */}
-      {hasPermission('schedule.view') && (
-        <FreeSlotsCard
-          branchId={branchId}
-          date={pivotKey}
-          enabled
-          onPick={
-            canCreate
-              ? ({ doctorId, startMinute }) => openNew({ doctorId, dateKey: pivotKey, startMinute })
-              : undefined
-          }
-        />
-      )}
-      <WaitlistCard appts={apptList} />
-    </div>
-  );
-
   return (
     <div>
       <Group justify="flex-end" gap="xs" mb="md">
         {canCreate && (
-          <Button variant="primary" onClick={open}>
-            {t('appointments.create')}
+          <Button
+            variant="primary"
+            onClick={() =>
+              navigate(
+                `/appointments/new?${new URLSearchParams({ date: pivotKey, ...(branchId ? { branchId } : {}) })}`,
+              )
+            }
+          >
+            {t('appointments.create_patient')}
           </Button>
         )}
       </Group>
@@ -606,11 +550,6 @@ export function CalendarScreen() {
               </UnstyledButton>
             ))}
           </div>
-          {isTablet && (
-            <Button variant="default" onClick={() => setRailOpen(true)}>
-              {t('calendar.rail_open')}
-            </Button>
-          )}
           <Tabs
             value={view}
             onChange={(v) => setView(v as 'day' | 'week')}
@@ -636,15 +575,23 @@ export function CalendarScreen() {
         <StatusLegend />
       </div>
 
-      {/* Body: kalendar (left) + 296px rail (right) */}
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: isTablet ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 296px',
+          gridTemplateColumns: isTablet ? 'minmax(0, 1fr)' : 'auto minmax(0, 1fr)',
+          alignItems: 'start',
           gap: 16,
           marginTop: 16,
         }}
       >
+        {!isTablet && (
+          <DatePicker
+            value={date}
+            date={month}
+            onDateChange={setMonth}
+            onChange={(d) => d && setDate(d)}
+          />
+        )}
         <div style={{ minWidth: 0 }}>
           {apptsLoading ? (
             <StateView status="loading" skeleton="cards" />
@@ -697,20 +644,55 @@ export function CalendarScreen() {
             />
           )}
         </div>
-
-        {isTablet ? null : rail}
       </div>
 
-      {isTablet && (
-        <Drawer
-          opened={railOpen}
-          onClose={closeRail}
-          position="right"
-          size={340}
-          title={t('calendar.panel_title')}
-        >
-          {rail}
-        </Drawer>
+      {selected != null && dialog == null && (
+        <AppointmentPanel
+          appointment={selected}
+          patientName={patientName(selected.patientId)}
+          doctorName={doctorNameMap.get(selected.doctorId) ?? '—'}
+          serviceNames={(selected.serviceIds ?? []).flatMap((id) => serviceNameMap.get(id) ?? [])}
+          canEdit={hasPermission('appointment.edit')}
+          canCancel={hasPermission('appointment.cancel')}
+          canOpenPatient={hasPermission('patient.view')}
+          onStatus={(to) => changeStatus(selected, to)}
+          onNoShow={() => {
+            markNoShow(selected);
+            closeDetail();
+          }}
+          onCancel={() => {
+            flushPending();
+            setDialog({ kind: 'cancel', appointment: selected });
+          }}
+          onClose={closeDetail}
+          onMove={() => {
+            flushPending();
+            setDialog({ kind: 'move', appointment: selected });
+          }}
+        />
+      )}
+
+      {dialog?.kind === 'move' && (
+        <MoveDialog
+          appointment={dialog.appointment}
+          patientName={patientName(dialog.appointment.patientId)}
+          onClose={() => setDialog(null)}
+          onSuccess={closeDetail}
+        />
+      )}
+
+      {dialog?.kind === 'cancel' && (
+        <CancelDialog
+          appointment={dialog.appointment}
+          patientName={patientName(dialog.appointment.patientId)}
+          onClose={() => setDialog(null)}
+          onSuccess={closeDetail}
+          onRebook={() =>
+            navigate(
+              `/appointments/new?date=${pivotKey}&patientId=${dialog.appointment.patientId}&doctorId=${dialog.appointment.doctorId}&branchId=${dialog.appointment.branchId}`,
+            )
+          }
+        />
       )}
 
       {pending != null && (

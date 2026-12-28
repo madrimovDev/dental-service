@@ -83,6 +83,7 @@ export function useAvailability(params: {
   branchId?: string | null;
   date?: string | null;
   slotMinutes: number;
+  excludeAppointmentId?: string;
 }) {
   const enabled = !!params.doctorId && !!params.branchId && !!params.date && params.slotMinutes > 0;
   return useQuery({
@@ -91,6 +92,7 @@ export function useAvailability(params: {
       branchId: params.branchId ?? '',
       date: params.date ?? '',
       slotMinutes: params.slotMinutes,
+      excludeAppointmentId: params.excludeAppointmentId,
     }),
     enabled,
     queryFn: () =>
@@ -99,6 +101,7 @@ export function useAvailability(params: {
         branchId: params.branchId as string,
         date: params.date as string,
         slotMinutes: params.slotMinutes,
+        excludeAppointmentId: params.excludeAppointmentId,
       }).then((r) => r.data),
   });
 }

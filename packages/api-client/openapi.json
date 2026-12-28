@@ -19599,6 +19599,15 @@
             "required": false,
             "name": "slotMinutes",
             "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "excludeAppointmentId",
+            "in": "query"
           }
         ],
         "responses": {

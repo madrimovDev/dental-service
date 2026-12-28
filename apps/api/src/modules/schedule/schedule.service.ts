@@ -209,7 +209,7 @@ export const createScheduleService = (deps: { audit: AuditLogger }) => {
 
     const [workHours, appts, timeOffs] = await Promise.all([
       repo.getBranchWorkHours(c, query.branchId),
-      repo.listDoctorAppointments(c, query.doctorId, dayStart, dayEnd),
+      repo.listDoctorAppointments(c, query.doctorId, dayStart, dayEnd, query.excludeAppointmentId),
       repo.listOverlappingTimeOff(c, query.doctorId, query.branchId, dayStart, dayEnd),
     ]);
 
