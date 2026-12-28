@@ -1334,7 +1334,8 @@
       "sick": "Kasallik",
       "personal": "Shaxsiy",
       "other": "Boshqa"
-    }
+    },
+    "active_appointments": "Bu davrda faol yozilishlar: {{count}}"
   },
   "queue": {
     "title": "Bugungi navbat",

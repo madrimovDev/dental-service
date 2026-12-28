@@ -1,5 +1,5 @@
 import { Button, StateView } from '@dental/ui';
-import { ActionIcon, Card, Group, Modal, Stack, Text } from '@mantine/core';
+import { ActionIcon, Card, Group, Stack, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { Trash2 } from 'lucide-react';
 import type { CSSProperties } from 'react';
@@ -38,9 +38,11 @@ function inclusiveEndLabel(iso: string): string {
 export function TimeOffList({
   doctorId,
   branchId,
+  onDoctorChange,
 }: {
   doctorId: string | null;
   branchId: string | null;
+  onDoctorChange?: (doctorId: string) => void;
 }) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
@@ -106,9 +108,16 @@ export function TimeOffList({
           ))}
         </Stack>
       )}
-      <Modal opened={opened} onClose={close} title={t('time_off.add')} size="md">
-        <TimeOffForm doctorId={doctorId} branchId={branchId} onDone={close} />
-      </Modal>
+      {opened && (
+        <TimeOffForm
+          doctorId={doctorId}
+          branchId={branchId}
+          onDone={(saved) => {
+            close();
+            if (saved) onDoctorChange?.(saved);
+          }}
+        />
+      )}
     </Stack>
   );
 }
