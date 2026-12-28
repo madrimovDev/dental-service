@@ -1911,10 +1911,14 @@
                     "severity"
                   ]
                 }
+              },
+              "telegramLinked": {
+                "type": "boolean"
               }
             },
             "required": [
-              "allergies"
+              "allergies",
+              "telegramLinked"
             ]
           }
         ]

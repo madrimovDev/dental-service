@@ -20,6 +20,7 @@ import {
   removePatientEmergencyContact,
   removePatientRelative,
   setPatientPhoto,
+  unlinkPatientTelegram,
   updateMedicalRecord,
   updatePatient,
   waiveNoShowStrike,
@@ -149,6 +150,14 @@ export function useArchivePatient() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => archivePatient(id).then((r) => r.data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: patientKeys.all }),
+  });
+}
+
+export function useUnlinkPatientTelegram(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unlinkPatientTelegram(id).then((r) => r.data),
     onSuccess: () => qc.invalidateQueries({ queryKey: patientKeys.all }),
   });
 }

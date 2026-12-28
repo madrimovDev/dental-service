@@ -1,4 +1,5 @@
 import type {
+  Appointment,
   Patient,
   PatientDetailDto,
   PatientListItem as PatientListItemDto,
@@ -37,6 +38,20 @@ export function formatVisitDay(iso: string, lang: string, t: TFn, now = new Date
 export function formatVisitTime(iso: string, lang: string, t: TFn): string {
   const time = new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   return `${formatVisitDay(iso, lang, t)}, ${time}`;
+}
+
+export function pickNextAppointment(items: Appointment[], now = Date.now()): Appointment | null {
+  return (
+    items
+      .filter(
+        (a) =>
+          new Date(a.startTime).getTime() >= now &&
+          a.status !== 'cancelled' &&
+          a.status !== 'no_show' &&
+          a.status !== 'completed',
+      )
+      .sort((a, b) => a.startTime.localeCompare(b.startTime))[0] ?? null
+  );
 }
 
 function genderLabel(g: Patient['gender'], t: TFn): string {
@@ -82,6 +97,7 @@ export function toPatientDetail(p: PatientDetailDto, t: TFn): PatientDetail {
       p.defaultDiscountPercent != null ? Number(p.defaultDiscountPercent) : null,
     archived: p.archivedAt != null,
     allergies: p.allergies,
+    telegramLinked: p.telegramLinked,
     photoUrl: p.photoUrl ?? null,
   };
 }

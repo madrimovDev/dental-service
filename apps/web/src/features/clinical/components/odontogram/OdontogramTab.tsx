@@ -19,6 +19,7 @@ import { notifications } from '@mantine/notifications';
 import { IconArrowBack, IconHistory } from '@tabler/icons-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ForbiddenState, isForbiddenError } from '@/components/ForbiddenState';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import {
   useAddPlanStages,
@@ -216,6 +217,8 @@ export function OdontogramTab({ patientId }: Props) {
     setView(v);
     if (v !== 'history') setViewingId(null);
   };
+
+  if (isForbiddenError(chartQuery.error)) return <ForbiddenState error={chartQuery.error} />;
 
   const editing = canEdit && view === 'current' && !isReadOnly;
 

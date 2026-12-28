@@ -596,6 +596,7 @@ export {
   removePatientEmergencyContact,
   removePatientRelative,
   setPatientPhoto,
+  unlinkPatientTelegram,
   updateMedicalRecord,
   updatePatient,
 } from './generated/patients/patients.ts';

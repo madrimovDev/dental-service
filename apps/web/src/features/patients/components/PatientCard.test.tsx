@@ -1,11 +1,11 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../../test-utils';
 import { PatientCard } from './PatientCard';
 
-const { medicalHolder, permsHolder } = vi.hoisted(() => ({
-  medicalHolder: { current: null as unknown },
+const { allergiesHolder, permsHolder } = vi.hoisted(() => ({
+  allergiesHolder: { current: [] as unknown[] },
   permsHolder: { current: [] as string[] },
 }));
 
@@ -26,11 +26,14 @@ vi.mock('../patients.api', () => ({
       source: null,
       insurance: null,
       archived: false,
+      allergies: allergiesHolder.current,
+      telegramLinked: false,
     },
   }),
-  useMedicalRecord: () => ({ data: medicalHolder.current }),
+  useMedicalRecord: () => ({ data: null }),
   usePatientBalance: () => ({ data: { balance: 0, planDebt: 0, nonPlanBalance: 0 } }),
   useUpdateMedicalRecord: () => ({ mutate: vi.fn() }),
+  useUnlinkPatientTelegram: () => ({ mutate: vi.fn(), isPending: false }),
   usePatientRaw: () => ({ data: null }),
   useUpdatePatient: () => ({ mutate: vi.fn(), isPending: false }),
 }));
@@ -46,10 +49,10 @@ vi.mock('@/stores/auth-store.ts', () => ({
 describe('PatientCard', () => {
   beforeEach(() => {
     permsHolder.current = [];
+    allergiesHolder.current = [];
   });
 
-  it("FT-06.2: «Rasm qo'yish» faqat patient.edit + patient_image.upload bilan", () => {
-    medicalHolder.current = null;
+  it('FT-06.2: «Bemor rasmi» faqat patient.edit + patient_image.upload bilan', () => {
     const view = () =>
       renderApp(
         <Routes>
@@ -59,15 +62,17 @@ describe('PatientCard', () => {
       );
     permsHolder.current = ['patient.edit'];
     const first = view();
-    expect(screen.queryByRole('button', { name: /Rasm qo'yish/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Yana' }));
+    expect(screen.queryByRole('menuitem', { name: /Bemor rasmi/ })).not.toBeInTheDocument();
     first.unmount();
     permsHolder.current = ['patient.edit', 'patient_image.upload'];
     view();
-    expect(screen.getByRole('button', { name: /Rasm qo'yish/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Yana' }));
+    expect(screen.getByRole('menuitem', { name: /Bemor rasmi/ })).toBeInTheDocument();
   });
 
-  it("bemor ismi + tablarni ko'rsatadi", () => {
-    medicalHolder.current = null;
+  it("bemor ismi + bo'limlarni ko'rsatadi", () => {
+    permsHolder.current = ['consent.view', 'prescription.view'];
     renderApp(
       <Routes>
         <Route path="/patients/:id" element={<PatientCard />} />
@@ -75,13 +80,11 @@ describe('PatientCard', () => {
       { route: '/patients/p1' },
     );
     expect(screen.getByText('Ali Valiyev')).toBeInTheDocument();
-    expect(screen.getByText('Umumiy')).toBeInTheDocument();
+    expect(screen.getByText('Hujjatlar')).toBeInTheDocument();
   });
 
   it("severe anestetik allergiya bo'lganda allergiya barini ko'rsatadi", () => {
-    medicalHolder.current = {
-      allergies: [{ type: 'anesthetic', substance: 'Lidokain', severity: 'severe' }],
-    };
+    allergiesHolder.current = [{ type: 'anesthetic', substance: 'Lidokain', severity: 'severe' }];
     renderApp(
       <Routes>
         <Route path="/patients/:id" element={<PatientCard />} />
@@ -89,10 +92,10 @@ describe('PatientCard', () => {
       { route: '/patients/p1' },
     );
     // Data-driven (i18n'dan mustaqil) — allergiya bari render bo'lganini tasdiqlaydi.
-    expect(screen.getByText('Lidokain')).toBeInTheDocument();
+    expect(screen.getByText(/Lidokain/)).toBeInTheDocument();
   });
 
-  it("cashier.view ruxsati bo'lmasa 'Moliya' bo'limi ko'rinmaydi (CLI-456)", () => {
+  it("cashier.view ruxsati bo'lmasa To'lovlar bo'limi ko'rinmaydi (CLI-456)", () => {
     permsHolder.current = [];
     renderApp(
       <Routes>
@@ -100,10 +103,10 @@ describe('PatientCard', () => {
       </Routes>,
       { route: '/patients/p1' },
     );
-    expect(screen.queryByText('Moliya')).not.toBeInTheDocument();
+    expect(screen.queryByText("To'lovlar")).not.toBeInTheDocument();
   });
 
-  it("cashier.view ruxsati bilan 'Moliya' bo'limi ko'rinadi (CLI-456)", () => {
+  it("cashier.view ruxsati bilan To'lovlar bo'limi ko'rinadi (CLI-456)", () => {
     permsHolder.current = ['cashier.view'];
     renderApp(
       <Routes>
@@ -111,6 +114,6 @@ describe('PatientCard', () => {
       </Routes>,
       { route: '/patients/p1' },
     );
-    expect(screen.getByText('Moliya')).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: "To'lovlar" })).toBeInTheDocument();
   });
 });

@@ -101,7 +101,11 @@ export const toPatientDto = (row: Patient): PatientDto => ({
 
 export const toPatientDetailDto = (
   row: Patient & { allergies: PatientDetailDto['allergies'] },
-): PatientDetailDto => ({ ...toPatientDto(row), allergies: row.allergies });
+): PatientDetailDto => ({
+  ...toPatientDto(row),
+  allergies: row.allergies,
+  telegramLinked: Boolean(row.telegramChatId),
+});
 
 /**
  * List item — Patient DTO + computed balance + no-show flag (PII masked upstream)
@@ -120,7 +124,8 @@ export const toPatientListItemDto = (
     allergies: PatientDetailDto['allergies'];
   },
 ): PatientListItemDto => ({
-  ...toPatientDetailDto(row),
+  ...toPatientDto(row),
+  allergies: row.allergies,
   balance: row.balance,
   nextAppointmentAt: row.nextAppointmentAt ? row.nextAppointmentAt.toISOString() : null,
   lastVisitAt: row.lastVisitAt ? row.lastVisitAt.toISOString() : null,
@@ -131,7 +136,7 @@ export const toPatientListItemDto = (
     allergy: row.allergies.length > 0,
     debt: (row.balance ?? 0) > 0,
     noShows: row.noShowStrikes,
-    telegram: row.telegramChatId != null && row.telegramChatId !== '',
+    telegram: Boolean(row.telegramChatId),
   },
 });
 

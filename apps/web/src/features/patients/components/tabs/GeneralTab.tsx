@@ -144,7 +144,7 @@ function GeneralReadOnly({ patient }: { patient: PatientDetail }) {
 /** PT-04: `patient.view_pii`siz serverdan maskalangan (`***`) qiymat keladi — tahrirlanmaydi, yuborilmaydi. */
 const PII_FORM_FIELDS = ['phone', 'phoneSecondary', 'passport', 'address'] as const;
 
-function GeneralEditForm({ patientId }: { patientId: string }) {
+function GeneralEditForm({ patientId, onSaved }: { patientId: string; onSaved: () => void }) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
   const canEditPii = hasPermission('patient.view_pii');
@@ -239,141 +239,142 @@ function GeneralEditForm({ patientId }: { patientId: string }) {
   };
 
   const submit = form.onSubmit((values) =>
-    updateMut.mutate({
-      fullName: values.fullName,
-      gender: values.gender ?? undefined,
-      dateOfBirth: changed(values.dateOfBirth, original.dateOfBirth),
-      phone: piiChanged(values.phone, original.phone),
-      phoneSecondary: piiChanged(values.phoneSecondary, original.phoneSecondary),
-      passport: piiChanged(values.passport, original.passport),
-      address: piiChanged(values.address, original.address),
-      notes: changed(values.notes, original.notes),
-      allowEmergencyRecall: values.allowEmergencyRecall,
-      // `discount.give`siz kalit umuman yuborilmaydi (server maydon-gate'i 403 beradi).
-      ...(canDiscount
-        ? { defaultDiscountPercent: discountChanged(values.defaultDiscountPercent) }
-        : {}),
-    }),
+    updateMut.mutate(
+      {
+        fullName: values.fullName,
+        gender: values.gender ?? undefined,
+        dateOfBirth: changed(values.dateOfBirth, original.dateOfBirth),
+        phone: piiChanged(values.phone, original.phone),
+        phoneSecondary: piiChanged(values.phoneSecondary, original.phoneSecondary),
+        passport: piiChanged(values.passport, original.passport),
+        address: piiChanged(values.address, original.address),
+        notes: changed(values.notes, original.notes),
+        allowEmergencyRecall: values.allowEmergencyRecall,
+        // `discount.give`siz kalit umuman yuborilmaydi (server maydon-gate'i 403 beradi).
+        ...(canDiscount
+          ? { defaultDiscountPercent: discountChanged(values.defaultDiscountPercent) }
+          : {}),
+      },
+      { onSuccess: onSaved },
+    ),
   );
 
   return (
-    <Card title={t('patients.form.section_main')}>
-      <form onSubmit={submit}>
-        <Stack gap="md">
+    <form onSubmit={submit}>
+      <Stack gap="md">
+        <Input
+          label={t('patients.form.full_name')}
+          value={form.values.fullName}
+          error={form.errors.fullName}
+          onChange={(v) => form.setFieldValue('fullName', v)}
+        />
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
           <Input
-            label={t('patients.form.full_name')}
-            value={form.values.fullName}
-            error={form.errors.fullName}
-            onChange={(v) => form.setFieldValue('fullName', v)}
+            label={t('patients.form.date_of_birth')}
+            type="date"
+            value={form.values.dateOfBirth}
+            error={form.errors.dateOfBirth}
+            onChange={(v) => form.setFieldValue('dateOfBirth', v)}
           />
-          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-            <Input
-              label={t('patients.form.date_of_birth')}
-              type="date"
-              value={form.values.dateOfBirth}
-              error={form.errors.dateOfBirth}
-              onChange={(v) => form.setFieldValue('dateOfBirth', v)}
-            />
-            <Select
-              label={t('patients.form.gender_label')}
-              value={form.values.gender ?? null}
-              error={form.errors.gender}
-              onChange={(v) =>
-                form.setFieldValue('gender', (v as 'male' | 'female' | 'other' | null) ?? undefined)
-              }
-              data={[
-                { value: 'male', label: t('patients.gender.male') },
-                { value: 'female', label: t('patients.gender.female') },
-                { value: 'other', label: t('patients.gender.other') },
-              ]}
-            />
-          </SimpleGrid>
-          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-            {/* L13: patientEditSchema endi telefon formatini tekshiradi — error endi wire qilingan
+          <Select
+            label={t('patients.form.gender_label')}
+            value={form.values.gender ?? null}
+            error={form.errors.gender}
+            onChange={(v) =>
+              form.setFieldValue('gender', (v as 'male' | 'female' | 'other' | null) ?? undefined)
+            }
+            data={[
+              { value: 'male', label: t('patients.gender.male') },
+              { value: 'female', label: t('patients.gender.female') },
+              { value: 'other', label: t('patients.gender.other') },
+            ]}
+          />
+        </SimpleGrid>
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+          {/* L13: patientEditSchema endi telefon formatini tekshiradi — error endi wire qilingan
                 (aks holda noto'g'ri format kiritilganda submit jim bloklanardi). */}
-            {canEditPii ? (
-              <>
-                <PhoneInput label={t('patients.form.phone')} {...form.getInputProps('phone')} />
-                <PhoneInput
-                  label={t('patients.form.phone_secondary')}
-                  {...form.getInputProps('phoneSecondary')}
-                />
-              </>
-            ) : (
-              <>
-                <Input label={t('patients.form.phone')} value={form.values.phone} disabled />
-                <Input
-                  label={t('patients.form.phone_secondary')}
-                  value={form.values.phoneSecondary}
-                  disabled
-                />
-              </>
-            )}
-          </SimpleGrid>
-          <Input
-            label={t('patients.form.passport')}
-            value={form.values.passport}
-            error={form.errors.passport}
-            disabled={!canEditPii}
-            onChange={(v) => form.setFieldValue('passport', v)}
-          />
-          <Input
-            label={t('patients.form.address')}
-            value={form.values.address}
-            error={form.errors.address}
-            disabled={!canEditPii}
-            onChange={(v) => form.setFieldValue('address', v)}
-          />
-          {!canEditPii && (
-            <Text size="xs" c="dimmed" data-testid="pii-readonly-hint">
-              {t('patientsList.pii_readonly_hint')}
-            </Text>
+          {canEditPii ? (
+            <>
+              <PhoneInput label={t('patients.form.phone')} {...form.getInputProps('phone')} />
+              <PhoneInput
+                label={t('patients.form.phone_secondary')}
+                {...form.getInputProps('phoneSecondary')}
+              />
+            </>
+          ) : (
+            <>
+              <Input label={t('patients.form.phone')} value={form.values.phone} disabled />
+              <Input
+                label={t('patients.form.phone_secondary')}
+                value={form.values.phoneSecondary}
+                disabled
+              />
+            </>
           )}
-          <Textarea
-            label={t('patients.form.notes')}
-            rows={3}
-            value={form.values.notes}
-            onChange={(e) => form.setFieldValue('notes', e.currentTarget.value)}
+        </SimpleGrid>
+        <Input
+          label={t('patients.form.passport')}
+          value={form.values.passport}
+          error={form.errors.passport}
+          disabled={!canEditPii}
+          onChange={(v) => form.setFieldValue('passport', v)}
+        />
+        <Input
+          label={t('patients.form.address')}
+          value={form.values.address}
+          error={form.errors.address}
+          disabled={!canEditPii}
+          onChange={(v) => form.setFieldValue('address', v)}
+        />
+        {!canEditPii && (
+          <Text size="xs" c="dimmed" data-testid="pii-readonly-hint">
+            {t('patientsList.pii_readonly_hint')}
+          </Text>
+        )}
+        <Textarea
+          label={t('patients.form.notes')}
+          rows={3}
+          value={form.values.notes}
+          onChange={(e) => form.setFieldValue('notes', e.currentTarget.value)}
+        />
+        {/* CLI-474 (L8): favqulodda aloqaga recall/reminder fallback roziligi. */}
+        <Checkbox
+          label={t('patients.form.allow_emergency_recall')}
+          description={t('patients.form.allow_emergency_recall_hint')}
+          checked={form.values.allowEmergencyRecall}
+          onChange={(e) => form.setFieldValue('allowEmergencyRecall', e.currentTarget.checked)}
+        />
+        {canDiscount && (
+          <NumberInput
+            label={t('patients.form.default_discount')}
+            description={t('patients.form.default_discount_hint')}
+            min={0}
+            max={100}
+            decimalScale={2}
+            suffix="%"
+            value={form.values.defaultDiscountPercent}
+            onChange={(v) =>
+              form.setFieldValue('defaultDiscountPercent', typeof v === 'number' ? v : '')
+            }
           />
-          {/* CLI-474 (L8): favqulodda aloqaga recall/reminder fallback roziligi. */}
-          <Checkbox
-            label={t('patients.form.allow_emergency_recall')}
-            description={t('patients.form.allow_emergency_recall_hint')}
-            checked={form.values.allowEmergencyRecall}
-            onChange={(e) => form.setFieldValue('allowEmergencyRecall', e.currentTarget.checked)}
-          />
-          {canDiscount && (
-            <NumberInput
-              label={t('patients.form.default_discount')}
-              description={t('patients.form.default_discount_hint')}
-              min={0}
-              max={100}
-              decimalScale={2}
-              suffix="%"
-              value={form.values.defaultDiscountPercent}
-              onChange={(v) =>
-                form.setFieldValue('defaultDiscountPercent', typeof v === 'number' ? v : '')
-              }
-            />
-          )}
-          <Group justify="flex-end">
-            <Button type="submit" variant="primary" disabled={updateMut.isPending}>
-              {t('common.save')}
-            </Button>
-          </Group>
-        </Stack>
-      </form>
-    </Card>
+        )}
+        <Group justify="flex-end">
+          <Button type="submit" variant="primary" disabled={updateMut.isPending}>
+            {t('common.save')}
+          </Button>
+        </Group>
+      </Stack>
+    </form>
   );
 }
 
-export function GeneralTab({ patient }: { patient: PatientDetail }) {
+export function GeneralTab({ patient, onSaved }: { patient: PatientDetail; onSaved: () => void }) {
   const { hasPermission } = useAuthStore();
 
   return (
     <Stack gap="md">
       {hasPermission('patient.edit') ? (
-        <GeneralEditForm patientId={patient.id} />
+        <GeneralEditForm patientId={patient.id} onSaved={onSaved} />
       ) : (
         <GeneralReadOnly patient={patient} />
       )}

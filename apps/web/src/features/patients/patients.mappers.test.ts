@@ -67,6 +67,7 @@ describe('patients.mappers', () => {
         },
         insuranceStatus: 'active',
         allergies: [],
+        telegramLinked: false,
       },
       (k) => k,
     );

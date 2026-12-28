@@ -27,18 +27,11 @@ const patient = {
   age: null,
   genderLabel: '',
   tags: [],
-  source: null,
+  allergies: [],
+  defaultDiscountPercent: null,
 };
 
 describe('FT-06.2 bemor avatari', () => {
-  it('«Rasm qo‘yish» tugmasi faqat onChangePhoto berilganda ko‘rinadi', () => {
-    const { unmount } = renderApp(<PatientHeaderCard patient={patient} />);
-    expect(screen.queryByRole('button', { name: /Rasm qo'yish/i })).not.toBeInTheDocument();
-    unmount();
-    renderApp(<PatientHeaderCard patient={patient} onChangePhoto={() => {}} />);
-    expect(screen.getByRole('button', { name: /Rasm qo'yish/i })).toBeInTheDocument();
-  });
-
   it('rasm yo‘q — bosh harflar', () => {
     renderApp(<PatientHeaderCard patient={patient} />);
     expect(screen.getByTestId('patient-avatar')).toHaveTextContent('AV');

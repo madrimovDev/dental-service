@@ -63,6 +63,7 @@ const patientDetail = {
   insuranceStatus: 'none' as const,
   archived: false,
   allergies: [],
+  telegramLinked: false,
 };
 
 describe('GeneralTab — GeneralReadOnly', () => {
@@ -71,7 +72,7 @@ describe('GeneralTab — GeneralReadOnly', () => {
   });
 
   it("patient.edit ruxsati bo'lmasa o'qish-uchun ko'rinishni ko'rsatadi", () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     expect(screen.getByText('AB1234567')).toBeInTheDocument();
   });
 });
@@ -86,13 +87,13 @@ describe('GeneralTab — GeneralEditForm (StateView, CLI-467)', () => {
 
   it('isLoading holatida loading skeleton ko‘rsatadi', () => {
     rawResult = { data: undefined, isLoading: true, isError: false, refetch: refetchMock };
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
   });
 
   it('isError holatida error StateView ko‘rsatadi va retry refetch chaqiradi', () => {
     rawResult = { data: undefined, isLoading: false, isError: true, refetch: refetchMock };
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     expect(document.querySelector('[data-state="error"]')).not.toBeNull();
     fireEvent.click(screen.getByText('Qayta urinish'));
     expect(refetchMock).toHaveBeenCalled();
@@ -107,36 +108,48 @@ describe('GeneralTab — GeneralEditForm submit payload (CLI-455 frontend)', () 
   });
 
   it("original qiymatga ega maydonni bo'shatib submit qilsa null yuboradi (aniq tozalash)", () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     const passportInput = screen.getByLabelText('Passport') as HTMLInputElement;
     fireEvent.change(passportInput, { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: 'Saqlash' }));
-    expect(updateMutate).toHaveBeenCalledWith(expect.objectContaining({ passport: null }));
+    expect(updateMutate).toHaveBeenCalledWith(
+      expect.objectContaining({ passport: null }),
+      expect.anything(),
+    );
   });
 
   // Ticket asosiy misoli: `phone` — PhoneInput +998 prefiksni tashlab digits bilan
   // ishlaydi, bo'shatilganda onChange('') chaqiradi (bu ham 'aniq tozalash' yo'li).
   it("original telefon bo'lgan maydonni bo'shatib submit qilsa phone: null yuboradi", () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     const phoneInput = screen.getByLabelText('Telefon') as HTMLInputElement;
     fireEvent.change(phoneInput, { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: 'Saqlash' }));
-    expect(updateMutate).toHaveBeenCalledWith(expect.objectContaining({ phone: null }));
+    expect(updateMutate).toHaveBeenCalledWith(
+      expect.objectContaining({ phone: null }),
+      expect.anything(),
+    );
   });
 
   it("hech qachon qiymatga ega bo'lmagan maydonni tegmasdan submit qilsa undefined yuboradi (o'zgarish yo'q)", () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Saqlash' }));
     // notes original ham null edi, foydalanuvchi tegmadi → undefined (kalit o'zgarishsiz).
-    expect(updateMutate).toHaveBeenCalledWith(expect.objectContaining({ notes: undefined }));
+    expect(updateMutate).toHaveBeenCalledWith(
+      expect.objectContaining({ notes: undefined }),
+      expect.anything(),
+    );
   });
 
   it('yangi qiymat kiritilgan maydonni o‘sha qiymat bilan yuboradi', () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     const addressInput = screen.getByLabelText('Manzil') as HTMLInputElement;
     fireEvent.change(addressInput, { target: { value: 'Samarqand' } });
     fireEvent.click(screen.getByRole('button', { name: 'Saqlash' }));
-    expect(updateMutate).toHaveBeenCalledWith(expect.objectContaining({ address: 'Samarqand' }));
+    expect(updateMutate).toHaveBeenCalledWith(
+      expect.objectContaining({ address: 'Samarqand' }),
+      expect.anything(),
+    );
   });
 });
 
@@ -160,7 +173,7 @@ describe('GeneralTab — PT-04 maskalangan PII qayta yozilmaydi', () => {
   });
 
   it('view_pii siz: telefon/pasport/manzil o‘qish-uchun (disabled) va izoh ko‘rinadi', () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     expect(screen.getByLabelText('Telefon')).toBeDisabled();
     expect(screen.getByLabelText('Passport')).toBeDisabled();
     expect(screen.getByLabelText('Manzil')).toBeDisabled();
@@ -168,7 +181,7 @@ describe('GeneralTab — PT-04 maskalangan PII qayta yozilmaydi', () => {
   });
 
   it('view_pii siz: maskalangan qiymat validatsiyani bloklamaydi va PATCH ga YUBORILMAYDI', () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     fireEvent.change(screen.getByLabelText("To'liq ism"), { target: { value: 'Ali Yangi' } });
     fireEvent.click(screen.getByRole('button', { name: 'Saqlash' }));
     expect(updateMutate).toHaveBeenCalledTimes(1);
@@ -183,7 +196,7 @@ describe('GeneralTab — PT-04 maskalangan PII qayta yozilmaydi', () => {
   it('view_pii bilan: o‘zgarmagan PII ham yuborilmaydi (faqat o‘zgargan maydonlar)', () => {
     canPii = true;
     rawResult = dataResult;
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Saqlash' }));
     const body = updateMutate.mock.calls[0]?.[0] as Record<string, unknown>;
     expect(body.phone).toBeUndefined();
@@ -199,7 +212,7 @@ describe('GeneralTab — edit forma telefon validatsiyasi (L13 regression guard)
   });
 
   it("noto'g'ri telefon kiritilib saqlansa xato ko'rinadi va submit bloklanadi", () => {
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     // PhoneInput faqat raqamlarni qabul qiladi — 2 ta raqam (5 xonali +998 bilan) regex'ni buzadi.
     fireEvent.change(screen.getByLabelText('Telefon'), { target: { value: '12' } });
     fireEvent.click(screen.getByText('Saqlash'));
@@ -222,7 +235,7 @@ describe('GeneralTab — FT-04.3 doimiy chegirma (discount.give)', () => {
   it("discount.give'siz: chegirma maydoni yo'q va PATCH'ga defaultDiscountPercent ketmaydi", () => {
     canDiscount = false;
     rawResult = { ...dataResult, data: { ...rawPatient, defaultDiscountPercent: '10.00' } };
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     expect(screen.queryByLabelText('Doimiy chegirma (%)')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Saqlash' }));
     const body = updateMutate.mock.calls[0]?.[0] as Record<string, unknown>;
@@ -232,7 +245,7 @@ describe('GeneralTab — FT-04.3 doimiy chegirma (discount.give)', () => {
   it('discount.give bilan: o‘zgarmasa yuborilmaydi, o‘zgarsa son, bo‘shatilsa null', () => {
     canDiscount = true;
     rawResult = { ...dataResult, data: { ...rawPatient, defaultDiscountPercent: '10.00' } };
-    renderApp(<GeneralTab patient={patientDetail} />);
+    renderApp(<GeneralTab patient={patientDetail} onSaved={() => {}} />);
     const input = screen.getByLabelText('Doimiy chegirma (%)') as HTMLInputElement;
     expect(input.value).toBe('10%');
 

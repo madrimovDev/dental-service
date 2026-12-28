@@ -12,6 +12,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { IconPlus } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
+import { ForbiddenState, isForbiddenError } from '@/components/ForbiddenState';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import {
   useAcceptAllStages,
@@ -113,7 +114,9 @@ export function TreatmentPlansTab({ patientId }: Props) {
         )}
       </Group>
 
-      {plansQuery.isError ? (
+      {isForbiddenError(plansQuery.error) ? (
+        <ForbiddenState error={plansQuery.error} />
+      ) : plansQuery.isError ? (
         <StateView
           status="error"
           title={t('states.error_title')}

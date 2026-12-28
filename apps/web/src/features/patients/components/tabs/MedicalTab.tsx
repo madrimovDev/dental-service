@@ -1,5 +1,5 @@
 import type { AllergyEntry, MedicalRecordHistoryEntry } from '@dental/api-client';
-import { Button, Card, Input, Select, StateView } from '@dental/ui';
+import { Button, Input, Select, StateView } from '@dental/ui';
 import {
   Accordion,
   Alert,
@@ -129,7 +129,7 @@ function QuestionnaireDraftCard({
   );
 }
 
-export function MedicalTab({ patientId }: { patientId: string }) {
+export function MedicalTab({ patientId, onSaved }: { patientId: string; onSaved: () => void }) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
   const canView = hasPermission('medical_record.view');
@@ -191,24 +191,27 @@ export function MedicalTab({ patientId }: { patientId: string }) {
     setAllergies((prev) => prev.map((a, idx) => (idx === index ? { ...a, ...patch } : a)));
 
   const submit = form.onSubmit((values) =>
-    updateMut.mutate({
-      anamnez: values.anamnez || undefined,
-      chronicConditions: values.chronicConditionsText
-        ? values.chronicConditionsText
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean)
-        : [],
-      currentMedications: values.currentMedicationsText
-        ? values.currentMedicationsText
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean)
-        : [],
-      allergies,
-      bloodType: values.bloodType || undefined,
-      pregnancyStatus: values.pregnancyStatus,
-    }),
+    updateMut.mutate(
+      {
+        anamnez: values.anamnez || undefined,
+        chronicConditions: values.chronicConditionsText
+          ? values.chronicConditionsText
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [],
+        currentMedications: values.currentMedicationsText
+          ? values.currentMedicationsText
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [],
+        allergies,
+        bloodType: values.bloodType || undefined,
+        pregnancyStatus: values.pregnancyStatus,
+      },
+      { onSuccess: onSaved },
+    ),
   );
 
   const questionnaire = medicalQuery.data.questionnaireAnswers;
@@ -245,142 +248,145 @@ export function MedicalTab({ patientId }: { patientId: string }) {
           onAdopt={adoptQuestionnaire}
         />
       )}
-      <Card title={t('patients.tab_medical')}>
-        <form onSubmit={submit}>
-          <Stack gap="md">
-            <Textarea
-              label={t('medical.anamnez')}
-              rows={4}
-              disabled={!canEdit}
-              {...form.getInputProps('anamnez')}
-            />
-            <Textarea
-              label={t('medical.chronic_conditions')}
-              description={t('medical.comma_separated')}
-              rows={2}
-              disabled={!canEdit}
-              {...form.getInputProps('chronicConditionsText')}
-            />
-            <Textarea
-              label={t('medical.current_medications')}
-              description={t('medical.comma_separated')}
-              rows={2}
-              disabled={!canEdit}
-              {...form.getInputProps('currentMedicationsText')}
-            />
+      <form onSubmit={submit}>
+        <Stack gap="md">
+          <Textarea
+            label={t('medical.anamnez')}
+            rows={4}
+            disabled={!canEdit}
+            {...form.getInputProps('anamnez')}
+          />
+          <Textarea
+            label={t('medical.chronic_conditions')}
+            description={t('medical.comma_separated')}
+            rows={2}
+            disabled={!canEdit}
+            {...form.getInputProps('chronicConditionsText')}
+          />
+          <Textarea
+            label={t('medical.current_medications')}
+            description={t('medical.comma_separated')}
+            rows={2}
+            disabled={!canEdit}
+            {...form.getInputProps('currentMedicationsText')}
+          />
 
-            <MantineCard
-              withBorder
-              padding="md"
-              radius="var(--radius-card)"
-              style={{
-                borderColor: 'var(--danger)',
-                background: 'var(--danger-soft)',
-              }}
-            >
-              <Stack gap="sm">
-                <Group justify="space-between">
-                  <Text fw={700} style={{ color: 'var(--danger)' }}>
-                    ⚠️ {t('medical.allergies')}
-                  </Text>
+          <MantineCard
+            withBorder
+            padding="md"
+            radius="var(--radius-card)"
+            style={{
+              borderColor: 'var(--danger)',
+              background: 'var(--danger-soft)',
+            }}
+          >
+            <Stack gap="sm">
+              <Group justify="space-between">
+                <Text fw={700} style={{ color: 'var(--danger)' }}>
+                  ⚠️ {t('medical.allergies')}
+                </Text>
+                {canEdit && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() =>
+                      setAllergies([
+                        ...allergies,
+                        { type: 'anesthetic', substance: '', severity: 'mild' },
+                      ])
+                    }
+                  >
+                    {t('medical.add_allergy')}
+                  </Button>
+                )}
+              </Group>
+              {allergies.length === 0 && <Text c="dimmed">{t('medical.no_allergies')}</Text>}
+              {allergies.map((a, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: ephemeral list state
+                <Group key={`allergy-${i}`} gap="xs" align="flex-end" wrap="nowrap">
+                  <Input
+                    label={i === 0 ? t('medical.allergy_substance') : undefined}
+                    placeholder={t('medical.allergy_substance')}
+                    value={a.substance}
+                    disabled={!canEdit}
+                    onChange={(v) => updateAllergy(i, { substance: v })}
+                  />
+                  <Select
+                    label={i === 0 ? t('medical.allergy_severity') : undefined}
+                    value={a.severity}
+                    disabled={!canEdit}
+                    onChange={(v) =>
+                      v && updateAllergy(i, { severity: v as AllergyEntry['severity'] })
+                    }
+                    data={[
+                      { value: 'mild', label: t('medical.severity.mild') },
+                      { value: 'moderate', label: t('medical.severity.moderate') },
+                      { value: 'severe', label: t('medical.severity.severe') },
+                    ]}
+                  />
+                  <Select
+                    label={i === 0 ? t('medical.allergy_type') : undefined}
+                    value={a.type}
+                    disabled={!canEdit}
+                    onChange={(v) => v && updateAllergy(i, { type: v as AllergyEntry['type'] })}
+                    data={[
+                      { value: 'anesthetic', label: t('medical.allergy_type_opt.anesthetic') },
+                      { value: 'medication', label: t('medical.allergy_type_opt.medication') },
+                      { value: 'material', label: t('medical.allergy_type_opt.material') },
+                      { value: 'food', label: t('medical.allergy_type_opt.food') },
+                      { value: 'other', label: t('medical.allergy_type_opt.other') },
+                    ]}
+                  />
                   {canEdit && (
                     <Button
                       size="sm"
-                      variant="ghost"
-                      onClick={() =>
-                        setAllergies([
-                          ...allergies,
-                          { type: 'anesthetic', substance: '', severity: 'mild' },
-                        ])
-                      }
+                      variant="danger"
+                      onClick={() => setAllergies(allergies.filter((_, idx) => idx !== i))}
                     >
-                      {t('medical.add_allergy')}
+                      {t('common.delete')}
                     </Button>
                   )}
                 </Group>
-                {allergies.length === 0 && <Text c="dimmed">{t('medical.no_allergies')}</Text>}
-                {allergies.map((a, i) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: ephemeral list state
-                  <Group key={`allergy-${i}`} gap="xs" align="flex-end" wrap="nowrap">
-                    <Input
-                      label={i === 0 ? t('medical.allergy_substance') : undefined}
-                      placeholder={t('medical.allergy_substance')}
-                      value={a.substance}
-                      onChange={(v) => updateAllergy(i, { substance: v })}
-                    />
-                    <Select
-                      label={i === 0 ? t('medical.allergy_severity') : undefined}
-                      value={a.severity}
-                      onChange={(v) =>
-                        v && updateAllergy(i, { severity: v as AllergyEntry['severity'] })
-                      }
-                      data={[
-                        { value: 'mild', label: t('medical.severity.mild') },
-                        { value: 'moderate', label: t('medical.severity.moderate') },
-                        { value: 'severe', label: t('medical.severity.severe') },
-                      ]}
-                    />
-                    <Select
-                      label={i === 0 ? t('medical.allergy_type') : undefined}
-                      value={a.type}
-                      onChange={(v) => v && updateAllergy(i, { type: v as AllergyEntry['type'] })}
-                      data={[
-                        { value: 'anesthetic', label: t('medical.allergy_type_opt.anesthetic') },
-                        { value: 'medication', label: t('medical.allergy_type_opt.medication') },
-                        { value: 'material', label: t('medical.allergy_type_opt.material') },
-                        { value: 'food', label: t('medical.allergy_type_opt.food') },
-                        { value: 'other', label: t('medical.allergy_type_opt.other') },
-                      ]}
-                    />
-                    {canEdit && (
-                      <Button
-                        size="sm"
-                        variant="danger"
-                        onClick={() => setAllergies(allergies.filter((_, idx) => idx !== i))}
-                      >
-                        {t('common.delete')}
-                      </Button>
-                    )}
-                  </Group>
-                ))}
-              </Stack>
-            </MantineCard>
+              ))}
+            </Stack>
+          </MantineCard>
 
-            <SimpleGrid cols={{ base: 1, sm: 2 }}>
-              <Input
-                label={t('medical.blood_type')}
-                placeholder="O+ / A- / AB+"
-                value={form.values.bloodType}
-                onChange={(v) => form.setFieldValue('bloodType', v)}
-              />
-              <Select
-                label={t('medical.pregnancy_status')}
-                value={form.values.pregnancyStatus}
-                onChange={(v) =>
-                  form.setFieldValue(
-                    'pregnancyStatus',
-                    (v as typeof form.values.pregnancyStatus) ?? 'not_applicable',
-                  )
-                }
-                data={[
-                  { value: 'not_applicable', label: t('medical.pregnancy.not_applicable') },
-                  { value: 'pregnant', label: t('medical.pregnancy.pregnant') },
-                  { value: 'planning', label: t('medical.pregnancy.planning') },
-                  { value: 'lactating', label: t('medical.pregnancy.lactating') },
-                ]}
-              />
-            </SimpleGrid>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Input
+              label={t('medical.blood_type')}
+              placeholder="O+ / A- / AB+"
+              value={form.values.bloodType}
+              disabled={!canEdit}
+              onChange={(v) => form.setFieldValue('bloodType', v)}
+            />
+            <Select
+              label={t('medical.pregnancy_status')}
+              value={form.values.pregnancyStatus}
+              disabled={!canEdit}
+              onChange={(v) =>
+                form.setFieldValue(
+                  'pregnancyStatus',
+                  (v as typeof form.values.pregnancyStatus) ?? 'not_applicable',
+                )
+              }
+              data={[
+                { value: 'not_applicable', label: t('medical.pregnancy.not_applicable') },
+                { value: 'pregnant', label: t('medical.pregnancy.pregnant') },
+                { value: 'planning', label: t('medical.pregnancy.planning') },
+                { value: 'lactating', label: t('medical.pregnancy.lactating') },
+              ]}
+            />
+          </SimpleGrid>
 
-            {canEdit && (
-              <Group justify="flex-end">
-                <Button type="submit" variant="primary" disabled={updateMut.isPending}>
-                  {t('common.save')}
-                </Button>
-              </Group>
-            )}
-          </Stack>
-        </form>
-      </Card>
+          {canEdit && (
+            <Group justify="flex-end">
+              <Button type="submit" variant="primary" disabled={updateMut.isPending}>
+                {t('common.save')}
+              </Button>
+            </Group>
+          )}
+        </Stack>
+      </form>
 
       <MedicalHistorySection patientId={patientId} />
     </Stack>

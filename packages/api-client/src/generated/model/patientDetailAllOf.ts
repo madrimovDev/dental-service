@@ -8,4 +8,5 @@ import type { PatientDetailAllOfAllergiesItem } from './patientDetailAllOfAllerg
 
 export type PatientDetailAllOf = {
   allergies: PatientDetailAllOfAllergiesItem[];
+  telegramLinked: boolean;
 };

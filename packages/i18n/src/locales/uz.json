@@ -644,7 +644,6 @@
     "system_template": "Tizim shabloni"
   },
   "patients": {
-    "discount_badge": "Chegirma {{pct}}%",
     "title": "Bemorlar",
     "create": "Yangi bemor",
     "count": "{{count}} ta bemor",
@@ -663,7 +662,6 @@
     },
     "empty_title": "Hali bemor yo'q",
     "empty_desc": "Birinchi bemorni qo'shing yoki Exceldan yuklang.",
-    "balance_paid": "To'langan",
     "no_show_flag": "{{count}} marta kelmagan",
     "no_show": {
       "title": "Kelmagan yozilishlar",
@@ -697,7 +695,6 @@
     "archived": "Arxivlangan",
     "not_found": "Bemor topilmadi",
     "tab_profile": "Profil",
-    "tab_medical": "Tibbiy karta",
     "tab_treatment_plans": "Davolash rejasi",
     "tab_visit_notes": "Vizit yozuvlari",
     "tab_tooth_chart": "Tish kartasi",
@@ -807,7 +804,6 @@
     "allergy_confirm_pill": "Anesteziyadan oldin tasdiqlang",
     "payment_history": "To'lov tarixi",
     "no_medical_permission": "Sizda tibbiy kartani ko'rish ruxsati yo'q",
-    "collect_payment": "To'lov qabul qilish",
     "import_button": "Exceldan yuklash",
     "dup_desc_count": "Shu raqam bilan ro'yxatdan o'tgan bemorlar: {{count}} ta (ism faqat bemor ma'lumotlarini ko'ra oladiganlarga ko'rinadi).",
     "finance": {
@@ -2063,72 +2059,46 @@
     "video_label": "Kamera ko'rinishi"
   },
   "patientCard": {
-    "photo_add": "Rasm qo'yish",
-    "photo_change": "Rasmni almashtirish",
-    "photo_remove": "Rasmni olib tashlash",
-    "photo_title": "Bemor rasmi",
-    "photo_saved": "Bemor rasmi saqlandi",
-    "photo_failed": "Rasmni saqlab bo'lmadi",
     "section": {
-      "overview": "Umumiy",
-      "treatment": "Davolash",
-      "finance": "Moliya",
-      "docs": "Hujjatlar va rasmlar"
-    },
-    "sub": {
-      "details": "Ma'lumotlar",
-      "medical": "Tibbiy karta",
-      "family": "Oila",
-      "recall": "Eslatmalar",
-      "odontogram": "Tish xaritasi",
-      "plan": "Davolash rejasi",
-      "visits": "Vizitlar",
-      "rx": "Reseptlar",
-      "lab": "Lab buyurtmalar",
+      "teeth": "Tishlar",
+      "procedures": "Muolajalar",
+      "visits": "Tashriflar",
       "payments": "To'lovlar",
-      "images": "Rasmlar",
-      "consent": "Rozilik"
+      "images": "Suratlar",
+      "rx": "Retseptlar",
+      "docs": "Hujjatlar",
+      "lab": "Laboratoriya"
     },
-    "details": "Batafsil",
-    "allergy_title": "Allergiya:",
-    "allergy_hint": "davolashdan oldin tekshiring",
-    "clinical_title": "Klinik ma'lumotlar",
+    "menu": {
+      "info": "Ma'lumotlari",
+      "info_title": "Bemor ma'lumotlari",
+      "family": "Oila va yaqinlari",
+      "recall": "Qayta chaqirish"
+    },
+    "anamnesis": {
+      "title": "Sog'liq anketasi",
+      "note": "Kasalliklari, dorilari, allergiyasi",
+      "never": "Hali to'ldirilmagan — bugun bemordan so'rang",
+      "stale": "Oxirgi marta to'ldirilgan: {{date}} — bugun qayta so'rang",
+      "confirmed_on": "Oxirgi marta to'ldirilgan: {{date}}",
+      "confirm": "Anketani tasdiqlash",
+      "confirmed_toast": "Anketa tasdiqlandi"
+    },
+    "telegram": {
+      "title": "Telegramdan uzish",
+      "unlink": "Telegramdan uzish",
+      "hint": "Bemorga Telegram orqali eslatma va xabarlar bormay qoladi. Keyin bot orqali qayta ulanishi mumkin.",
+      "done": "Telegram uzildi"
+    },
+    "photo_title": "Bemor rasmi",
+    "photo_note": "Kameradan yoki fayldan",
+    "discount": "Doimiy chegirma",
+    "next_visit": "Keyingi tashrif",
+    "saved": "Saqlandi",
     "forbidden_title": "Bu ma'lumot sizning rolingizga yopiq",
     "forbidden_desc": "Tibbiy karta, davolash rejasi va vizitlarni ko'rish uchun ruxsat kerak.",
-    "anamnesis": {
-      "title": "Anamnez",
-      "never": "Hali tasdiqlanmagan — bugun bemordan so'rang",
-      "stale": "Oxirgi tasdiq {{date}} — bugun so'rang",
-      "confirmed_on": "Oxirgi tasdiq: {{date}}",
-      "update": "Yangilash",
-      "confirm": "O'zgarish yo'q — tasdiqlash",
-      "confirmed_toast": "Anamnez tasdiqlandi"
-    },
-    "plan": {
-      "title": "Faol reja · {{title}}",
-      "title_empty": "Faol reja",
-      "none": "Faol davolash rejasi yo'q",
-      "open": "Rejani ochish",
-      "progress": "{{total}} bosqichdan {{done}} tasi bajarilgan",
-      "today_stage": "Bugungi bosqich · {{n}}/{{total}}",
-      "teeth": "Tishlar",
-      "effects": "Bosqich bajarilganda, natijaviy holat tanlangan bo'lsa, tish xaritasi shu holatga o'tadi.",
-      "all_done": "Barcha bosqichlar bajarilgan"
-    },
-    "visits": {
-      "title": "So'nggi vizitlar",
-      "empty": "Vizitlar hali yo'q",
-      "visit": "Vizit",
-      "services": "Bajarilgan ishlar: {{count}}"
-    },
-    "next_visit": {
-      "title": "Keyingi tashrif",
-      "none": "Keyingi yozilish yo'q"
-    },
-    "diagnoses": {
-      "title": "Ochiq tashxislar",
-      "empty": "Ochiq tashxis yo'q"
-    }
+    "no_sections_title": "Bu lavozimga bo'limlar yopiq",
+    "no_sections_desc": "Faqat bemorning ismi va allergiyasi ko'rinadi."
   },
   "odontogram": {
     "views_label": "Ko'rinish",

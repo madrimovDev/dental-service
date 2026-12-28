@@ -1,5 +1,4 @@
-import { CameraCapture, type CameraCaptureLabels } from '@dental/ui';
-import { Modal } from '@mantine/core';
+import { CameraCapture, type CameraCaptureLabels, ModalSheet } from '@dental/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSetPatientPhoto } from '../patients.api';
@@ -40,19 +39,13 @@ export function PatientPhotoModal({
   );
 
   return (
-    <Modal
-      opened={opened}
-      onClose={onClose}
-      title={t('patientCard.photo_title')}
-      size="md"
-      centered
-    >
+    <ModalSheet opened={opened} onClose={onClose} title={t('patientCard.photo_title')} size={440}>
       {/* Modal yopilganda unmount — kamera oqimi to'xtaydi. */}
       <CameraCapture
         labels={labels}
         onCancel={onClose}
         onCapture={(file) => setPhoto.mutate(file, { onSuccess: onClose })}
       />
-    </Modal>
+    </ModalSheet>
   );
 }

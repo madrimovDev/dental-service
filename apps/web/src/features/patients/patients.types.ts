@@ -67,6 +67,7 @@ export type PatientDetail = {
   defaultDiscountPercent?: number | null;
   archived: boolean;
   allergies: PatientDetailDto['allergies'];
+  telegramLinked: boolean;
   /** FT-06.2: avatar (`/uploads/...` serve URL; `useAuthedObjectUrl` bilan olinadi). */
   photoUrl?: string | null;
 };

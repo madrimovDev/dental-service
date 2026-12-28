@@ -1,8 +1,8 @@
 import { ApiError } from '@dental/api-client';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { renderApp } from '../../../../test-utils';
-import { ForbiddenState } from './shared';
+import { renderApp } from '../test-utils';
+import { ForbiddenState } from './ForbiddenState';
 
 // FX-127 (LC-05): bemor kartasidagi klinik bloklar starter tarifda 403 MODULE_DISABLED
 // oladi — «rolingizga yopiq» emas, «tarifingizda yo'q» ko'rinsin.

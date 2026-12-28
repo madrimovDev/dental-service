@@ -1,12 +1,28 @@
-import { Tabs } from '@dental/ui';
-import { lazy, type ReactNode, Suspense, useEffect, useState } from 'react';
+import { hasFeature } from '@dental/core';
+import { Button, ModalSheet, StateView, Tabs } from '@dental/ui';
+import { Button as MantineButton, Menu, Stack } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
+import {
+  Archive,
+  Camera,
+  ChevronDown,
+  ClipboardList,
+  MessageCircleOff,
+  PhoneCall,
+  Users,
+} from 'lucide-react';
+import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { usePatientAppointments } from '@/features/clinical/clinical.api';
 import { useVertical } from '@/features/settings/settings.api.ts';
 import { useAuthStore } from '@/stores/auth-store.ts';
-import { useMedicalRecord, usePatient, usePatientBalance } from '../patients.api';
+import { usePatient, usePatientBalance, useUnlinkPatientTelegram } from '../patients.api';
+import { pickNextAppointment } from '../patients.mappers';
 import { filterPatientTabs, type PatientTabDef } from '../visible-tabs';
-import { PatientOverview } from './overview/PatientOverview';
+import { AnamnesisCard } from './AnamnesisCard';
+import { ArchivePatientModal } from './ArchivePatientModal';
+import classes from './PatientCard.module.css';
 import { PatientHeaderCard } from './PatientHeaderCard';
 import { PatientPhotoModal } from './PatientPhotoModal';
 
@@ -54,90 +70,71 @@ const PatientImagesTab = lazy(() =>
   })),
 );
 
-/**
- * 4 bo'lim (UI-D2): Umumiy · Davolash · Moliya · Hujjatlar va rasmlar.
- * ⚠️ 4 bo'lim qarori usability testida tasdiqlanadi (tadqiqot: nazoratli dalil yo'q).
- * Bo'lim ko'rinishi ruxsat bilan belgilanadi: ruxsati yo'q bo'lim UMUMAN ko'rsatilmaydi
- * (Receptionist «Davolash»ni ko'rmaydi); bo'lim ichidagi ichki tab'lar ham alohida filtrlanadi.
- */
 const SECTIONS: PatientTabDef[] = [
-  { key: 'overview', labelKey: 'patientCard.section.overview' },
   {
-    key: 'treatment',
-    labelKey: 'patientCard.section.treatment',
-    // Ichki tab'lar (rx/lab) boshqa ruxsatlar bilan ochiladi — bo'lim ularning birortasida ko'rinadi
-    // (Branch Manager: prescription.view + lab_order.view, medical_record.view YO'Q; Technician: lab_order.view).
-    anyPermission: ['medical_record.view', 'prescription.view', 'lab_order.view'],
+    key: 'odontogram',
+    labelKey: 'patientCard.section.teeth',
+    permission: 'medical_record.view',
   },
-  { key: 'finance', labelKey: 'patientCard.section.finance', permission: 'cashier.view' },
   {
-    key: 'docs',
-    labelKey: 'patientCard.section.docs',
-    anyPermission: ['patient_image.view', 'consent.view'],
+    key: 'visits',
+    labelKey: 'patientCard.section.visits',
+    anyPermission: ['appointment.view', 'medical_record.view'],
+  },
+  { key: 'payments', labelKey: 'patientCard.section.payments', permission: 'cashier.view' },
+  { key: 'images', labelKey: 'patientCard.section.images', permission: 'patient_image.view' },
+  { key: 'rx', labelKey: 'patientCard.section.rx', permission: 'prescription.view' },
+  { key: 'docs', labelKey: 'patientCard.section.docs', permission: 'consent.view' },
+  {
+    key: 'lab',
+    labelKey: 'patientCard.section.lab',
+    permission: 'lab_order.view',
+    feature: 'labOrders',
   },
 ];
 
-// Bo'lim ichki tab'lari (eski 12 tab'ning har biri o'z bo'limiga joylashgan).
-const SUBTABS: Record<string, PatientTabDef[]> = {
-  overview: [
-    { key: 'gen', labelKey: 'patientCard.sub.details' },
-    { key: 'med', labelKey: 'patientCard.sub.medical', permission: 'medical_record.view' },
-    { key: 'fam', labelKey: 'patientCard.sub.family' },
-    { key: 'rec', labelKey: 'patientCard.sub.recall', permission: 'recall.view' },
-  ],
-  treatment: [
-    {
-      key: 'odo',
-      labelKey: 'patientCard.sub.odontogram',
-      permission: 'medical_record.view',
-      feature: 'odontogram',
-    },
-    { key: 'plan', labelKey: 'patientCard.sub.plan', permission: 'medical_record.view' },
-    { key: 'vis', labelKey: 'patientCard.sub.visits', permission: 'medical_record.view' },
-    { key: 'rx', labelKey: 'patientCard.sub.rx', permission: 'prescription.view' },
-    {
-      key: 'lab',
-      labelKey: 'patientCard.sub.lab',
-      permission: 'lab_order.view',
-      feature: 'labOrders',
-    },
-  ],
-  finance: [{ key: 'pay', labelKey: 'patientCard.sub.payments', permission: 'cashier.view' }],
-  docs: [
-    { key: 'img', labelKey: 'patientCard.sub.images', permission: 'patient_image.view' },
-    { key: 'cons', labelKey: 'patientCard.sub.consent', permission: 'consent.view' },
-  ],
-};
-
-const DEFAULT_SUB: Record<string, string> = {
-  overview: 'gen',
-  treatment: 'odo',
-  finance: 'pay',
-  docs: 'img',
-};
+type CardModal = 'info' | 'medical' | 'family' | 'recall' | 'photo' | 'telegram' | 'archive';
 
 export function PatientCard() {
   const { t } = useTranslation();
   const { id = '' } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { hasPermission } = useAuthStore();
-  const [photoOpen, setPhotoOpen] = useState(false);
-  const canChangePhoto = hasPermission('patient.edit') && hasPermission('patient_image.upload');
-  const [section, setSection] = useState('overview');
-  const [sub, setSub] = useState<Record<string, string>>({});
-  const { data: patient } = usePatient(id);
-  const { data: medical } = useMedicalRecord(hasPermission('medical_record.view') ? id : '');
-  const balanceQuery = usePatientBalance(id);
+  const [modal, setModal] = useState<CardModal | null>(null);
+  const canEdit = hasPermission('patient.edit');
+  const canCashier = hasPermission('cashier.view');
+  const patientQuery = usePatient(id);
+  const balanceQuery = usePatientBalance(id, canCashier);
+  const appointmentsQuery = usePatientAppointments(id, hasPermission('appointment.view'));
+  const unlinkTelegram = useUnlinkPatientTelegram(id);
   const vertical = useVertical();
+  const patient = patientQuery.data;
 
-  const visibleSections = filterPatientTabs(SECTIONS, hasPermission, vertical);
+  if (patientQuery.isLoading) return <StateView status="loading" skeleton="detail" />;
+  if (patientQuery.isError) {
+    return (
+      <StateView
+        status="error"
+        title={t('states.error_title')}
+        retryLabel={t('states.retry')}
+        onRetry={() => patientQuery.refetch()}
+      />
+    );
+  }
+  if (!patient) return null;
+
+  const showChart = hasFeature(vertical, 'odontogram');
+  const sections = filterPatientTabs(SECTIONS, hasPermission, vertical);
+  const requested = searchParams.get('tab');
+  const section = sections.find((s) => s.key === requested)?.key ?? sections[0]?.key;
   const hasDebt = (balanceQuery.data?.balance ?? 0) > 0;
-  const sectionItems = visibleSections.map((s) => ({
+  const sectionItems = sections.map((s) => ({
     id: s.key,
     label: (
       <>
-        {t(s.labelKey)}
-        {s.key === 'finance' && hasDebt && (
-          <span style={{ color: 'var(--danger)', fontSize: 13, fontWeight: 700 }}>
+        {t(s.key === 'odontogram' && !showChart ? 'patientCard.section.procedures' : s.labelKey)}
+        {s.key === 'payments' && hasDebt && (
+          <span className={classes.debt}>
             {' · '}
             {t('patients.balance_debt')}
           </span>
@@ -145,120 +142,178 @@ export function PatientCard() {
       </>
     ),
   }));
-
-  // Faol bo'lim ko'rinmasa (ruxsat/vertical o'zgardi) — 'overview'ga qaytar.
-  useEffect(() => {
-    if (!visibleSections.some((s) => s.key === section)) setSection('overview');
-  }, [visibleSections, section]);
-
-  const subTabs = filterPatientTabs(SUBTABS[section] ?? [], hasPermission, vertical);
-  const activeSub = subTabs.some((s) => s.key === sub[section])
-    ? (sub[section] as string)
-    : (subTabs.find((s) => s.key === DEFAULT_SUB[section])?.key ?? subTabs[0]?.key ?? '');
-  const selectSub = (key: string) => setSub((p) => ({ ...p, [section]: key }));
-  const goTo = (sec: string, key: string) => {
-    setSection(sec);
-    setSub((p) => ({ ...p, [sec]: key }));
+  const openSection = (key: string) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', key);
+    setSearchParams(next, { replace: true });
   };
 
-  const subContent = (key: string): ReactNode => {
-    switch (key) {
-      case 'gen':
-        return patient ? <GeneralTab patient={patient} /> : null;
-      case 'med':
-        return <MedicalTab patientId={id} />;
-      case 'fam':
-        return <FamilyTab patientId={id} />;
-      case 'rec':
-        return <RecallTab patientId={id} />;
-      case 'odo':
-        return <OdontogramTab patientId={id} />;
-      case 'plan':
-        return <TreatmentPlansTab patientId={id} />;
-      case 'vis':
+  const closeModal = () => setModal(null);
+  const onSaved = () => {
+    notifications.show({ message: t('patientCard.saved') });
+    closeModal();
+  };
+
+  const sectionContent = (): ReactNode => {
+    switch (section) {
+      case 'odontogram':
+        return (
+          <Stack gap="md">
+            {showChart && <OdontogramTab patientId={id} />}
+            <TreatmentPlansTab patientId={id} />
+          </Stack>
+        );
+      case 'visits':
         return <VisitNotesTab patientId={id} />;
+      case 'payments':
+        return <PaymentsTab patientId={id} />;
+      case 'images':
+        return <PatientImagesTab patientId={id} />;
       case 'rx':
         return <PrescriptionsTab patientId={id} />;
+      case 'docs':
+        return <ConsentTab patientId={id} />;
       case 'lab':
         return <LabOrdersTab patientId={id} />;
-      case 'pay':
-        return <PaymentsTab patientId={id} />;
-      case 'img':
-        return <PatientImagesTab patientId={id} />;
-      case 'cons':
-        return <ConsentTab patientId={id} />;
       default:
-        return null;
+        return (
+          <StateView
+            status="forbidden"
+            title={t('patientCard.no_sections_title')}
+            description={t('patientCard.no_sections_desc')}
+          />
+        );
     }
   };
 
+  const sheets: Partial<Record<CardModal, { title: string; content: ReactNode }>> = {
+    info: {
+      title: t('patientCard.menu.info_title'),
+      content: <GeneralTab patient={patient} onSaved={onSaved} />,
+    },
+    medical: {
+      title: t('patientCard.anamnesis.title'),
+      content: (
+        <>
+          <AnamnesisCard patientId={id} canEdit={hasPermission('medical_record.edit')} />
+          <MedicalTab patientId={id} onSaved={onSaved} />
+        </>
+      ),
+    },
+    family: { title: t('patientCard.menu.family'), content: <FamilyTab patientId={id} /> },
+    recall: { title: t('patientCard.menu.recall'), content: <RecallTab patientId={id} /> },
+  };
+  const sheet = modal ? sheets[modal] : undefined;
+
   return (
-    <div>
-      {patient && (
-        <div style={{ marginBottom: 16 }}>
-          <PatientHeaderCard
-            patient={patient}
-            allergies={medical?.allergies ?? undefined}
-            onChangePhoto={canChangePhoto ? () => setPhotoOpen(true) : undefined}
-          />
-          {photoOpen && (
-            <PatientPhotoModal opened onClose={() => setPhotoOpen(false)} patientId={id} />
-          )}
-        </div>
+    <div className={classes.page}>
+      <PatientHeaderCard
+        patient={patient}
+        showDiscount={canCashier}
+        nextVisitAt={pickNextAppointment(appointmentsQuery.data ?? [])?.startTime}
+        actions={
+          <>
+            <Button onClick={() => setModal('info')}>{t('patientCard.menu.info')}</Button>
+            <Menu shadow="md" position="bottom-end" transitionProps={{ duration: 0 }}>
+              <Menu.Target>
+                <MantineButton variant="light" h={44} rightSection={<ChevronDown size={16} />}>
+                  {t('patients.more')}
+                </MantineButton>
+              </Menu.Target>
+              <Menu.Dropdown>
+                {hasPermission('medical_record.view') && (
+                  <Menu.Item
+                    leftSection={<ClipboardList size={16} />}
+                    onClick={() => setModal('medical')}
+                  >
+                    {t('patientCard.anamnesis.title')}
+                    <span className={classes.menuNote}>{t('patientCard.anamnesis.note')}</span>
+                  </Menu.Item>
+                )}
+                <Menu.Item leftSection={<Users size={16} />} onClick={() => setModal('family')}>
+                  {t('patientCard.menu.family')}
+                </Menu.Item>
+                {hasPermission('recall.view') && (
+                  <Menu.Item
+                    leftSection={<PhoneCall size={16} />}
+                    onClick={() => setModal('recall')}
+                  >
+                    {t('patientCard.menu.recall')}
+                  </Menu.Item>
+                )}
+                {canEdit && hasPermission('patient_image.upload') && (
+                  <Menu.Item leftSection={<Camera size={16} />} onClick={() => setModal('photo')}>
+                    {t('patientCard.photo_title')}
+                    <span className={classes.menuNote}>{t('patientCard.photo_note')}</span>
+                  </Menu.Item>
+                )}
+                {canEdit && patient.telegramLinked && (
+                  <Menu.Item
+                    leftSection={<MessageCircleOff size={16} />}
+                    onClick={() => setModal('telegram')}
+                  >
+                    {t('patientCard.telegram.unlink')}
+                  </Menu.Item>
+                )}
+                {hasPermission('patient.delete') && !patient.archived && (
+                  <Menu.Item
+                    color="red"
+                    leftSection={<Archive size={16} />}
+                    onClick={() => setModal('archive')}
+                  >
+                    {t('common.archive')}
+                  </Menu.Item>
+                )}
+              </Menu.Dropdown>
+            </Menu>
+          </>
+        }
+      />
+
+      {sections.length > 0 && (
+        <Tabs variant="pill" items={sectionItems} value={section ?? ''} onChange={openSection} />
       )}
+      <Suspense fallback={null}>{sectionContent()}</Suspense>
 
-      <Tabs items={sectionItems} value={section} onChange={setSection} />
-
-      <div style={{ marginTop: 20 }}>
-        {section === 'overview' && (
+      <ModalSheet
+        opened={!!sheet}
+        onClose={closeModal}
+        title={sheet?.title ?? ''}
+        closeLabel={t('common.close')}
+        size={720}
+      >
+        <Suspense fallback={null}>{sheet?.content}</Suspense>
+      </ModalSheet>
+      {modal === 'photo' && <PatientPhotoModal opened onClose={closeModal} patientId={id} />}
+      {modal === 'archive' && <ArchivePatientModal patient={patient} onClose={closeModal} />}
+      <ModalSheet
+        opened={modal === 'telegram'}
+        onClose={closeModal}
+        title={t('patientCard.telegram.title')}
+        closeLabel={t('common.close')}
+        size={440}
+        actions={
           <>
-            <PatientOverview
-              patientId={id}
-              onOpenPlan={() => goTo('treatment', 'plan')}
-              onUpdateAnamnesis={() => goTo('overview', 'med')}
-            />
-            {subTabs.length > 0 && (
-              <>
-                <h2
-                  style={{
-                    color: 'var(--text-2)',
-                    fontSize: 13,
-                    letterSpacing: '.04em',
-                    margin: '28px 0 8px',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {t('patientCard.details')}
-                </h2>
-                <Tabs
-                  items={subTabs.map((s) => ({ id: s.key, label: t(s.labelKey) }))}
-                  value={activeSub}
-                  onChange={selectSub}
-                  variant="pill"
-                />
-                <div style={{ marginTop: 16 }}>
-                  <Suspense fallback={null}>{subContent(activeSub)}</Suspense>
-                </div>
-              </>
-            )}
+            <Button onClick={closeModal}>{t('common.cancel')}</Button>
+            <Button
+              variant="danger"
+              disabled={unlinkTelegram.isPending}
+              onClick={() =>
+                unlinkTelegram.mutate(undefined, {
+                  onSuccess: () => {
+                    notifications.show({ message: t('patientCard.telegram.done') });
+                    closeModal();
+                  },
+                })
+              }
+            >
+              {t('patientCard.telegram.unlink')}
+            </Button>
           </>
-        )}
-        {section !== 'overview' && (
-          <>
-            {subTabs.length > 1 && (
-              <Tabs
-                items={subTabs.map((s) => ({ id: s.key, label: t(s.labelKey) }))}
-                value={activeSub}
-                onChange={selectSub}
-                variant="pill"
-              />
-            )}
-            <div style={{ marginTop: subTabs.length > 1 ? 16 : 0 }}>
-              <Suspense fallback={null}>{subContent(activeSub)}</Suspense>
-            </div>
-          </>
-        )}
-      </div>
+        }
+      >
+        {t('patientCard.telegram.hint')}
+      </ModalSheet>
     </div>
   );
 }

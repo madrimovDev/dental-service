@@ -1,6 +1,6 @@
 import { ApiError } from '@dental/api-client';
 import { ROLE_TEMPLATES } from '@dental/core';
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../../test-utils';
@@ -36,17 +36,21 @@ vi.mock('../patients.api', () => ({
       source: null,
       insurance: null,
       archived: false,
+      allergies: [{ type: 'medication', substance: 'Penitsillin', severity: 'severe' }],
+      telegramLinked: false,
     },
   }),
   useMedicalRecord: () => ({ data: h.medical }),
   usePatientBalance: () => ({ data: { balance: 250000, planDebt: 250000, nonPlanBalance: 0 } }),
   useConfirmMedicalRecord: () => ({ mutate: h.confirm, isPending: false }),
   useUpdateMedicalRecord: () => ({ mutate: vi.fn() }),
+  useUnlinkPatientTelegram: () => ({ mutate: vi.fn(), isPending: false }),
   usePatientRaw: () => ({ data: null }),
   useUpdatePatient: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
-vi.mock('@/features/clinical/clinical.api', () => ({
+vi.mock('@/features/clinical/clinical.api', async (orig) => ({
+  ...(await orig<typeof import('@/features/clinical/clinical.api')>()),
   useTreatmentPlans: () => ({
     data: h.plans.data,
     error: h.plans.error,
@@ -66,6 +70,11 @@ vi.mock('@/features/clinical/components/lab-orders/LabOrdersTab', () => ({
   LabOrdersTab: () => <div data-testid="lab-content" />,
 }));
 
+vi.mock('@/features/clinical/components/odontogram/OdontogramTab', () => ({
+  OdontogramTab: () => <div data-testid="odontogram-content" />,
+}));
+vi.mock('./tabs/MedicalTab', () => ({ MedicalTab: () => null }));
+
 vi.mock('@/stores/auth-store.ts', () => ({
   useAuthStore: () => ({ hasPermission: (code: string) => h.perms.includes(code) }),
 }));
@@ -78,7 +87,12 @@ const mount = () =>
     { route: '/patients/p1' },
   );
 
-describe('PatientCard — 4 bo’lim, rol bo’yicha (real rol shablonlari)', () => {
+const openAnamnesis = () => {
+  fireEvent.click(screen.getByRole('button', { name: 'Yana' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: /Sog'liq anketasi/ }));
+};
+
+describe('PatientCard — bo’limlar, rol bo’yicha (real rol shablonlari)', () => {
   beforeEach(() => {
     h.medical = {
       confirmedAt: null,
@@ -88,112 +102,77 @@ describe('PatientCard — 4 bo’lim, rol bo’yicha (real rol shablonlari)', ()
     h.confirm.mockReset();
   });
 
-  it('Doctor: Umumiy, Davolash va Hujjatlar bo’limlarini ko’radi', () => {
+  it('Doctor: To’lovlardan tashqari barcha bo’limlarni ko’radi', () => {
     h.perms = permsFor('doctor');
     mount();
-    expect(screen.getByRole('tab', { name: 'Umumiy' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Davolash' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Hujjatlar va rasmlar/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('tab').map((el) => el.textContent)).toEqual([
+      'Tishlar',
+      'Tashriflar',
+      'Suratlar',
+      'Retseptlar',
+      'Hujjatlar',
+      'Laboratoriya',
+    ]);
   });
 
-  it('allergiya banneri sarlavhada doimiy turadi (barcha bo’limlarda)', () => {
+  it('allergiya sarlavhada doimiy turadi (barcha bo’limlarda)', () => {
     h.perms = permsFor('doctor');
     mount();
-    const banner = screen.getAllByRole('alert')[0] as HTMLElement;
-    expect(banner).toHaveTextContent('Penitsillin');
-    fireEvent.click(screen.getByRole('tab', { name: 'Davolash' }));
-    expect(screen.getAllByRole('alert')[0]).toHaveTextContent('Penitsillin');
+    expect(screen.getByText(/Allergiya: Penitsillin/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Retseptlar' }));
+    expect(screen.getByText(/Allergiya: Penitsillin/)).toBeInTheDocument();
   });
 
-  it('Receptionist: «Davolash» bo’limi YO’Q, klinik bloklar o’rnida forbidden holati (bo’sh emas)', () => {
+  it('Receptionist: «Tishlar» bo’limi va sog’liq anketasi YO’Q, To’lovlar bor', () => {
     h.perms = permsFor('receptionist');
     h.medical = undefined; // medical_record.view yo'q — so'rov yuborilmaydi
     mount();
-    expect(screen.queryByRole('tab', { name: 'Davolash' })).not.toBeInTheDocument();
-    expect(screen.queryByText('Anamnez')).not.toBeInTheDocument();
-    expect(screen.queryByText('Faol reja')).not.toBeInTheDocument();
-    expect(document.querySelector('[data-state="forbidden"]')).not.toBeNull();
-    // Moliya (cashier.view) bor
-    expect(screen.getByRole('tab', { name: /Moliya/ })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Tishlar' })).not.toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /To'lovlar/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Yana' }));
+    expect(screen.queryByRole('menuitem', { name: /Sog'liq anketasi/ })).not.toBeInTheDocument();
   });
 
-  it('medical_record.view yo’q (FU-41: Branch Manager endi unga ega, shuning uchun shablondan olib tashlandi), lekin Davolash bo’limi bor — Retseptlar va Laboratoriya tab’lari ochiladi', async () => {
+  it('medical_record.view yo’q (FU-41: Branch Manager endi unga ega, shuning uchun shablondan olib tashlandi) — Retseptlar va Laboratoriya ochiladi', async () => {
     h.perms = permsFor('branch_manager').filter((p) => !p.startsWith('medical_record.'));
     h.medical = undefined;
     mount();
-    fireEvent.click(screen.getByRole('tab', { name: 'Davolash' }));
+    expect(screen.queryByRole('tab', { name: 'Tishlar' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Retseptlar' }));
     expect(await screen.findByTestId('rx-content')).toBeInTheDocument();
-    // klinik (medical_record) tab'lar ko'rinmaydi
-    expect(screen.queryByRole('tab', { name: 'Tish xaritasi' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('tab', { name: 'Lab buyurtmalar' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Laboratoriya' }));
     expect(await screen.findByTestId('lab-content')).toBeInTheDocument();
   });
 
-  it('Technician: lab_order.view bilan Davolash bo’limi va laboratoriya mazmuni ko’rinadi', async () => {
+  it('Technician: faqat Laboratoriya bo’limi va uning mazmuni ko’rinadi', async () => {
     h.perms = permsFor('technician');
     h.medical = undefined;
     mount();
-    fireEvent.click(screen.getByRole('tab', { name: 'Davolash' }));
+    expect(screen.getAllByRole('tab')).toHaveLength(1);
     expect(await screen.findByTestId('lab-content')).toBeInTheDocument();
     expect(screen.queryByTestId('rx-content')).not.toBeInTheDocument();
   });
 
-  it('Nurse: medical_record.view bor, edit yo’q — anamnez ko’rinadi, tasdiqlash tugmasi YO’Q', () => {
+  it('Nurse: medical_record.view bor, edit yo’q — anketa ko’rinadi, tasdiqlash tugmasi YO’Q', async () => {
     h.perms = permsFor('nurse');
     mount();
-    expect(screen.getByText('Anamnez')).toBeInTheDocument();
-    expect(screen.queryByText(/o.zgarish yo.q — tasdiqlash/i)).not.toBeInTheDocument();
+    openAnamnesis();
+    expect(await screen.findByText(/Hali to'ldirilmagan/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /tasdiqlash/i })).not.toBeInTheDocument();
   });
 
-  it('Doctor: «tasdiqlash» tugmasi mutatsiyani chaqiradi', () => {
+  it('Doctor: «tasdiqlash» tugmasi mutatsiyani chaqiradi', async () => {
     h.perms = permsFor('doctor');
     mount();
-    fireEvent.click(screen.getByRole('button', { name: /tasdiqlash/i }));
+    openAnamnesis();
+    fireEvent.click(await screen.findByRole('button', { name: /tasdiqlash/i }));
     expect(h.confirm).toHaveBeenCalledTimes(1);
   });
 
-  it('server 403 (rejalar) -> forbidden holati, «reja yo’q» emas', () => {
+  it('server 403 (rejalar) -> forbidden holati, «reja yo’q» emas', async () => {
     h.perms = permsFor('doctor');
     h.plans = { data: undefined, error: new ApiError('forbidden', 'no', 403) };
     mount();
-    expect(document.querySelector('[data-state="forbidden"]')).not.toBeNull();
-    expect(screen.queryByText(/Faol davolash rejasi yo.q/)).not.toBeInTheDocument();
-  });
-
-  it('faol reja: progress + bugungi bosqich', () => {
-    h.perms = permsFor('doctor');
-    h.plans = {
-      data: [
-        {
-          id: 'pl1',
-          title: 'Protez (26)',
-          status: 'in_progress',
-          createdAt: '2026-10-01T00:00:00Z',
-          stages: [
-            {
-              id: 's1',
-              sequence: 1,
-              status: 'completed',
-              serviceName: 'Tayyorlash',
-              cost: '100000',
-              toothNumbers: [26],
-            },
-            {
-              id: 's2',
-              sequence: 2,
-              status: 'pending',
-              serviceName: 'Doimiy tojni o’rnatish',
-              cost: '800000',
-              toothNumbers: [26],
-            },
-          ],
-        },
-      ],
-      error: null,
-    };
-    mount();
-    expect(screen.getByText(/Protez \(26\)/)).toBeInTheDocument();
-    expect(screen.getByText('Doimiy tojni o’rnatish')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /2 bosqichdan 1 tasi/ })).toBeInTheDocument();
+    await waitFor(() => expect(document.querySelector('[data-state="forbidden"]')).not.toBeNull());
   });
 });

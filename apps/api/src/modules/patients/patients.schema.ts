@@ -212,7 +212,7 @@ const patientAllergiesSchema = z.array(
 );
 
 export const patientDetailDtoSchema = patientDtoSchema
-  .extend({ allergies: patientAllergiesSchema })
+  .extend({ allergies: patientAllergiesSchema, telegramLinked: z.boolean() })
   .openapi('PatientDetail');
 export type PatientDetailDto = z.infer<typeof patientDetailDtoSchema>;
 
