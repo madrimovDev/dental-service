@@ -453,12 +453,12 @@ export function CalendarScreen() {
 
   const rail = (
     <div data-testid="calendar-rail" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {selected != null && (
+      {selected != null && dialog == null && (
         <AppointmentPanel
           appointment={selected}
           patientName={patientName(selected.patientId)}
           doctorName={doctorNameMap.get(selected.doctorId) ?? '—'}
-          serviceNames={(selected.serviceIds ?? []).map((id) => serviceNameMap.get(id) ?? id)}
+          serviceNames={(selected.serviceIds ?? []).flatMap((id) => serviceNameMap.get(id) ?? [])}
           canEdit={hasPermission('appointment.edit')}
           canCancel={hasPermission('appointment.cancel')}
           canOpenPatient={hasPermission('patient.view')}

@@ -1,8 +1,12 @@
-import { Button, IconButton, StatusPill } from '@dental/ui';
-import { X } from 'lucide-react';
+import { Button, ModalSheet, StatusPill } from '@dental/ui';
+import { Alert } from '@mantine/core';
+import { AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { usePatientRaw } from '@/features/patients';
+import { useMedicalRecord } from '@/features/patients/patients.api';
 import { formatDayMonth } from '@/lib/format';
+import { useAuthStore } from '@/stores/auth-store.ts';
 import { localTimeLabel } from '../appointments.mappers';
 import type { Appointment, AppointmentStatus } from '../appointments.types';
 import classes from './AppointmentPanel.module.css';
@@ -76,6 +80,13 @@ export function AppointmentPanel({
   onMove?: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const { hasPermission } = useAuthStore();
+  const { data: patient } = usePatientRaw(canOpenPatient ? appointment.patientId : '');
+  const { data: medical } = useMedicalRecord(
+    hasPermission('medical_record.view') ? appointment.patientId : '',
+  );
+  const phone = hasPermission('patient.view_pii') ? patient?.phone : null;
+  const allergies = (medical?.allergies ?? []).map((a) => a.substance).join(', ');
   const canMove = onMove != null && canEdit && CAN_MOVE.has(appointment.status);
   const status = appointment.status;
   const next = NEXT[status];
@@ -111,84 +122,95 @@ export function AppointmentPanel({
       }));
 
   return (
-    <section
-      className={classes.root}
-      aria-labelledby="appt-panel-h"
-      data-testid="appointment-panel"
+    <ModalSheet
+      opened
+      onClose={onClose}
+      title={t('calendar.panel_title')}
+      closeLabel={t('calendar.panel_close')}
     >
-      <div className={classes.head}>
-        <div className={classes.headText}>
-          <span className={classes.eyebrow}>{t('calendar.panel_title')}</span>
-          <h2 id="appt-panel-h" className={classes.patient}>
-            {patientName}
-          </h2>
-          <span className={classes.meta}>
-            <span className={classes.mono}>
-              {localTimeLabel(appointment.startTime)}–{localTimeLabel(appointment.endTime)}
-            </span>{' '}
-            · {doctorName}
-            {serviceNames.length > 0 ? ` · ${serviceNames.join(', ')}` : ''}
-          </span>
-        </div>
-        <IconButton label={t('calendar.panel_close')} onClick={onClose}>
-          <X />
-        </IconButton>
-      </div>
-
-      <div>
-        <StatusPill status={PILL[status]}>{t(`appointments.status.${status}`)}</StatusPill>
-      </div>
-
-      {(next != null || abortable || canOpenPatient) && (
-        <div className={classes.actions}>
-          <span className={classes.actionsLabel}>{t('calendar.next_step')}</span>
-          {canEdit && next != null && (
-            <Button variant="primary" size="lg" block onClick={() => onStatus(next.to)}>
-              {t(next.labelKey)}
-            </Button>
-          )}
-          <div className={classes.grid}>
-            {canOpenPatient && (
-              <Link to={`/patients/${appointment.patientId}`} className={classes.link}>
-                {t('calendar.action_patient_card')}
-              </Link>
-            )}
-            {canEdit && abortable && (
-              <Button variant="danger" onClick={onNoShow}>
-                {t('calendar.action_no_show')}
-              </Button>
-            )}
-            {canCancel && abortable && (
-              <Button variant="danger" onClick={onCancel}>
-                {t('calendar.action_cancel')}
-              </Button>
-            )}
+      <div className={classes.root} data-testid="appointment-panel">
+        <div className={classes.head}>
+          <div className={classes.headText}>
+            <h2 className={classes.patient}>{patientName}</h2>
+            {phone && <span className={classes.meta}>{phone}</span>}
           </div>
+          {canOpenPatient && (
+            <Link to={`/patients/${appointment.patientId}`} className={classes.link}>
+              {t('calendar.action_patient_card')}
+            </Link>
+          )}
         </div>
-      )}
 
-      {canMove && (
-        <div className={classes.actions}>
-          <Button variant="default" onClick={onMove}>
-            {t('appointments.move_action')}
-          </Button>
+        {allergies && (
+          <Alert color="red" variant="light" icon={<AlertTriangle size={16} />}>
+            {t('calendar.allergy')}: {allergies}
+          </Alert>
+        )}
+
+        <span className={classes.meta}>
+          <span className={classes.mono}>
+            {fmt(appointment.startTime)}–{localTimeLabel(appointment.endTime)}
+          </span>{' '}
+          · {doctorName}
+          {serviceNames.length > 0 ? ` · ${serviceNames.join(', ')}` : ''}
+        </span>
+
+        {status === 'cancelled' && appointment.cancellationReason && (
+          <span className={classes.meta}>
+            {t('appointments.cancel_reason')}: {appointment.cancellationReason}
+          </span>
+        )}
+
+        <div>
+          <StatusPill status={PILL[status]}>{t(`appointments.status.${status}`)}</StatusPill>
         </div>
-      )}
 
-      <ol className={classes.history} aria-label={t('calendar.history')}>
-        {steps.map(({ s, state }) => (
-          <li key={s} className={classes.step} data-state={state}>
-            <b className={classes.mark} aria-hidden="true">
-              {state === 'done' ? '✓' : state === 'todo' ? '○' : '●'}
-            </b>
-            <span>
-              {s === 'scheduled'
-                ? t(HISTORY_KEY[s], { date: fmt(appointment.createdAt) })
-                : t(HISTORY_KEY[s])}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </section>
+        {((canEdit && (next != null || abortable)) || (canCancel && abortable)) && (
+          <div className={classes.actions}>
+            <span className={classes.actionsLabel}>{t('calendar.next_step')}</span>
+            {canEdit && next != null && (
+              <Button variant="primary" size="lg" block onClick={() => onStatus(next.to)}>
+                {t(next.labelKey)}
+              </Button>
+            )}
+            <div className={classes.grid}>
+              {canEdit && abortable && (
+                <Button variant="danger" onClick={onNoShow}>
+                  {t('calendar.action_no_show')}
+                </Button>
+              )}
+              {canCancel && abortable && (
+                <Button variant="danger" onClick={onCancel}>
+                  {t('calendar.action_cancel')}
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {canMove && (
+          <div className={classes.actions}>
+            <Button variant="default" onClick={onMove}>
+              {t('appointments.move_action')}
+            </Button>
+          </div>
+        )}
+
+        <ol className={classes.history} aria-label={t('calendar.history')}>
+          {steps.map(({ s, state }) => (
+            <li key={s} className={classes.step} data-state={state}>
+              <b className={classes.mark} aria-hidden="true">
+                {state === 'done' ? '✓' : state === 'todo' ? '○' : '●'}
+              </b>
+              <span>
+                {s === 'scheduled'
+                  ? t(HISTORY_KEY[s], { date: fmt(appointment.createdAt) })
+                  : t(HISTORY_KEY[s])}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </ModalSheet>
   );
 }

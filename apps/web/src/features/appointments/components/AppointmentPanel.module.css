@@ -2,11 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
   font-family: var(--font-sans);
 }
 
@@ -22,11 +17,6 @@
   gap: 2px;
   min-width: 0;
   flex: 1;
-}
-
-.eyebrow {
-  font-size: var(--text-xs);
-  color: var(--ink-3);
 }
 
 .patient {
@@ -70,6 +60,7 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
+  padding: 0 14px;
   border-radius: 10px;
   border: 1px solid var(--border-strong, var(--border));
   background: var(--surface);

@@ -1895,7 +1895,8 @@
       "patient": "Bemor bekor qildi",
       "doctor": "Shifokor kelolmaydi",
       "mistake": "Xato yozilgan"
-    }
+    },
+    "allergy": "Allergiya"
   },
   "booking": {
     "title": "Yangi yozilish",
