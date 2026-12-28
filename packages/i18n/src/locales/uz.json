@@ -1719,13 +1719,6 @@
       "empty": "Bemorda qayta chaqirish yo'q",
       "create": "Qayta chaqirish qo'shish"
     },
-    "form": {
-      "reason": "Sabab",
-      "due_date": "Muddat sanasi",
-      "interval_months": "Interval (oy)",
-      "notes": "Izoh",
-      "submit": "Saqlash"
-    },
     "kpi": {
       "pending": "Kutilmoqda",
       "contacted": "Bog'lanilgan",
@@ -1740,6 +1733,20 @@
       "failed": "Yuborilmadi",
       "replied": "Javob keldi",
       "none": "—"
+    },
+    "dialog": {
+      "term": "Qachon chaqirilsin",
+      "term_3": "3 oydan keyin",
+      "term_6": "6 oydan keyin",
+      "term_12": "1 yildan keyin",
+      "term_none": "Chaqirilmasin",
+      "reason": "Nima uchun",
+      "reason_exam": "Ko‘rik",
+      "reason_cleaning": "Tish tozalash",
+      "reason_implant": "Implantni tekshirish",
+      "none_note": "Ochiq profilaktik chaqiruv yopiladi.",
+      "none_empty": "Ochiq profilaktik chaqiruv yo‘q.",
+      "saved": "Saqlandi"
     }
   },
   "plans": {
@@ -1843,7 +1850,6 @@
     "action_patient_card": "Bemor kartasi",
     "undo": "Qaytarish",
     "seconds": "s",
-    "marked_no_show": "{{name}} — Kelmadi",
     "marked_cancelled": "{{name}} — Bekor qilindi",
     "history": "Holat tarixi",
     "history_booked": "Yozildi — {{date}}",
@@ -3018,5 +3024,24 @@
     "doctorPlaceholder": "Shifokorni tanlang",
     "notPractitionerTitle": "Vizit yozuvini faqat shifokor yaratadi",
     "notPractitionerBody": "Sizning rolingiz shifokor emas va boshqa shifokor nomidan yozish ruxsati yo'q."
+  },
+  "noShow": {
+    "title": "Bemor kelmadi",
+    "time": "Vaqti",
+    "previous": "Oldin necha marta kelmagan",
+    "reason": "Sababi",
+    "reason_silent": "Aytmagan",
+    "reason_sick": "Kasal bo‘lgan",
+    "reason_forgot": "Unutgan",
+    "reason_other": "Boshqa",
+    "count": "Hisobga olinsinmi",
+    "count_yes": "Ha, uzrsiz",
+    "count_no": "Yo‘q, uzrli",
+    "future_note": "Yozilish vaqti hali kelmagan — bemor hisobiga yozilmaydi.",
+    "submit": "Kelmadi deb belgilash",
+    "done": "Belgilandi",
+    "recorded": "Bu {{n}}-marta.",
+    "not_recorded": "Bemor hisobiga yozilmadi.",
+    "waive_failed": "Kelmadi deb belgilandi, lekin uzrli deb qayd etilmadi."
   }
 }

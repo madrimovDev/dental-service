@@ -41,6 +41,7 @@ import { AppointmentPanel } from './AppointmentPanel';
 import { CalendarGrid } from './CalendarGrid';
 import { DayStatsCard } from './DayStatsCard';
 import { FreeSlotsCard } from './FreeSlotsCard';
+import { NoShowDialog } from './NoShowDialog';
 import { StatusLegend } from './StatusLegend';
 import { WaitlistCard } from './WaitlistCard';
 import { WeekGrid } from './WeekGrid';
@@ -75,6 +76,7 @@ export function CalendarScreen() {
   /** FT-05.1: bo'sh katak / bo'sh slot → yangi yozilish (doktor, filial, sana, vaqt oldindan). */
   const canCreate = hasPermission('appointment.create');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [noShowFor, setNoShowFor] = useState<Appointment | null>(null);
   /** FT-05.4: zoom 3 daraja (slot balandligi), `localStorage`da. */
   const [zoom, setZoom] = useState<CalendarZoom>(() =>
     readStoredZoom(typeof window === 'undefined' ? undefined : window.localStorage),
@@ -317,36 +319,22 @@ export function CalendarScreen() {
   // Sahifadan chiqilsa kutilayotgan amal yo'qolmaydi — bajariladi (UndoToast unmount'da commit qilmaydi).
   useEffect(() => () => flushPending(), [flushPending]);
 
-  const startUndoable = (
-    appt: Appointment,
-    status: 'no_show' | 'cancelled',
-    commit: () => void,
-  ) => {
+  const startUndoable = (appt: Appointment, commit: () => void) => {
     flushPending(); // oldingi kutilayotgan amal bo'lsa — avval uni yakunla
-    setOverrides((prev) => ({ ...prev, [appt.id]: status }));
+    setOverrides((prev) => ({ ...prev, [appt.id]: 'cancelled' }));
     const action: PendingAction = {
-      key: `${appt.id}:${status}`,
+      key: `${appt.id}:cancelled`,
       id: appt.id,
-      status,
-      label: t(status === 'no_show' ? 'calendar.marked_no_show' : 'calendar.marked_cancelled', {
-        name: patientName(appt.patientId),
-      }),
+      status: 'cancelled',
+      label: t('calendar.marked_cancelled', { name: patientName(appt.patientId) }),
       commit,
     };
     pendingRef.current = action;
     setPending(action);
   };
 
-  const markNoShow = (appt: Appointment) =>
-    startUndoable(appt, 'no_show', () =>
-      statusMut.mutate(
-        { id: appt.id, status: 'no_show' },
-        { onError: () => clearOverride(appt.id) },
-      ),
-    );
-
   const markCancelled = (appt: Appointment) =>
-    startUndoable(appt, 'cancelled', () =>
+    startUndoable(appt, () =>
       cancelMut.mutate({ id: appt.id }, { onError: () => clearOverride(appt.id) }),
     );
 
@@ -475,7 +463,7 @@ export function CalendarScreen() {
           canCancel={hasPermission('appointment.cancel')}
           canOpenPatient={hasPermission('patient.view')}
           onStatus={(to) => changeStatus(selected, to)}
-          onNoShow={() => markNoShow(selected)}
+          onNoShow={() => setNoShowFor(selected)}
           onCancel={() => markCancelled(selected)}
           onClose={closeDetail}
           doctors={doctors ?? []}
@@ -713,6 +701,13 @@ export function CalendarScreen() {
         </Drawer>
       )}
 
+      {noShowFor && (
+        <NoShowDialog
+          appointment={noShowFor}
+          patientName={patientName(noShowFor.patientId)}
+          onClose={() => setNoShowFor(null)}
+        />
+      )}
       {pending != null && (
         <UndoToast
           key={pending.key}
