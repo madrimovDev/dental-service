@@ -1291,7 +1291,8 @@
     "day_total": "Kun jami",
     "move_title": "Vaqtini ko'chirish",
     "move_current": "Hozirgi vaqti",
-    "tomorrow": "Ertaga"
+    "tomorrow": "Ertaga",
+    "create_patient": "Bemor yozish"
   },
   "schedule": {
     "title": "Ish jadvali",
@@ -1887,7 +1888,6 @@
     "zoom_compact": "Kichik",
     "zoom_normal": "Oddiy",
     "zoom_comfortable": "Katta",
-    "rail_open": "Panel",
     "cancel_title": "Yozilishni bekor qilish",
     "cancelled_title": "Yozilish bekor qilindi",
     "rebook": "Boshqa vaqtga yozish",

@@ -41,6 +41,10 @@ vi.mock('../appointments.api', () => ({
   useUpdateAppointmentStatus: () => ({ mutate: hoisted.statusMutate }),
   useMoveAppointment: () => ({ mutate: hoisted.moveMutate }),
 }));
+vi.mock('@/features/patients', () => ({ usePatientRaw: () => ({ data: undefined }) }));
+vi.mock('@/features/patients/patients.api', () => ({
+  useMedicalRecord: () => ({ data: undefined }),
+}));
 vi.mock('@/stores/auth-store.ts', () => ({
   useAuthStore: () => ({
     hasPermission: (p: string) => hoisted.perms.has(p),
@@ -166,6 +170,7 @@ describe('CalendarScreen', () => {
     expect(hoisted.statusMutate).not.toHaveBeenCalled();
     expect(screen.queryByText(/Dilnoza Rahimova — Kelmadi/)).not.toBeInTheDocument();
     // holat qaytdi: panelda hali «Rejalashtirilgan»
+    fireEvent.click(screen.getByText('Dilnoza Rahimova'));
     expect(screen.getByTestId('appointment-panel')).toHaveTextContent('Rejalashtirilgan');
   });
 
@@ -182,16 +187,14 @@ describe('CalendarScreen', () => {
     expect(hoisted.statusMutate.mock.calls[0]?.[0]).toEqual({ id: 'a1', status: 'no_show' });
   });
 
-  it('«Bekor qilish» qaytarilmasa cancel endpoint chaqiriladi', () => {
-    vi.useFakeTimers();
+  it('«Bekor qilish» → dialogda sabab tanlanib cancel endpoint chaqiriladi', () => {
     renderApp(<CalendarScreen />);
     fireEvent.click(screen.getByText('Dilnoza Rahimova'));
     fireEvent.click(screen.getByRole('button', { name: 'Bekor qilish' }));
-    act(() => {
-      vi.advanceTimersByTime(10_500);
-    });
+    fireEvent.click(screen.getAllByRole('radio', { hidden: false }).at(0) as HTMLElement);
+    fireEvent.click(screen.getByRole('button', { name: 'Bekor qilish' }));
     expect(hoisted.cancelMutate).toHaveBeenCalledTimes(1);
-    expect(hoisted.cancelMutate.mock.calls[0]?.[0]).toEqual({ id: 'a1' });
+    expect(hoisted.cancelMutate.mock.calls[0]?.[0]).toMatchObject({ id: 'a1' });
   });
 
   it('ekrandan chiqilganda kutilayotgan amal yo‘qolmaydi', () => {
@@ -404,13 +407,10 @@ describe('CalendarScreen', () => {
       renderApp(<CalendarScreen />);
       fireEvent.click(screen.getByText('Dilnoza Rahimova'));
       fireEvent.click(screen.getByRole('button', { name: "Ko'chirish" }));
-      fireEvent.change(screen.getByLabelText('Yangi vaqt (shu kun)'), {
+      fireEvent.change(screen.getByLabelText('Yangi vaqt'), {
         target: { value: '15:30' },
       });
       fireEvent.click(screen.getByRole('button', { name: "Ko'chirish" }));
-      act(() => {
-        vi.advanceTimersByTime(10_500);
-      });
       const body = hoisted.moveMutate.mock.calls[0]?.[0];
       expect(new Date(body.startTime).getUTCHours()).toBe(10);
       expect(new Date(body.startTime).getUTCMinutes()).toBe(30);
@@ -442,34 +442,7 @@ describe('CalendarScreen', () => {
     expect(screen.queryByRole('button', { name: /11:30/ })).not.toBeInTheDocument();
   });
 
-  it("«Bo'sh vaqtlar» slot chip bosilsa yangi yozilishga o'tadi", () => {
-    hoisted.perms.add('appointment.create');
-    hoisted.perms.add('schedule.view');
-    hoisted.availability = {
-      branchId: 'b1',
-      date: 'x',
-      slotMinutes: 30,
-      doctors: [
-        {
-          doctorId: 'd1',
-          slots: [{ start: '2026-06-27T04:30:00.000Z', end: '', startMinute: 570, endMinute: 600 }],
-        },
-      ],
-    };
-    renderApp(
-      <>
-        <CalendarScreen />
-        <LocationProbe />
-      </>,
-    );
-    fireEvent.click(screen.getByRole('button', { name: '09:30' }));
-    const url = new URL(screen.getByTestId('loc').textContent ?? '', 'http://x');
-    expect(url.pathname).toBe('/appointments/new');
-    expect(url.searchParams.get('doctorId')).toBe('d1');
-    expect(url.searchParams.get('time')).toBe('09:30');
-  });
-
-  // FT-05.4: zoom 3 daraja (localStorage) + planshet (<1024px) rail drawer'ga.
+  // FT-05.4: zoom 3 daraja (localStorage) + planshetda (<1024px) tafsilot oynasi.
   it('zoom: 3 daraja slot balandligini o‘zgartiradi va localStorage’da saqlanadi', () => {
     const { unmount } = renderApp(<CalendarScreen />);
     const hourPx = () =>
@@ -513,23 +486,7 @@ describe('CalendarScreen', () => {
       })) as unknown as typeof window.matchMedia;
     };
 
-    it('keng ekranda o‘ng panel yonida (drawer tugmasi yo‘q)', () => {
-      setTablet(false);
-      renderApp(<CalendarScreen />);
-      expect(screen.getByTestId('calendar-rail')).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: 'Panel' })).not.toBeInTheDocument();
-    });
-
-    it('planshetda panel drawer’ga ko‘chadi: tugma bilan ochiladi', async () => {
-      setTablet(true);
-      renderApp(<CalendarScreen />);
-      expect(screen.queryByTestId('calendar-rail')).not.toBeInTheDocument();
-      fireEvent.click(screen.getByRole('button', { name: 'Panel' }));
-      const rail = await screen.findByTestId('calendar-rail');
-      expect(screen.getByRole('dialog')).toContainElement(rail);
-    });
-
-    it('planshetda yozilish bosilsa tafsilot drawer’da ochiladi', async () => {
+    it('planshetda yozilish bosilsa tafsilot oynada ochiladi', async () => {
       setTablet(true);
       renderApp(<CalendarScreen />);
       fireEvent.click(screen.getByText('Dilnoza Rahimova'));

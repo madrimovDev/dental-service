@@ -1291,7 +1291,8 @@
     "day_total": "Всего за день",
     "move_title": "Перенос записи",
     "move_current": "Текущее время",
-    "tomorrow": "Завтра"
+    "tomorrow": "Завтра",
+    "create_patient": "Записать пациента"
   },
   "schedule": {
     "title": "График работы",
@@ -1887,7 +1888,6 @@
     "zoom_compact": "Мелко",
     "zoom_normal": "Обычно",
     "zoom_comfortable": "Крупно",
-    "rail_open": "Панель",
     "cancel_title": "Отмена записи",
     "cancelled_title": "Запись отменена",
     "rebook": "Записать на другое время",

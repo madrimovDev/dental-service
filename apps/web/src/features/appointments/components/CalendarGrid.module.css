@@ -164,7 +164,7 @@ button.gridLine:focus-visible {
   position: absolute;
   left: 3px;
   right: 3px;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   padding: 5px 9px;
   font-size: var(--text-xs);
   text-align: left;
@@ -175,7 +175,7 @@ button.gridLine:focus-visible {
   /* doktor-toni: soft bg + tone border-left (inline --tone / --tone-soft) */
   background: var(--tone-soft, var(--primary-soft));
   border: 1px solid var(--border);
-  border-left: 3px solid var(--tone, var(--primary));
+  border-left: 4px solid var(--tone, var(--primary));
   color: var(--ink);
 }
 
