@@ -648,6 +648,11 @@ export function CalendarScreen() {
           patientName={patientName(dialog.appointment.patientId)}
           onClose={() => setDialog(null)}
           onSuccess={closeDetail}
+          onRebook={() =>
+            navigate(
+              `/appointments/new?date=${pivotKey}&patientId=${dialog.appointment.patientId}&doctorId=${dialog.appointment.doctorId}&branchId=${dialog.appointment.branchId}`,
+            )
+          }
         />
       )}
 

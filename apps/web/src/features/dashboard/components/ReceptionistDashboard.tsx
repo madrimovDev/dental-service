@@ -76,7 +76,7 @@ export function ReceptionistDashboard() {
   const range = useTodayRange();
   const appointments = useAppointments(
     { branchId: activeBranchId ?? undefined, ...range },
-    { enabled: canAppointment },
+    { enabled: canAppointment, refetchInterval: 30_000 },
   );
   const queue = useQueueToday(canQueue ? activeBranchId : null);
   const candidates = useCheckInCandidates(activeBranchId, canCheckIn);
@@ -219,6 +219,7 @@ export function ReceptionistDashboard() {
     tickets.length === 0 &&
     expected.length === 0 &&
     toPay.length === 0 &&
+    (!canCheckIn || candidates.data !== undefined) &&
     (!canCashier || pendingVisits.data !== undefined);
   const polled = [appointments, queue, candidates, pendingVisits];
   const stale = polled.some((q) => q.isRefetchError);

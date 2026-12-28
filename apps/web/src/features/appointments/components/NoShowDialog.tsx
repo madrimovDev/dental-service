@@ -15,11 +15,13 @@ export function NoShowDialog({
   patientName,
   onClose,
   onSuccess,
+  onRebook,
 }: {
   appointment: Appointment;
   patientName: string;
   onClose: () => void;
   onSuccess: () => void;
+  onRebook: () => void;
 }) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
@@ -27,6 +29,7 @@ export function NoShowDialog({
   const markNoShow = useMarkNoShow();
   const [reason, setReason] = useState<string>('silent');
   const [excused, setExcused] = useState(false);
+  const [done, setDone] = useState(false);
 
   const counts =
     appointment.status === 'in_progress' || new Date(appointment.startTime).getTime() <= Date.now();
@@ -55,7 +58,8 @@ export function NoShowDialog({
             });
           }
           onSuccess();
-          onClose();
+          if (hasPermission('appointment.create')) setDone(true);
+          else onClose();
         },
       },
     );
@@ -72,7 +76,7 @@ export function NoShowDialog({
         minute: '2-digit',
       }),
     ],
-    [t('noShow.previous'), previous ?? '—'],
+    ...(done ? [] : [[t('noShow.previous'), previous ?? '—']]),
   ];
 
   const choice = (
@@ -101,17 +105,26 @@ export function NoShowDialog({
     <ModalSheet
       opened
       onClose={onClose}
-      title={t('noShow.title')}
+      title={t(done ? 'noShow.done' : 'noShow.title')}
       closeLabel={t('common.close')}
       actions={
-        <>
-          <Button variant="default" onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button color="red" onClick={submit} loading={markNoShow.isPending}>
-            {t('noShow.submit')}
-          </Button>
-        </>
+        done ? (
+          <>
+            <Button variant="default" onClick={onRebook}>
+              {t('calendar.rebook')}
+            </Button>
+            <Button onClick={onClose}>{t('common.close')}</Button>
+          </>
+        ) : (
+          <>
+            <Button variant="default" onClick={onClose}>
+              {t('common.cancel')}
+            </Button>
+            <Button color="red" onClick={submit} loading={markNoShow.isPending}>
+              {t('noShow.submit')}
+            </Button>
+          </>
+        )
       }
     >
       {rows.map(([label, value]) => (
@@ -124,21 +137,25 @@ export function NoShowDialog({
           </Text>
         </Group>
       ))}
-      {choice(
-        t('noShow.reason'),
-        reason,
-        setReason,
-        REASONS.map((v) => [v, t(`noShow.reason_${v}`)]),
-      )}
-      {counts ? (
-        choice(t('noShow.count'), excused ? 'no' : 'yes', (v) => setExcused(v === 'no'), [
-          ['yes', t('noShow.count_yes')],
-          ['no', t('noShow.count_no')],
-        ])
-      ) : (
-        <Text size="sm" c="var(--ink-3)">
-          {t('noShow.future_note')}
-        </Text>
+      {!done && (
+        <>
+          {choice(
+            t('noShow.reason'),
+            reason,
+            setReason,
+            REASONS.map((v) => [v, t(`noShow.reason_${v}`)]),
+          )}
+          {counts ? (
+            choice(t('noShow.count'), excused ? 'no' : 'yes', (v) => setExcused(v === 'no'), [
+              ['yes', t('noShow.count_yes')],
+              ['no', t('noShow.count_no')],
+            ])
+          ) : (
+            <Text size="sm" c="var(--ink-3)">
+              {t('noShow.future_note')}
+            </Text>
+          )}
+        </>
       )}
     </ModalSheet>
   );
