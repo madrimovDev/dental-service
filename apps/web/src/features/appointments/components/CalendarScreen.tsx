@@ -13,7 +13,6 @@ import {
   useAppointments,
   useBranchAvailability,
   useBranches,
-  useCancelAppointment,
   useDoctors,
   useMoveAppointment,
   useServices,
@@ -39,6 +38,7 @@ import {
 import type { Appointment, AppointmentStatus, CalendarEvent } from '../appointments.types';
 import { AppointmentPanel } from './AppointmentPanel';
 import { CalendarGrid } from './CalendarGrid';
+import { CancelDialog } from './CancelDialog';
 import { DayStatsCard } from './DayStatsCard';
 import { FreeSlotsCard } from './FreeSlotsCard';
 import { MoveDialog } from './MoveDialog';
@@ -76,7 +76,10 @@ export function CalendarScreen() {
   /** FT-05.1: bo'sh katak / bo'sh slot → yangi yozilish (doktor, filial, sana, vaqt oldindan). */
   const canCreate = hasPermission('appointment.create');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [dialog, setDialog] = useState<{ kind: 'move'; appointment: Appointment } | null>(null);
+  const [dialog, setDialog] = useState<{
+    kind: 'move' | 'cancel';
+    appointment: Appointment;
+  } | null>(null);
   /** FT-05.4: zoom 3 daraja (slot balandligi), `localStorage`da. */
   const [zoom, setZoom] = useState<CalendarZoom>(() =>
     readStoredZoom(typeof window === 'undefined' ? undefined : window.localStorage),
@@ -135,7 +138,6 @@ export function CalendarScreen() {
   const { data: doctors } = useDoctors(branchId ?? undefined);
   const { data: servicesData } = useServices({ enabled: hasPermission('service.view') });
   const { data: branchesData } = useBranches();
-  const cancelMut = useCancelAppointment();
   const statusMut = useUpdateAppointmentStatus();
   const moveMut = useMoveAppointment();
   const canViewSchedule = hasPermission('schedule.view');
@@ -319,18 +321,14 @@ export function CalendarScreen() {
   // Sahifadan chiqilsa kutilayotgan amal yo'qolmaydi — bajariladi (UndoToast unmount'da commit qilmaydi).
   useEffect(() => () => flushPending(), [flushPending]);
 
-  const startUndoable = (
-    appt: Appointment,
-    status: 'no_show' | 'cancelled',
-    commit: () => void,
-  ) => {
+  const startUndoable = (appt: Appointment, status: 'no_show', commit: () => void) => {
     flushPending(); // oldingi kutilayotgan amal bo'lsa — avval uni yakunla
     setOverrides((prev) => ({ ...prev, [appt.id]: status }));
     const action: PendingAction = {
       key: `${appt.id}:${status}`,
       id: appt.id,
       status,
-      label: t(status === 'no_show' ? 'calendar.marked_no_show' : 'calendar.marked_cancelled', {
+      label: t('calendar.marked_no_show', {
         name: patientName(appt.patientId),
       }),
       commit,
@@ -347,12 +345,6 @@ export function CalendarScreen() {
       ),
     );
 
-  const markCancelled = (appt: Appointment) =>
-    startUndoable(appt, 'cancelled', () =>
-      cancelMut.mutate({ id: appt.id }, { onError: () => clearOverride(appt.id) }),
-    );
-
-  /** 409 va boshqa xatolar → aniq xabar (joyiga qaytadi). */
   const moveErrorMessage = (err: unknown): string => {
     const key = appointmentErrorKey(err);
     return t(key === 'common.error' ? 'appointments.move_failed' : key);
@@ -472,7 +464,10 @@ export function CalendarScreen() {
           canOpenPatient={hasPermission('patient.view')}
           onStatus={(to) => changeStatus(selected, to)}
           onNoShow={() => markNoShow(selected)}
-          onCancel={() => markCancelled(selected)}
+          onCancel={() => {
+            flushPending();
+            setDialog({ kind: 'cancel', appointment: selected });
+          }}
           onClose={closeDetail}
           onMove={() => {
             flushPending();
@@ -713,6 +708,19 @@ export function CalendarScreen() {
           appointment={dialog.appointment}
           patientName={patientName(dialog.appointment.patientId)}
           onClose={() => setDialog(null)}
+        />
+      )}
+
+      {dialog?.kind === 'cancel' && (
+        <CancelDialog
+          appointment={dialog.appointment}
+          patientName={patientName(dialog.appointment.patientId)}
+          onClose={() => setDialog(null)}
+          onRebook={() =>
+            navigate(
+              `/appointments/new?patientId=${dialog.appointment.patientId}&doctorId=${dialog.appointment.doctorId}&branchId=${dialog.appointment.branchId}`,
+            )
+          }
         />
       )}
 

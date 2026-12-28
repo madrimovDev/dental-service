@@ -1872,7 +1872,6 @@
     "undo": "Вернуть",
     "seconds": "с",
     "marked_no_show": "{{name}} — не пришёл",
-    "marked_cancelled": "{{name}} — запись отменена",
     "history": "История статусов",
     "history_booked": "Записан — {{date}}",
     "history_confirmed": "Подтверждена",
