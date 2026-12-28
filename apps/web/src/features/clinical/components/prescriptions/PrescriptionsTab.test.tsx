@@ -54,7 +54,7 @@ vi.mock('../../clinical-author', () => ({
 
 const fillAndSave = async (drug: string) => {
   renderApp(<PrescriptionsTab patientId="p1" />);
-  fireEvent.click(screen.getByText('Yangi resept'));
+  fireEvent.click(screen.getByText('Retsept yozish'));
   fireEvent.click(await screen.findByText("Dori qo'shish"));
   fireEvent.change(await screen.findByLabelText('Dori nomi'), { target: { value: drug } });
   fireEvent.change(screen.getByLabelText('Dozasi'), { target: { value: '500mg' } });
@@ -72,7 +72,7 @@ describe('PrescriptionsTab', () => {
     author = selfAuthor;
   });
 
-  it('FX-155: shifokor emas va on_behalf yo‘q (Branch Manager) → «Yangi resept» ko‘rinmaydi', () => {
+  it('FX-155: shifokor emas va on_behalf yo‘q (Branch Manager) → «Retsept yozish» ko‘rinmaydi', () => {
     author = {
       ...selfAuthor,
       canSelf: false,
@@ -81,7 +81,7 @@ describe('PrescriptionsTab', () => {
       defaultDoctorId: null,
     };
     renderApp(<PrescriptionsTab patientId="p1" />);
-    expect(screen.queryByText('Yangi resept')).not.toBeInTheDocument();
+    expect(screen.queryByText('Retsept yozish')).not.toBeInTheDocument();
   });
 
   it('FX-155: on_behalf (Tenant Admin) — shifokor tanlanmaguncha saqlanmaydi; tanlangan doctorId ketadi', async () => {

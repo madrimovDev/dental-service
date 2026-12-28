@@ -31,6 +31,7 @@ const MedicalTab = lazy(() => import('./tabs/MedicalTab').then((m) => ({ default
 const PaymentsTab = lazy(() =>
   import('./tabs/PaymentsTab').then((m) => ({ default: m.PaymentsTab })),
 );
+const VisitsTab = lazy(() => import('./tabs/VisitsTab').then((m) => ({ default: m.VisitsTab })));
 const FamilyTab = lazy(() => import('./tabs/FamilyTab').then((m) => ({ default: m.FamilyTab })));
 const RecallTab = lazy(() => import('./tabs/RecallTab').then((m) => ({ default: m.RecallTab })));
 
@@ -164,7 +165,12 @@ export function PatientCard() {
           </Stack>
         );
       case 'visits':
-        return <VisitNotesTab patientId={id} />;
+        return (
+          <Stack gap="md">
+            {hasPermission('appointment.view') && <VisitsTab patientId={id} />}
+            {hasPermission('medical_record.view') && <VisitNotesTab patientId={id} />}
+          </Stack>
+        );
       case 'payments':
         return <PaymentsTab patientId={id} />;
       case 'images':

@@ -1,21 +1,12 @@
 import type { ConsentType } from '@dental/api-client';
-import { Card, Mono, StateView, Tag } from '@dental/ui';
-import {
-  Button,
-  Group,
-  Modal,
-  Select,
-  Stack,
-  Text,
-  Textarea,
-  TextInput,
-  Title,
-} from '@mantine/core';
+import { Mono, StateView, StatusPill, Tag } from '@dental/ui';
+import { Button, Group, Modal, Select, Stack, Text, Textarea, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useDisclosure } from '@mantine/hooks';
-import { IconFileText, IconPlus, IconWriting } from '@tabler/icons-react';
+import { IconPlus, IconWriting } from '@tabler/icons-react';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useTranslation } from 'react-i18next';
+import { SectionCard, SectionTable } from '@/components/SectionTable';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import { useConsentForms, useCreateConsentTemplate } from '../../clinical.api';
 import { toConsentFormVM } from '../../clinical.mappers';
@@ -63,23 +54,26 @@ export function ConsentTab({ patientId }: Props) {
   });
 
   return (
-    <Stack gap="md">
-      <Group justify="space-between">
-        <Title order={4}>{t('consent.title')}</Title>
-        <Group>
-          {canManage && (
-            <>
-              <Button variant="default" leftSection={<IconPlus size={16} />} onClick={tplCtl.open}>
-                {t('consent.create_template')}
-              </Button>
-              <Button leftSection={<IconWriting size={16} />} onClick={signCtl.open}>
-                {t('consent.sign_new')}
-              </Button>
-            </>
-          )}
-        </Group>
-      </Group>
-
+    <SectionCard
+      title={t('patientCard.section.docs')}
+      actions={
+        canManage && (
+          <>
+            <Button
+              h={44}
+              variant="default"
+              leftSection={<IconPlus size={16} />}
+              onClick={tplCtl.open}
+            >
+              {t('consent.create_template')}
+            </Button>
+            <Button h={44} leftSection={<IconWriting size={16} />} onClick={signCtl.open}>
+              {t('consent.add')}
+            </Button>
+          </>
+        )
+      }
+    >
       {formsQuery.isError ? (
         <StateView
           status="error"
@@ -88,37 +82,41 @@ export function ConsentTab({ patientId }: Props) {
           onRetry={() => formsQuery.refetch()}
         />
       ) : formsQuery.isLoading ? (
-        <StateView status="loading" skeleton="cards" />
+        <StateView status="loading" skeleton="table" />
       ) : (formsQuery.data?.length ?? 0) === 0 ? (
-        <StateView status="empty" title={t('consent.empty')} />
+        <StateView status="empty" title={t('patientCard.empty')} />
       ) : (
-        formsQuery.data?.map(toConsentFormVM).map((vm) => (
-          <Card
-            key={vm.id}
-            title={
-              <Group gap={6}>
-                <IconFileText size={16} />
-                <Text fw={700}>{vm.title}</Text>
-              </Group>
-            }
-            actions={
-              <>
-                <Tag>{t(vm.typeLabelKey)}</Tag>
-                <Mono>{vm.languageUpper}</Mono>
-              </>
-            }
-          >
-            <Stack gap="xs">
-              <Text style={{ fontSize: '11.5px', color: 'var(--ink-3)' }}>
-                {t('consent.signed_at')}: {vm.signedAtText}
-                {vm.signerName && ` — ${vm.signerName}`}
-              </Text>
-              <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>
-                {vm.bodyPreview}
-              </Text>
-            </Stack>
-          </Card>
-        ))
+        <SectionTable
+          columns={[
+            { label: t('common.date'), width: '150px' },
+            { label: t('consent.document'), width: 'minmax(0, 1fr)' },
+            { label: t('consent.status'), width: '170px' },
+          ]}
+          rows={(formsQuery.data ?? []).map(toConsentFormVM).map((vm) => ({
+            key: vm.id,
+            cells: [
+              vm.signedAtText,
+              <Stack key="document" gap={4}>
+                <Group gap={8}>
+                  <Text fw={600}>{vm.title}</Text>
+                  <Tag>{t(vm.typeLabelKey)}</Tag>
+                  <Mono>{vm.languageUpper}</Mono>
+                </Group>
+                {vm.signerName && (
+                  <Text size="sm" c="var(--text-3)">
+                    {vm.signerName}
+                  </Text>
+                )}
+                <Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>
+                  {vm.bodyPreview}
+                </Text>
+              </Stack>,
+              <StatusPill key="status" status={vm.isValid ? 'done' : 'waiting'}>
+                {t(vm.isValid ? 'consent.signed' : 'consent.expired')}
+              </StatusPill>,
+            ],
+          }))}
+        />
       )}
 
       {/* Sign form modal */}
@@ -163,6 +161,6 @@ export function ConsentTab({ patientId }: Props) {
           </Stack>
         </form>
       </Modal>
-    </Stack>
+    </SectionCard>
   );
 }

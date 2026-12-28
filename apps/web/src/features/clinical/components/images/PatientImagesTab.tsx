@@ -1,18 +1,13 @@
 import { StateView } from '@dental/ui';
-import {
-  Button,
-  Group,
-  Modal,
-  SimpleGrid,
-  Stack,
-  Text,
-  Title,
-  UnstyledButton,
-} from '@mantine/core';
+import { ActionIcon, Button, Group, Modal, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { IconPhotoPlus, IconPlus } from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
+import { IconDownload, IconPhotoPlus, IconTrash } from '@tabler/icons-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SectionCard, SectionTable } from '@/components/SectionTable';
+import { formatVisitDay } from '@/features/patients/patients.mappers';
+import { downloadAuthedFile } from '@/hooks/useAuthedObjectUrl';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import { useDeletePatientImage, usePatientImages } from '../../clinical.api';
 import { toPatientImageVM } from '../../clinical.mappers';
@@ -24,7 +19,7 @@ import { ImageUploadModal } from './ImageUploadModal';
 type Props = { patientId: string };
 
 export function PatientImagesTab({ patientId }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { hasPermission } = useAuthStore();
   const [uploadOpened, { open: openUpload, close: closeUpload }] = useDisclosure(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
@@ -45,17 +40,22 @@ export function PatientImagesTab({ patientId }: Props) {
 
   const previewImage = vms.find((v) => v.id === previewId) ?? null;
 
-  return (
-    <Stack gap="md">
-      <Group justify="space-between">
-        <Title order={4}>{t('image.title')}</Title>
-        {canUpload && (
-          <Button leftSection={<IconPhotoPlus size={16} />} onClick={openUpload}>
-            {t('image.upload')}
-          </Button>
-        )}
-      </Group>
+  const download = (vm: PatientImageVM) =>
+    downloadAuthedFile(vm.url, vm.originalFilename).catch(() =>
+      notifications.show({ color: 'red', message: t('common.error') }),
+    );
 
+  return (
+    <SectionCard
+      title={t('patientCard.section.images')}
+      actions={
+        canUpload && (
+          <Button h={44} leftSection={<IconPhotoPlus size={16} />} onClick={openUpload}>
+            {t('image.add')}
+          </Button>
+        )
+      }
+    >
       {listQuery.isError ? (
         <StateView
           status="error"
@@ -64,53 +64,47 @@ export function PatientImagesTab({ patientId }: Props) {
           onRetry={() => listQuery.refetch()}
         />
       ) : listQuery.isLoading ? (
-        <StateView status="loading" skeleton="cards" />
+        <StateView status="loading" skeleton="table" />
       ) : vms.length === 0 ? (
-        <StateView status="empty" title={t('image.empty')} />
+        <StateView status="empty" title={t('patientCard.empty')} />
       ) : (
-        <SimpleGrid cols={{ base: 2, md: 3, lg: 4 }} spacing="md">
-          {vms.map((vm) => (
-            <ImageCard
-              key={vm.id}
-              vm={vm}
-              canUpload={canUpload}
-              onPreview={() => setPreviewId(vm.id)}
-              onRequestDelete={() => setDeleteId(vm.id)}
-            />
-          ))}
-          {canUpload && (
-            <UnstyledButton
-              onClick={openUpload}
-              aria-label={t('image.upload')}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 8,
-                aspectRatio: '4 / 3',
-                borderRadius: 14,
-                border: '1.5px dashed var(--border-strong)',
-                background: 'var(--surface-2)',
-                color: 'var(--ink-3)',
-                transition: 'border-color 120ms ease, color 120ms ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--primary)';
-                e.currentTarget.style.color = 'var(--primary)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-strong)';
-                e.currentTarget.style.color = 'var(--ink-3)';
-              }}
-            >
-              <IconPlus size={24} />
-              <Text size="xs" inherit>
-                {t('image.upload')}
-              </Text>
-            </UnstyledButton>
-          )}
-        </SimpleGrid>
+        <SectionTable
+          columns={[
+            { label: t('common.date'), width: '130px' },
+            { label: t('image.photo'), width: 'minmax(0, 1fr)' },
+            { label: t('image.tooth'), width: '110px' },
+            { label: '', width: '96px', end: true },
+          ]}
+          rows={vms.map((vm) => ({
+            key: vm.id,
+            cells: [
+              formatVisitDay(vm.takenDate ?? vm.createdAt, i18n.language, t),
+              <ImageCard key="image" vm={vm} onPreview={() => setPreviewId(vm.id)} />,
+              vm.toothNumbers.join(', ') || '—',
+              <Group key="actions" gap={4} justify="flex-end" wrap="nowrap">
+                <ActionIcon
+                  size={44}
+                  variant="subtle"
+                  aria-label={t('image.download')}
+                  onClick={() => download(vm)}
+                >
+                  <IconDownload size={18} />
+                </ActionIcon>
+                {canUpload && (
+                  <ActionIcon
+                    size={44}
+                    variant="subtle"
+                    color="red"
+                    aria-label={t('common.delete')}
+                    onClick={() => setDeleteId(vm.id)}
+                  >
+                    <IconTrash size={18} />
+                  </ActionIcon>
+                )}
+              </Group>,
+            ],
+          }))}
+        />
       )}
 
       <ImagePreviewModal image={previewImage} onClose={() => setPreviewId(null)} />
@@ -138,6 +132,6 @@ export function PatientImagesTab({ patientId }: Props) {
           </Button>
         </Group>
       </Modal>
-    </Stack>
+    </SectionCard>
   );
 }

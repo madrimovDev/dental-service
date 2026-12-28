@@ -31,9 +31,7 @@ beforeEach(() => {
 describe('ImageCard (P11)', () => {
   it('rasm xom /uploads URL emas, Bearer’li blob URL bilan ko‘rsatiladi', async () => {
     fetchBlob.mockResolvedValue(new Blob(['x']));
-    renderApp(
-      <ImageCard vm={vm} canUpload={false} onPreview={() => {}} onRequestDelete={() => {}} />,
-    );
+    renderApp(<ImageCard vm={vm} onPreview={() => {}} />);
     const img = await screen.findByAltText('Foto');
     await waitFor(() => expect(img.getAttribute('src')).toBe('blob:authed/1'));
     expect(fetchBlob).toHaveBeenCalledWith(vm.url, expect.any(AbortSignal));

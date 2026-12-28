@@ -1,0 +1,57 @@
+.balances {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0;
+}
+
+.balances > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.balances dt {
+  color: var(--text-2);
+}
+
+.balances dd {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.balances dd[data-debt] {
+  color: var(--danger);
+}
+
+.purpose {
+  color: var(--text);
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
+.refund {
+  color: var(--danger);
+}
+
+.amount {
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .note {
+    justify-content: flex-end;
+  }
+}

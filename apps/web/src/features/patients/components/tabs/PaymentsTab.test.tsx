@@ -47,10 +47,10 @@ describe('PaymentsTab', () => {
     renderApp(<PaymentsTab patientId="p1" />);
     // header tab label + balance label
     expect(screen.getByText("To'lovlar")).toBeInTheDocument();
-    expect(screen.getByText('Umumiy balans')).toBeInTheDocument();
+    expect(screen.getByText("Oldindan to'lagani")).toBeInTheDocument();
     // txn row: receipt number + currency-suffixed amount (formatNumber, no inline toLocaleString crash)
     expect(screen.getByText('R-001')).toBeInTheDocument();
-    expect(screen.getByText(/150\D?000 UZS/)).toBeInTheDocument();
+    expect(screen.getByText(/^150\D?000$/)).toBeInTheDocument();
     // method label
     expect(screen.getByText(/Naqd|Наличные|cash/i)).toBeInTheDocument();
   });
@@ -60,12 +60,11 @@ describe('PaymentsTab', () => {
     renderApp(<PaymentsTab patientId="p1" />);
     const plan = screen.getByTestId('finance-plan-debt');
     const nonPlan = screen.getByTestId('finance-non-plan');
-    const total = screen.getByTestId('finance-total');
+    const prepaid = screen.getByTestId('finance-prepaid');
     expect(plan.textContent).toMatch(/80\D?000/);
     expect(plan.textContent).toMatch(/qarz/);
-    expect(nonPlan.textContent).toMatch(/30\D?000/);
-    expect(nonPlan.textContent).toMatch(/kredit/);
-    expect(total.textContent).toMatch(/50\D?000/);
+    expect(nonPlan.textContent).toMatch(/0 so'm$/);
+    expect(prepaid.textContent).toMatch(/30\D?000/);
   });
 
   // FX-30: refund TURI va STATUS alohida; to'lovda reja nomi.

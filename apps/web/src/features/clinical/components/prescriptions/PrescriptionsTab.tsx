@@ -1,7 +1,6 @@
-import { CriticalActionDialog, Mono, StateView } from '@dental/ui';
+import { CriticalActionDialog, StateView } from '@dental/ui';
 import {
   ActionIcon,
-  Box,
   Button,
   Card,
   Group,
@@ -12,14 +11,15 @@ import {
   Text,
   Textarea,
   TextInput,
-  Title,
 } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useDisclosure } from '@mantine/hooks';
-import { IconPill, IconPlus, IconTrash } from '@tabler/icons-react';
+import { IconPlus, IconTrash } from '@tabler/icons-react';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SectionCard, SectionTable } from '@/components/SectionTable';
+import { useDoctors } from '@/features/appointments/appointments.api';
 import { useMedicalRecord } from '@/features/patients/patients.api';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import {
@@ -73,6 +73,8 @@ export function PrescriptionsTab({ patientId }: Props) {
   const doctorId = pickedDoctorId ?? author.defaultDoctorId;
 
   const listQuery = usePrescriptions(patientId);
+  const doctorsQuery = useDoctors(undefined, { enabled: hasPermission('appointment.view') });
+  const doctorNames = new Map((doctorsQuery.data ?? []).map((d) => [d.id, d.name]));
   const createMut = useCreatePrescription(patientId);
   const medicalQuery = useMedicalRecord(patientId);
   const [prompt, setPrompt] = useState<Prompt | null>(null);
@@ -154,16 +156,16 @@ export function PrescriptionsTab({ patientId }: Props) {
   };
 
   return (
-    <Stack gap="md">
-      <Group justify="space-between">
-        <Title order={4}>{t('prescription.title')}</Title>
-        {canCreate && (
-          <Button leftSection={<IconPlus size={16} />} onClick={open}>
+    <SectionCard
+      title={t('patientCard.section.rx')}
+      actions={
+        canCreate && (
+          <Button h={44} leftSection={<IconPlus size={16} />} onClick={open}>
             {t('prescription.create')}
           </Button>
-        )}
-      </Group>
-
+        )
+      }
+    >
       {listQuery.isError ? (
         <StateView
           status="error"
@@ -172,120 +174,56 @@ export function PrescriptionsTab({ patientId }: Props) {
           onRetry={() => listQuery.refetch()}
         />
       ) : listQuery.isLoading ? (
-        <StateView status="loading" skeleton="cards" />
+        <StateView status="loading" skeleton="table" />
       ) : (listQuery.data?.length ?? 0) === 0 ? (
-        <StateView status="empty" title={t('prescription.empty')} />
+        <StateView status="empty" title={t('patientCard.empty')} />
       ) : (
-        <Box
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 14,
-          }}
-        >
-          {listQuery.data?.map(toPrescriptionVM).map((rx) => (
-            <Box
-              key={rx.id}
-              style={{
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                borderRadius: 14,
-                boxShadow: 'var(--shadow-sm)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 10,
-                overflow: 'hidden',
-                padding: 16,
-              }}
-            >
-              <Group justify="space-between" wrap="nowrap" align="flex-start">
-                <Box
-                  aria-hidden
-                  style={{
-                    alignItems: 'center',
-                    background: 'var(--info-soft)',
-                    borderRadius: 'var(--radius-pill)',
-                    color: 'var(--info)',
-                    display: 'flex',
-                    flex: '0 0 auto',
-                    height: 32,
-                    justifyContent: 'center',
-                    width: 32,
-                  }}
-                >
-                  <IconPill size={18} />
-                </Box>
-                <Box style={{ fontSize: 11.5 }}>
-                  <Mono>{rx.issuedDateText}</Mono>
-                </Box>
-              </Group>
-
-              {rx.diagnosis && (
-                <Text size="xs" style={{ color: 'var(--ink-3)' }}>
-                  {t('prescription.diagnosis')}: {rx.diagnosis}
-                </Text>
-              )}
-
-              <Box style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {rx.items.map((it, i) => (
-                  <Box
+        <SectionTable
+          columns={[
+            { label: t('common.date'), width: '130px' },
+            { label: t('prescription.items'), width: 'minmax(0, 1fr)' },
+            { label: t('visit_note.doctor'), width: '200px' },
+          ]}
+          rows={(listQuery.data ?? []).map((dto) => {
+            const rx = toPrescriptionVM(dto);
+            return {
+              key: rx.id,
+              cells: [
+                rx.issuedDateText,
+                <Stack key="items" gap={6}>
+                  {rx.items.map((it, i) => (
                     // biome-ignore lint/suspicious/noArrayIndexKey: stable items from server-side row
-                    key={`rx-${rx.id}-${i}`}
-                    style={{ display: 'flex', flexDirection: 'column', gap: 3 }}
-                  >
-                    <Text fw={700} size="sm" style={{ color: 'var(--ink)' }}>
-                      {it.medicationName}
-                    </Text>
-                    <Box
-                      style={{
-                        color: 'var(--ink-2)',
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        fontSize: 12,
-                        gap: '2px 12px',
-                      }}
-                    >
-                      <span>
-                        {t('prescription.dosage')}: <Mono>{it.dosage}</Mono>
-                      </span>
-                      <span>
-                        {t('prescription.frequency')}: <Mono>{it.frequency}</Mono>
-                      </span>
-                      {it.durationDays != null && (
-                        <span>
-                          {t('prescription.duration_days')}:{' '}
-                          <Mono>
-                            {t('prescription.duration_days_suffix', { days: it.durationDays })}
-                          </Mono>
-                        </span>
-                      )}
-                    </Box>
-                    {it.instructions && (
-                      <Text size="xs" style={{ color: 'var(--ink-3)' }}>
-                        {it.instructions}
+                    <div key={`rx-${rx.id}-${i}`}>
+                      <Text fw={600}>{it.medicationName}</Text>
+                      <Text size="sm" c="var(--text-2)">
+                        {[
+                          it.dosage,
+                          it.frequency,
+                          it.durationDays != null &&
+                            t('prescription.duration_days_suffix', { days: it.durationDays }),
+                          it.instructions,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
                       </Text>
-                    )}
-                  </Box>
-                ))}
-              </Box>
-
-              {rx.notes && (
-                <Text
-                  size="xs"
-                  style={{
-                    borderTop: '1px solid var(--border)',
-                    color: 'var(--ink-3)',
-                    fontSize: 11.5,
-                    marginTop: 'auto',
-                    paddingTop: 8,
-                  }}
-                >
-                  {rx.notes}
-                </Text>
-              )}
-            </Box>
-          ))}
-        </Box>
+                    </div>
+                  ))}
+                  {rx.diagnosis && (
+                    <Text size="sm" c="var(--text-3)">
+                      {t('prescription.diagnosis')}: {rx.diagnosis}
+                    </Text>
+                  )}
+                  {rx.notes && (
+                    <Text size="sm" c="var(--text-3)">
+                      {rx.notes}
+                    </Text>
+                  )}
+                </Stack>,
+                doctorNames.get(dto.doctorId),
+              ],
+            };
+          })}
+        />
       )}
 
       <Modal opened={opened} onClose={close} title={t('prescription.create')} size="xl">
@@ -414,6 +352,6 @@ export function PrescriptionsTab({ patientId }: Props) {
             ? t('visitNote.allergyUnknownBody')
             : ''}
       </CriticalActionDialog>
-    </Stack>
+    </SectionCard>
   );
 }

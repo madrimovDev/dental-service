@@ -42,7 +42,7 @@ export function VisitNotesTab({ patientId }: Props) {
       <Group justify="space-between">
         <Title order={4}>{t('visit_note.title')}</Title>
         {canCreate && (
-          <Button leftSection={<IconPlus size={16} />} onClick={openCreate}>
+          <Button h={44} leftSection={<IconPlus size={16} />} onClick={openCreate}>
             {t('visit_note.create')}
           </Button>
         )}
@@ -58,7 +58,7 @@ export function VisitNotesTab({ patientId }: Props) {
       ) : notesQuery.isLoading ? (
         <StateView status="loading" skeleton="cards" />
       ) : (notesQuery.data?.length ?? 0) === 0 ? (
-        <StateView status="empty" title={t('visit_note.empty')} />
+        <StateView status="empty" title={t('patientCard.empty')} />
       ) : (
         notesQuery.data?.map((note) => (
           <VisitNoteCard

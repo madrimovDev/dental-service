@@ -702,19 +702,6 @@
     "tab_consent": "Rozilik",
     "tab_lab_orders": "Lab buyurtmalar",
     "tab_images": "Rasmlar",
-    "tab": {
-      "general": "Umumiy",
-      "medical": "Tibbiy karta",
-      "odontogram": "Odontogram",
-      "plan": "Davolash rejasi",
-      "visits": "Vizitlar",
-      "rx": "Reseptlar",
-      "images": "Rasmlar",
-      "lab": "Lab",
-      "consent": "Rozilik",
-      "family": "Oila",
-      "payments": "To'lovlar"
-    },
     "relatives": {
       "add": "Qarindosh qo'shish",
       "empty": "Qarindoshlar qo'shilmagan",
@@ -742,7 +729,6 @@
       "is_primary": "Asosiy kontakt",
       "primary": "Asosiy"
     },
-    "payments_empty": "Bu bemor uchun to'lovlar yo'q",
     "balance": "Balans",
     "balance_debt": "qarz",
     "balance_credit": "kredit",
@@ -807,16 +793,19 @@
     "import_button": "Exceldan yuklash",
     "dup_desc_count": "Shu raqam bilan ro'yxatdan o'tgan bemorlar: {{count}} ta (ism faqat bemor ma'lumotlarini ko'ra oladiganlarga ko'rinadi).",
     "finance": {
-      "plan_debt": "Reja bo'yicha qarz",
-      "non_plan": "Rejasiz qoldiq",
-      "total": "Umumiy balans",
-      "total_credit": "Umumiy balans (avans)",
-      "plan": "Reja",
+      "plan_debt": "Reja bo'yicha qarzi",
+      "non_plan": "Boshqa xizmatlar qarzi",
       "status": {
         "pending": "Kutilmoqda",
         "completed": "Bajarilgan",
         "voided": "Bekor qilingan"
-      }
+      },
+      "prepaid": "Oldindan to'lagani",
+      "take": "To'lov olish",
+      "purpose": "Nima uchun",
+      "other_service": "Boshqa xizmat",
+      "method": "Usul",
+      "amount": "Summa, so'm"
     },
     "more": "Yana",
     "archived_title": "Arxivdagi bemorlar",
@@ -1040,9 +1029,8 @@
     }
   },
   "prescription": {
-    "title": "Reseptlar",
     "active_title": "Faol reseptlar",
-    "create": "Yangi resept",
+    "create": "Retsept yozish",
     "issued_date": "Berilgan sana",
     "diagnosis": "Diagnoz",
     "notes": "Eslatma",
@@ -1054,14 +1042,12 @@
     "frequency_placeholder": "1 tabletka, kuniga 3 marta",
     "duration_days": "Davomiyligi (kun)",
     "instructions": "Qo'shimcha ko'rsatma",
-    "empty": "Reseptlar yo'q",
     "save": "Reseptni saqlash",
     "print": "Chop etish",
     "remove_item": "Olib tashlash",
     "duration_days_suffix": "{{days}} kun"
   },
   "consent": {
-    "title": "Rozilik formalari",
     "templates": "Shablonlar",
     "templates_manage": "Shablonlarni boshqarish",
     "create_template": "Yangi shablon",
@@ -1080,19 +1066,21 @@
     "or_custom": "yoki o'z matnini yozing",
     "body_text": "Matn (snapshot)",
     "language": "Til",
-    "signed_at": "Imzolangan sana",
     "patient_signature_name": "Bemor F.I.SH. (imzo o'rniga)",
-    "empty": "Imzolangan rozilik yo'q",
     "no_templates": "Shablonlar yo'q",
     "sign": "Imzolash",
     "is_perpetual": "Muddatsiz (doimiy amal qiladi)",
     "expires_at": "Amal qilish muddati",
     "select_form": "Rozilik formasini tanlang",
     "no_valid_forms": "Amaldagi rozilik topilmadi. Quyida yangisini imzolang.",
-    "expires_label": "Muddati: {{date}}"
+    "expires_label": "Muddati: {{date}}",
+    "add": "Hujjat qo'shish",
+    "document": "Hujjat",
+    "status": "Holat",
+    "signed": "Imzolangan",
+    "expired": "Amal qilmaydi"
   },
   "lab_order": {
-    "title": "Laboratoriya buyurtmalari",
     "create": "Yangi buyurtma",
     "lab_name": "Laboratoriya nomi",
     "order_type": "Tur",
@@ -1123,7 +1111,6 @@
     "cost": "Narxi",
     "notes": "Eslatma",
     "save": "Saqlash",
-    "empty": "Buyurtmalar yo'q",
     "teeth_inline": "tish: {{teeth}}",
     "list": {
       "title": "Laboratoriya buyurtmalari",
@@ -1214,8 +1201,6 @@
     "no_original": "Bu bemorda boshqa buyurtma yo'q"
   },
   "image": {
-    "title": "Bemor rasmlari",
-    "zoom": "Kattalashtirib ko'rish",
     "upload": "Yuklash",
     "select_file": "Fayl tanlash",
     "uploading": "Yuklanmoqda...",
@@ -1235,13 +1220,15 @@
     "link_visit": "Vizitga bog'lash",
     "link_visit_placeholder": "Vizitni tanlang (ixtiyoriy)",
     "size": "Hajmi",
-    "empty": "Rasmlar yo'q",
     "drop_zone": "Faylni shu yerga tashlang yoki tanlash uchun bosing",
     "max_size": "Maksimal 30 MB",
     "supported_formats": "JPEG, PNG, WebP, HEIC, DICOM",
     "confirm_delete": "Rasmni o'chirishni tasdiqlaysizmi?",
     "download": "Yuklab olish",
-    "non_image_file": "Fayl"
+    "non_image_file": "Fayl",
+    "add": "Surat qo'shish",
+    "photo": "Surat",
+    "tooth": "Tish"
   },
   "appointments": {
     "title": "Yozilishlar",
@@ -2103,7 +2090,12 @@
     "forbidden_title": "Bu ma'lumot sizning rolingizga yopiq",
     "forbidden_desc": "Tibbiy karta, davolash rejasi va vizitlarni ko'rish uchun ruxsat kerak.",
     "no_sections_title": "Bu lavozimga bo'limlar yopiq",
-    "no_sections_desc": "Faqat bemorning ismi va allergiyasi ko'rinadi."
+    "no_sections_desc": "Faqat bemorning ismi va allergiyasi ko'rinadi.",
+    "empty": "Hali yozuv yo'q",
+    "visits": {
+      "book": "Keyingi tashrifni yozish",
+      "status": "Holat"
+    }
   },
   "odontogram": {
     "views_label": "Ko'rinish",
