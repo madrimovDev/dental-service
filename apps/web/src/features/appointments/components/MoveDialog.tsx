@@ -22,10 +22,12 @@ export function MoveDialog({
   appointment,
   patientName,
   onClose,
+  onSuccess,
 }: {
   appointment: Appointment;
   patientName: string;
   onClose: () => void;
+  onSuccess: () => void;
 }) {
   const { t, i18n } = useTranslation();
   const canViewSchedule = useAuthStore().hasPermission('schedule.view');
@@ -63,7 +65,13 @@ export function MoveDialog({
         endTime: new Date(new Date(startTime).getTime() + durationMs).toISOString(),
         ...(doctorId !== appointment.doctorId ? { doctorId } : {}),
       },
-      { onSuccess: onClose, onError: (err) => setError(t(appointmentErrorKey(err))) },
+      {
+        onSuccess: () => {
+          onSuccess();
+          onClose();
+        },
+        onError: (err) => setError(t(appointmentErrorKey(err))),
+      },
     );
   };
 

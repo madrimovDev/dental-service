@@ -75,6 +75,8 @@ export function CalendarScreen() {
     const d = new Date(`${params.get('date')}T12:00:00+05:00`);
     return Number.isNaN(d.getTime()) ? new Date() : d;
   });
+  const [month, setMonth] = useState(date);
+  useEffect(() => setMonth(date), [date]);
   const navigate = useNavigate();
   /** FT-05.1: bo'sh katak / bo'sh slot → yangi yozilish (doktor, filial, sana, vaqt oldindan). */
   const canCreate = hasPermission('appointment.create');
@@ -585,8 +587,8 @@ export function CalendarScreen() {
         {!isTablet && (
           <DatePicker
             value={date}
-            date={date}
-            onDateChange={setDate}
+            date={month}
+            onDateChange={setMonth}
             onChange={(d) => d && setDate(d)}
           />
         )}
@@ -675,6 +677,7 @@ export function CalendarScreen() {
           appointment={dialog.appointment}
           patientName={patientName(dialog.appointment.patientId)}
           onClose={() => setDialog(null)}
+          onSuccess={closeDetail}
         />
       )}
 
@@ -683,6 +686,7 @@ export function CalendarScreen() {
           appointment={dialog.appointment}
           patientName={patientName(dialog.appointment.patientId)}
           onClose={() => setDialog(null)}
+          onSuccess={closeDetail}
           onRebook={() =>
             navigate(
               `/appointments/new?date=${pivotKey}&patientId=${dialog.appointment.patientId}&doctorId=${dialog.appointment.doctorId}&branchId=${dialog.appointment.branchId}`,

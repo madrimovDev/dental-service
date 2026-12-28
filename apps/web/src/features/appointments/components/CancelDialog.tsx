@@ -14,11 +14,13 @@ export function CancelDialog({
   appointment,
   patientName,
   onClose,
+  onSuccess,
   onRebook,
 }: {
   appointment: Appointment;
   patientName: string;
   onClose: () => void;
+  onSuccess: () => void;
   onRebook?: () => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -33,7 +35,13 @@ export function CancelDialog({
     setError(null);
     cancelMut.mutate(
       { id: appointment.id, reason: t(`calendar.cancel_reason.${reason}`) },
-      { onSuccess: () => setDone(true), onError: (err) => setError(t(appointmentErrorKey(err))) },
+      {
+        onSuccess: () => {
+          setDone(true);
+          onSuccess();
+        },
+        onError: (err) => setError(t(appointmentErrorKey(err))),
+      },
     );
   };
 
