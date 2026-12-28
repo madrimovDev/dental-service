@@ -42,3 +42,8 @@ export const userCanViewBalance = (c: Context): boolean => {
   const perms = c.get('accessClaims')?.perms ?? [];
   return perms.includes('@owner') || perms.includes('cashier.view');
 };
+
+export const userCanViewRecalls = (c: Context): boolean => {
+  const perms = c.get('accessClaims')?.perms ?? [];
+  return perms.includes('@owner') || perms.includes('recall.view');
+};

@@ -4,9 +4,9 @@
  * Dentdo API
  * OpenAPI spec version: 0.1.0
  */
-import type { Patient } from './patient';
+import type { PatientDetail } from './patientDetail';
 
 export type GetPatient200 = {
   success: boolean;
-  data: Patient;
+  data: PatientDetail;
 };

@@ -8,16 +8,33 @@ import {
   patientImages,
   patientRelatives,
   patients,
+  recalls,
   tenantSettings,
   treatmentPlans,
   treatmentStagePayments,
   treatmentStages,
   users,
+  visitNotes,
 } from '@dental/db-schema';
-import { and, count, desc, eq, gte, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lte,
+  ne,
+  or,
+  sql,
+} from 'drizzle-orm';
 import type { Context } from 'hono';
 import { getDb } from '../../db/scoped.ts';
 import type { AuditLogger } from '../../lib/audit-logger.ts';
+import { loadBranchScope } from '../../lib/branch-scope.ts';
 import { PatientDiscountExceedsMaxError, readMaxDiscountPercent } from '../../lib/discount.ts';
 import {
   CrossEntityError,
@@ -25,6 +42,7 @@ import {
   type OwnershipValidator,
 } from '../../lib/ownership.ts';
 import { presignedGetUrl } from '../../lib/s3.ts';
+import { tashkentTodayString } from '../recalls/recalls.service.ts';
 import type { NonPlanTransactionRow } from './patients.balance.ts';
 import { computeNonPlanRemainder, computePatientBalance } from './patients.balance.ts';
 import { parseImportRow } from './patients.import.ts';
@@ -32,6 +50,7 @@ import {
   maskPii,
   userCanViewAppointments,
   userCanViewBalance,
+  userCanViewRecalls,
   userHasPiiAccess,
 } from './patients.mask.ts';
 import { normalizeOptionalPhone } from './patients.phone.ts';
@@ -43,6 +62,7 @@ import type {
   ImportPatientsResult,
   ListQuery,
   PatientDetailDto,
+  PatientListItemDto,
   PatientRelativeView,
   UpdateMedicalRecordInput,
   UpdatePatientInput,
@@ -245,6 +265,19 @@ export const createPatientsService = (deps: {
       filters.push(inArray(patients.id, [...debtBalances.keys()]));
     }
 
+    const dueRecalls = and(
+      eq(recalls.status, 'pending'),
+      lte(recalls.dueDate, tashkentTodayString()),
+    );
+    if (query.recall) {
+      filters.push(
+        inArray(
+          patients.id,
+          db.select({ patientId: recalls.patientId }).from(recalls).where(dueRecalls),
+        ),
+      );
+    }
+
     const where = filters.length > 0 ? and(...filters) : undefined;
 
     const [rows, totalRows] = await Promise.all([
@@ -285,6 +318,7 @@ export const createPatientsService = (deps: {
     // FU-24: «Keyingi tashrif» — har bemorning eng yaqin kelajak faol yozilishi (bitta
     // guruhlangan so'rov). Yozilish ma'lumoti `appointment.view`siz ochilmaydi → null.
     const nextApptById = new Map<string, Date>();
+    const lastVisitById = new Map<string, Date>();
     if (ids.length > 0 && userCanViewAppointments(c)) {
       const apptRows = await db
         .select({
@@ -301,6 +335,47 @@ export const createPatientsService = (deps: {
         )
         .groupBy(appointments.patientId);
       for (const r of apptRows) nextApptById.set(r.patientId, new Date(r.next));
+
+      const [doneRows, noteRows] = await Promise.all([
+        db
+          .select({
+            patientId: appointments.patientId,
+            last: sql<Date | string>`MAX(${appointments.startTime})`,
+          })
+          .from(appointments)
+          .where(and(inArray(appointments.patientId, ids), eq(appointments.status, 'completed')))
+          .groupBy(appointments.patientId),
+        db
+          .select({
+            patientId: visitNotes.patientId,
+            last: sql<Date | string>`MAX(${visitNotes.visitDate})`,
+          })
+          .from(visitNotes)
+          .where(inArray(visitNotes.patientId, ids))
+          .groupBy(visitNotes.patientId),
+      ]);
+      for (const r of [...doneRows, ...noteRows]) {
+        const last = new Date(r.last);
+        const known = lastVisitById.get(r.patientId);
+        if (!known || last > known) lastVisitById.set(r.patientId, last);
+      }
+    }
+
+    const recallById = new Map<string, PatientListItemDto['recall']>();
+    if (ids.length > 0 && userCanViewRecalls(c)) {
+      const recallRows = await db
+        .select({
+          id: recalls.id,
+          patientId: recalls.patientId,
+          dueDate: recalls.dueDate,
+          notes: recalls.notes,
+        })
+        .from(recalls)
+        .where(and(inArray(recalls.patientId, ids), dueRecalls))
+        .orderBy(asc(recalls.dueDate), asc(recalls.createdAt));
+      for (const { patientId, ...recall } of recallRows) {
+        if (!recallById.has(patientId)) recallById.set(patientId, recall);
+      }
     }
 
     const masked = hasPii ? rows : rows.map(maskPii);
@@ -310,6 +385,8 @@ export const createPatientsService = (deps: {
         ...p,
         balance: balanceById ? (balanceById.get(p.id) ?? 0) : null,
         nextAppointmentAt: nextApptById.get(p.id) ?? null,
+        lastVisitAt: lastVisitById.get(p.id) ?? null,
+        recall: recallById.get(p.id) ?? null,
         allergies: allergiesById.get(p.id) ?? [],
         noShowStrikes,
         flagged: strikeThreshold > 0 && noShowStrikes >= strikeThreshold,
@@ -407,6 +484,38 @@ export const createPatientsService = (deps: {
       allocationSum: Number(allocRow?.sum ?? 0),
       nonPlanRemainder: computeNonPlanRemainder(nonPlanRows),
     });
+  }
+
+  async function visitsFor(c: Context, patientId: string) {
+    const db = getDb(c);
+    const scope = await loadBranchScope(c, 'appointment.view');
+    const [apptRows, noteRows] = await Promise.all([
+      db
+        .select({
+          id: appointments.id,
+          date: appointments.startTime,
+          doctorName: users.fullName,
+          status: appointments.status,
+        })
+        .from(appointments)
+        .innerJoin(users, eq(users.id, appointments.doctorId))
+        .where(
+          and(
+            eq(appointments.patientId, patientId),
+            scope.kind === 'all'
+              ? undefined
+              : inArray(appointments.branchId, scope.kind === 'branches' ? scope.branchIds : []),
+          ),
+        ),
+      db
+        .select({ id: visitNotes.id, date: visitNotes.visitDate, doctorName: users.fullName })
+        .from(visitNotes)
+        .innerJoin(users, eq(users.id, visitNotes.doctorId))
+        .where(and(eq(visitNotes.patientId, patientId), isNull(visitNotes.appointmentId))),
+    ]);
+    return [...apptRows, ...noteRows.map((n) => ({ ...n, status: 'completed' as const }))].sort(
+      (a, b) => b.date.getTime() - a.date.getTime(),
+    );
   }
 
   async function findById(c: Context, id: string) {
@@ -1157,6 +1266,7 @@ export const createPatientsService = (deps: {
     importPatients,
     findById,
     balanceFor,
+    visitsFor,
     create,
     update,
     archive,

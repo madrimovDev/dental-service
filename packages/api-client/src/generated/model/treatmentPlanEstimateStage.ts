@@ -18,6 +18,7 @@ export interface TreatmentPlanEstimateStage {
   discountPercent: number | null;
   status: TreatmentPlanEstimateStageStatus;
   acceptance: TreatmentPlanEstimateStageAcceptance;
-  paid: number;
+  /** @nullable */
+  paid: number | null;
   debtEligible: boolean;
 }

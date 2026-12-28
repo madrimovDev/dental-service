@@ -21,7 +21,7 @@ const CLOSED_STATUSES = new Set(['scheduled', 'completed', 'dismissed']);
  * `queue.service.ts::tashkentDayStart()` / `recall-worker.ts::localDateString()`
  * bilan bir xil pattern (Qaror #22, fixed offset, DST yo'q).
  */
-function tashkentTodayString(now: Date = new Date()): string {
+export function tashkentTodayString(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: CLINIC_TZ,
     year: 'numeric',

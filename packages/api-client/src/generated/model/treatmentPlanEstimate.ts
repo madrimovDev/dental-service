@@ -13,7 +13,9 @@ export interface TreatmentPlanEstimate {
   totalProposed: number;
   totalAccepted: number;
   totalCost: number;
-  totalPaid: number;
-  balance: number;
+  /** @nullable */
+  totalPaid: number | null;
+  /** @nullable */
+  balance: number | null;
   stages: TreatmentPlanEstimateStage[];
 }

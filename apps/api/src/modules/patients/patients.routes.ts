@@ -25,8 +25,9 @@ import {
   toPatientDto,
   toPatientListItemDto,
   toPatientRelativeDto,
+  toPatientVisitDto,
 } from './patients.mapper.ts';
-import { userCanViewBalance, userHasPiiAccess } from './patients.mask.ts';
+import { userCanViewBalance, userCanViewRecalls, userHasPiiAccess } from './patients.mask.ts';
 import {
   addEmergencyContactSchema,
   addRelativeSchema,
@@ -48,6 +49,7 @@ import {
   patientRelativeDtoSchema,
   patientRelativeViewSchema,
   patientTelegramUnlinkResultSchema,
+  patientVisitSchema,
   phoneCheckQuerySchema,
   phoneCheckResultSchema,
   relativeParamSchema,
@@ -127,6 +129,9 @@ export const patientRoutes = (deps: {
     const query = c.req.valid('query');
     if (query.debt && !userCanViewBalance(c)) {
       return c.json(fail('permission.denied', 'Permission required: cashier.view'), 403);
+    }
+    if (query.recall && !userCanViewRecalls(c)) {
+      return c.json(fail('permission.denied', 'Permission required: recall.view'), 403);
     }
     const result = await service.list(c, query);
     return c.json(
@@ -260,6 +265,24 @@ export const patientRoutes = (deps: {
     const { id } = c.req.valid('param');
     const balance = await service.balanceFor(c, id);
     return c.json(ok(balance), 200);
+  });
+
+  // ─── GET /{id}/visits ─────────────────────────────────────────────────────
+
+  const visitsRoute = createRoute({
+    method: 'get',
+    path: '/{id}/visits',
+    tags: ['patients'],
+    operationId: 'listPatientVisits',
+    middleware: [requirePermission('appointment.view')] as const,
+    request: { params: patientIdParamSchema },
+    responses: okJson(z.array(patientVisitSchema), 'Patient visits'),
+  });
+
+  app.openapi(visitsRoute, async (c) => {
+    const { id } = c.req.valid('param');
+    const rows = await service.visitsFor(c, id);
+    return c.json(ok(rows.map(toPatientVisitDto)), 200);
   });
 
   // ─── PATCH /{id} — update ────────────────────────────────────────────────

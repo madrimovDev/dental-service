@@ -9,6 +9,7 @@ export type ListPatientsParams = {
 search?: string;
 archived?: boolean | 'true' | 'false';
 debt?: boolean | 'true' | 'false';
+recall?: boolean | 'true' | 'false';
 /**
  * @minimum 0
  * @exclusiveMinimum

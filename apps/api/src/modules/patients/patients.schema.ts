@@ -1,4 +1,5 @@
 import { z } from '@hono/zod-openapi';
+import { appointmentStatusSchema } from '../appointments/appointments.schema.ts';
 
 const allergyEntrySchema = z
   .object({
@@ -122,6 +123,10 @@ export const listQuerySchema = z.object({
     .union([z.boolean(), z.enum(['true', 'false'])])
     .optional()
     .transform((v) => v === true || v === 'true'),
+  recall: z
+    .union([z.boolean(), z.enum(['true', 'false'])])
+    .optional()
+    .transform((v) => v === true || v === 'true'),
   page: z.coerce.number().int().positive().default(1),
   pageSize: z.coerce.number().int().positive().max(100).default(20),
 });
@@ -218,6 +223,10 @@ export const patientListItemDtoSchema = patientDtoSchema
     balance: z.number().nullable(),
     // FU-24: eng yaqin kelajakdagi faol yozilish (ISO) — `appointment.view` bo'lmasa har doim null.
     nextAppointmentAt: z.string().nullable(),
+    lastVisitAt: z.string().nullable(),
+    recall: z
+      .object({ id: z.uuid(), dueDate: z.string(), notes: z.string().nullable() })
+      .nullable(),
     // CLI-474 (L7): faol (waivedmas, hali no_show) strike soni + chegara belgisi.
     noShowStrikes: z.number().int(),
     flagged: z.boolean(),
@@ -257,6 +266,16 @@ export const patientListResponseDtoSchema = z
     }),
   })
   .openapi('PatientListResponse');
+
+export const patientVisitSchema = z
+  .object({
+    id: z.uuid(),
+    date: z.string(),
+    doctorName: z.string().nullable(),
+    status: appointmentStatusSchema,
+  })
+  .openapi('PatientVisit');
+export type PatientVisitDto = z.infer<typeof patientVisitSchema>;
 
 /** Bemor balansi — computed numbers (saqlanmaydi). */
 export const patientBalanceSchema = z

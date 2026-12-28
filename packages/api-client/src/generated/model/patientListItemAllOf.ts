@@ -4,12 +4,20 @@
  * Dentdo API
  * OpenAPI spec version: 0.1.0
  */
+import type { PatientListItemAllOfAllergiesItem } from './patientListItemAllOfAllergiesItem';
+import type { PatientListItemAllOfRecall } from './patientListItemAllOfRecall';
 import type { PatientListItemAllOfFlags } from './patientListItemAllOfFlags';
 
 export type PatientListItemAllOf = {
-  balance: number;
+  allergies: PatientListItemAllOfAllergiesItem[];
+  /** @nullable */
+  balance: number | null;
   /** @nullable */
   nextAppointmentAt: string | null;
+  /** @nullable */
+  lastVisitAt: string | null;
+  /** @nullable */
+  recall: PatientListItemAllOfRecall;
   noShowStrikes: number;
   flagged: boolean;
   flags: PatientListItemAllOfFlags;

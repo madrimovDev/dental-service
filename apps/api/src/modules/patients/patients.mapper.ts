@@ -13,6 +13,7 @@ import type {
   PatientDto,
   PatientListItemDto,
   PatientRelativeDto,
+  PatientVisitDto,
 } from './patients.schema.ts';
 
 /** Medical record snapshot'larida o'zgargan field'lar (audit_log before/after). */
@@ -112,6 +113,8 @@ export const toPatientListItemDto = (
   row: Patient & {
     balance: number | null;
     nextAppointmentAt: Date | null;
+    lastVisitAt: Date | null;
+    recall: PatientListItemDto['recall'];
     noShowStrikes: number;
     flagged: boolean;
     allergies: PatientDetailDto['allergies'];
@@ -120,6 +123,8 @@ export const toPatientListItemDto = (
   ...toPatientDetailDto(row),
   balance: row.balance,
   nextAppointmentAt: row.nextAppointmentAt ? row.nextAppointmentAt.toISOString() : null,
+  lastVisitAt: row.lastVisitAt ? row.lastVisitAt.toISOString() : null,
+  recall: row.recall,
   noShowStrikes: row.noShowStrikes,
   flagged: row.flagged,
   flags: {
@@ -128,6 +133,15 @@ export const toPatientListItemDto = (
     noShows: row.noShowStrikes,
     telegram: row.telegramChatId != null && row.telegramChatId !== '',
   },
+});
+
+export const toPatientVisitDto = (
+  row: Omit<PatientVisitDto, 'date'> & { date: Date },
+): PatientVisitDto => ({
+  id: row.id,
+  date: row.date.toISOString(),
+  doctorName: row.doctorName,
+  status: row.status,
 });
 
 /** Medical record DB row → wire DTO. Timestamps ISO; JSONB fields passthrough. */

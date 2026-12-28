@@ -1549,12 +1549,63 @@
           {
             "type": "object",
             "properties": {
+              "allergies": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "substance": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "severity": {
+                      "type": "string",
+                      "enum": [
+                        "mild",
+                        "moderate",
+                        "severe"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "substance",
+                    "severity"
+                  ]
+                }
+              },
               "balance": {
-                "type": "number"
+                "type": "number",
+                "nullable": true
               },
               "nextAppointmentAt": {
                 "type": "string",
                 "nullable": true
+              },
+              "lastVisitAt": {
+                "type": "string",
+                "nullable": true
+              },
+              "recall": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "dueDate": {
+                    "type": "string"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "dueDate",
+                  "notes"
+                ]
               },
               "noShowStrikes": {
                 "type": "integer"
@@ -1587,8 +1638,11 @@
               }
             },
             "required": [
+              "allergies",
               "balance",
               "nextAppointmentAt",
+              "lastVisitAt",
+              "recall",
               "noShowStrikes",
               "flagged",
               "flags"
@@ -1826,6 +1880,45 @@
           "matches"
         ]
       },
+      "PatientDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Patient"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "allergies": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "substance": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "severity": {
+                      "type": "string",
+                      "enum": [
+                        "mild",
+                        "moderate",
+                        "severe"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "substance",
+                    "severity"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "allergies"
+            ]
+          }
+        ]
+      },
       "PatientBalance": {
         "type": "object",
         "properties": {
@@ -1843,6 +1936,39 @@
           "balance",
           "planDebt",
           "nonPlanBalance"
+        ]
+      },
+      "PatientVisit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string"
+          },
+          "doctorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "confirmed",
+              "in_progress",
+              "completed",
+              "no_show",
+              "cancelled"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "doctorName",
+          "status"
         ]
       },
       "SetPatientPhotoInput": {
@@ -7689,10 +7815,12 @@
           },
           "totalPaid": {
             "type": "number",
+            "nullable": true,
             "example": 220000
           },
           "balance": {
             "type": "number",
+            "nullable": true,
             "example": -20000
           },
           "stages": {
@@ -7755,6 +7883,7 @@
           },
           "paid": {
             "type": "number",
+            "nullable": true,
             "example": 0
           },
           "debtEligible": {
@@ -12515,6 +12644,25 @@
           },
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "required": false,
+            "name": "recall",
+            "in": "query"
+          },
+          {
+            "schema": {
               "type": "integer",
               "minimum": 0,
               "exclusiveMinimum": true,
@@ -12584,7 +12732,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Filter needs a permission the caller lacks",
             "content": {
               "application/json": {
                 "schema": {
@@ -13022,7 +13170,7 @@
                       ]
                     },
                     "data": {
-                      "$ref": "#/components/schemas/Patient"
+                      "$ref": "#/components/schemas/PatientDetail"
                     }
                   },
                   "required": [
@@ -13390,6 +13538,85 @@
                     },
                     "data": {
                       "$ref": "#/components/schemas/PatientBalance"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patients/{id}/visits": {
+      "get": {
+        "tags": [
+          "patients"
+        ],
+        "operationId": "listPatientVisits",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patient visits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PatientVisit"
+                      }
                     }
                   },
                   "required": [
