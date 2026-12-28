@@ -10,5 +10,6 @@ export const scheduleKeys = {
     branchId: string;
     date: string;
     slotMinutes: number;
+    excludeAppointmentId?: string;
   }) => ['schedule', 'availability', params] as const,
 };

@@ -2,7 +2,14 @@ import { fail, ok } from '@dental/core';
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
 import type { Database } from '../../db/client.ts';
 import type { AuditLogger } from '../../lib/audit-logger.ts';
-import { branchIdFromJson, loadBranchScope, requireBranchScope } from '../../lib/branch-scope.ts';
+import {
+  BRANCH_FORBIDDEN_CODE,
+  BRANCH_FORBIDDEN_MESSAGE,
+  branchIdFromJson,
+  isBranchAllowed,
+  loadBranchScope,
+  requireBranchScope,
+} from '../../lib/branch-scope.ts';
 import { requireModuleInDesktop } from '../../lib/license-middleware.ts';
 import { apiResponseSchema, errorResponseSchema, okJson } from '../../lib/openapi.ts';
 import { authMiddleware } from '../../middleware/auth.ts';
@@ -246,6 +253,10 @@ export const appointmentRoutes = (deps: {
     },
     responses: {
       ...okJson(appointmentDtoSchema, 'Updated appointment'),
+      403: {
+        content: { 'application/json': { schema: errorResponseSchema } },
+        description: 'Forbidden',
+      },
       ...notFoundResponse,
       ...conflictResponse,
       422: {
@@ -258,6 +269,14 @@ export const appointmentRoutes = (deps: {
   app.openapi(updateRoute, async (c) => {
     const { id } = c.req.valid('param');
     const body = c.req.valid('json');
+    if (body.status === 'cancelled') {
+      const perms = c.get('accessClaims')?.perms ?? [];
+      if (!perms.includes('@owner') && !perms.includes('appointment.cancel'))
+        return c.json(fail('permission.denied', 'Permission required: appointment.cancel'), 403);
+      const branchId = (await service.getById(c, id))?.branchId;
+      if (branchId && !(await isBranchAllowed(c, 'appointment.cancel', branchId)))
+        return c.json(fail(BRANCH_FORBIDDEN_CODE, BRANCH_FORBIDDEN_MESSAGE), 403);
+    }
     let result: Awaited<ReturnType<typeof service.update>>;
     try {
       result = await service.update(c, id, body, { returnStock: true });

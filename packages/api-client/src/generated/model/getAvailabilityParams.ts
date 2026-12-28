@@ -17,4 +17,5 @@ date: string;
  * @maximum 480
  */
 slotMinutes?: number;
+excludeAppointmentId?: string;
 };

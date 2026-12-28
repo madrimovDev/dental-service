@@ -100,7 +100,13 @@ export const createScheduleRepository = () => {
    * Berilgan [start,end) instant oraliqdagi doktor appointmentlari (cancelled
    * tashqari) — availability busy hisobi uchun.
    */
-  async function listDoctorAppointments(c: Context, doctorId: string, start: Date, end: Date) {
+  async function listDoctorAppointments(
+    c: Context,
+    doctorId: string,
+    start: Date,
+    end: Date,
+    excludeId?: string,
+  ) {
     const db = getDb(c);
     return db
       .select({ startAt: appointments.startTime, endAt: appointments.endTime })
@@ -112,6 +118,7 @@ export const createScheduleRepository = () => {
           lt(appointments.startTime, end),
           // existing.endTime > start
           gte(appointments.endTime, start),
+          excludeId ? ne(appointments.id, excludeId) : undefined,
         ),
       );
   }
