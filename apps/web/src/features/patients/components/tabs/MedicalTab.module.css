@@ -1,0 +1,46 @@
+.title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.draft {
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--primary-tint);
+}
+
+.allergies {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.allergy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 600px) {
+  .allergy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

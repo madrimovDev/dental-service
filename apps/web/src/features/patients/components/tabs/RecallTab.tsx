@@ -1,6 +1,5 @@
-import { StateView, StatusPill } from '@dental/ui';
-import { Button, Group, Paper, Stack, Table } from '@mantine/core';
-import { IconPlus } from '@tabler/icons-react';
+import { Button, StateView, StatusPill } from '@dental/ui';
+import { Group, Stack } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RecallDialog } from '@/features/recalls/components/RecallDialog.tsx';
@@ -8,6 +7,8 @@ import { usePatientRecalls } from '@/features/recalls/recalls.api.ts';
 import { recallReasonLabelKey, recallStatusLabelKey } from '@/features/recalls/recalls.mappers.ts';
 import type { RecallDto } from '@/features/recalls/recalls.types.ts';
 import { useAuthStore } from '@/stores/auth-store.ts';
+import { formatVisitDay } from '../../patients.mappers';
+import classes from './FamilyTab.module.css';
 
 function statusTone(status: RecallDto['status']): 'neutral' | 'warning' | 'success' | 'info' {
   switch (status) {
@@ -23,7 +24,7 @@ function statusTone(status: RecallDto['status']): 'neutral' | 'warning' | 'succe
 }
 
 export function RecallTab({ patientId }: { patientId: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { hasPermission } = useAuthStore();
   const canManage = hasPermission('recall.manage');
   const query = usePatientRecalls(patientId);
@@ -33,47 +34,36 @@ export function RecallTab({ patientId }: { patientId: string }) {
 
   return (
     <Stack gap="md">
-      <Paper withBorder p="md" radius="var(--radius-card)">
-        {query.isLoading ? (
-          <StateView status="loading" skeleton="table" />
-        ) : query.isError ? (
-          <StateView
-            status="error"
-            title={t('states.error_title')}
-            retryLabel={t('states.retry')}
-            onRetry={() => query.refetch()}
-          />
-        ) : rows.length === 0 ? (
-          <StateView status="empty" title={t('recall.tab.empty')} />
-        ) : (
-          <Table striped highlightOnHover>
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>{t('recall.col.reason')}</Table.Th>
-                <Table.Th>{t('recall.col.due')}</Table.Th>
-                <Table.Th>{t('recall.col.status')}</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {rows.map((r) => (
-                <Table.Tr key={r.id}>
-                  <Table.Td>{t(recallReasonLabelKey(r.reason))}</Table.Td>
-                  <Table.Td>{r.dueDate}</Table.Td>
-                  <Table.Td>
-                    <StatusPill status={statusTone(r.status)}>
-                      {t(recallStatusLabelKey(r.status))}
-                    </StatusPill>
-                  </Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        )}
-      </Paper>
+      {query.isLoading ? (
+        <StateView status="loading" skeleton="table" />
+      ) : query.isError ? (
+        <StateView
+          status="error"
+          title={t('states.error_title')}
+          retryLabel={t('states.retry')}
+          onRetry={() => query.refetch()}
+        />
+      ) : rows.length === 0 ? (
+        <p className={classes.empty}>{t('recall.tab.empty')}</p>
+      ) : (
+        <ul className={classes.list}>
+          {rows.map((r) => (
+            <li key={r.id} className={classes.row}>
+              <div className={classes.main}>
+                <span className={classes.name}>{t(recallReasonLabelKey(r.reason))}</span>
+                <span className={classes.meta}>{formatVisitDay(r.dueDate, i18n.language, t)}</span>
+              </div>
+              <StatusPill status={statusTone(r.status)}>
+                {t(recallStatusLabelKey(r.status))}
+              </StatusPill>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {canManage && (
         <Group justify="flex-end">
-          <Button leftSection={<IconPlus size={16} />} onClick={() => setAdding(true)}>
+          <Button variant="primary" onClick={() => setAdding(true)}>
             {t('recall.tab.create')}
           </Button>
         </Group>
