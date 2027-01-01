@@ -33,6 +33,7 @@ import {
   entriesToCreateInput,
   plannedTeethFromPlans,
   rebaseToothDraft,
+  toothDraftConflicts,
   toothHistoryRows,
   toToothDisplayMap,
   toToothEntries,
@@ -93,13 +94,23 @@ export function OdontogramTab({ patientId }: Props) {
   const [viewingId, setViewingId] = useState<string | null>(null);
 
   const loaded = useRef<typeof chartQuery.data>(undefined);
+  const ownTeeth = useRef(new Set<number>());
+  // biome-ignore lint/correctness/useExhaustiveDependencies: faqat server xaritasi yangilanganda
   useEffect(() => {
     const next = chartQuery.data;
     if (!next) return;
     const prev = loaded.current;
     loaded.current = next;
     const base = prev ? toToothEntries(prev) : [];
-    setDraft((cur) => rebaseToothDraft(base, cur, toToothEntries(next)));
+    const server = toToothEntries(next);
+    const lost = toothDraftConflicts(base, draft, server, ownTeeth.current);
+    if (lost.length > 0) {
+      notifications.show({
+        color: 'yellow',
+        message: t('odontogram.draft_replaced', { list: lost.join(', ') }),
+      });
+    }
+    setDraft((cur) => rebaseToothDraft(base, cur, server));
     if (prev?.isPrimaryDentition !== next.isPrimaryDentition) setIsPrimary(next.isPrimaryDentition);
   }, [chartQuery.data]);
 
@@ -134,7 +145,16 @@ export function OdontogramTab({ patientId }: Props) {
       label: new Date(ch.createdAt).toLocaleString(lang === 'ru' ? 'ru-RU' : 'uz-UZ'),
     })) ?? [];
 
+  const markOwn = (teeth: number[]) => {
+    for (const n of teeth) ownTeeth.current.add(n);
+  };
+  const unmarkOwn = (teeth: number[]) => {
+    for (const n of teeth) ownTeeth.current.delete(n);
+  };
+
   const save = (entries: ToothEntry[], onSaved?: () => void) => {
+    const sent = entries.map((e) => e.toothNumber);
+    markOwn(sent);
     const states: CreateToothStateInput[] = entriesToCreateInput(entries);
     createMut.mutate(
       { patientId, isPrimaryDentition: isPrimary, notes: draftNotes || undefined, states },
@@ -143,6 +163,7 @@ export function OdontogramTab({ patientId }: Props) {
           setDraftNotes('');
           onSaved?.();
         },
+        onError: () => unmarkOwn(sent),
       },
     );
   };
@@ -207,14 +228,17 @@ export function OdontogramTab({ patientId }: Props) {
       ...(req.resultingToothState ? { resultingToothState: req.resultingToothState } : {}),
     });
     const items = req.singleStage ? [toItem([...teeth])] : teeth.map((n) => toItem([n]));
-    const run = () =>
+    const run = () => {
+      markOwn(teeth);
       recordMut.mutate(
         { items },
         {
           onSuccess: () =>
             notifications.show({ color: 'teal', message: t('odontogram.completed_recorded') }),
+          onError: () => unmarkOwn(teeth),
         },
       );
+    };
     if (entries) save(entries, run);
     else run();
   };
@@ -370,7 +394,10 @@ export function OdontogramTab({ patientId }: Props) {
             patientId={patientId}
             teeth={selectedTeeth}
             entries={draft}
-            onEntriesChange={setDraft}
+            onEntriesChange={(next) => {
+              unmarkOwn(selectedTeeth);
+              setDraft(next);
+            }}
             diagnosisById={diagnosisById}
             history={toothHistory}
             plans={plansQuery.data}

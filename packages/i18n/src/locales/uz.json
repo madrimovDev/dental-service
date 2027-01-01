@@ -2183,6 +2183,7 @@
     "visit_no_text": "Matnsiz yozuv",
     "record_completed": "Bajarilgan ishni yozish",
     "completed_recorded": "Bajarilgan ish yozildi",
+    "draft_replaced": "Tish holati boshqa joyda o‘zgardi: {{list}}. Saqlanmagan tahriringiz o‘rniga yangi holat qo‘yildi.",
     "row_outer": "Tashqi",
     "row_chewing": "Chaynov",
     "row_inner": "Ichki",

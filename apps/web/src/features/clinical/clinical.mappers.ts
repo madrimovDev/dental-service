@@ -146,6 +146,22 @@ export function rebaseToothDraft(
   ];
 }
 
+export function toothDraftConflicts(
+  base: ToothEntry[],
+  draft: ToothEntry[],
+  next: ToothEntry[],
+  own: ReadonlySet<number>,
+): number[] {
+  return [...new Set([...base, ...draft].map((e) => e.toothNumber))]
+    .filter((n) => {
+      const mine = toothKey(draft, n);
+      const server = toothKey(next, n);
+      const before = toothKey(base, n);
+      return !own.has(n) && mine !== before && server !== before && mine !== server;
+    })
+    .sort((a, b) => a - b);
+}
+
 export function entriesToCreateInput(entries: ToothEntry[]): CreateToothStateInput[] {
   return entries.map((e) => ({
     toothNumber: e.toothNumber,
