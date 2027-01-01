@@ -377,7 +377,8 @@
     },
     "stage": {
       "price_required": "Ish narxi kiritilmagan. Davolash rejasida narxini kiriting, keyin qayta urinib ko'ring.",
-      "locked": "Bu bosqichni o'zgartirib bo'lmaydi: u boshlangan yoki unga to'lov taqsimlangan."
+      "locked": "Bu ish boshlangan yoki uning to'lovi olingan, narxini o'zgartirib bo'lmaydi.",
+      "invalid_transition": "Saqlanmadi. Laboratoriya buyurtmasi topshirilganini va reja yopilmaganini tekshiring."
     },
     "medical_record": {
       "on_behalf_forbidden": "Boshqa shifokor nomidan tibbiy yozuv kiritishga ruxsatingiz yo'q."
@@ -982,12 +983,9 @@
     "new_price": "Yangi narxi",
     "new_price_note": "Bemorning doimiy chegirmasi bo'lsa, o'zi ayriladi.",
     "stage_done": "Muolaja yakunlandi. Narxi kassada to'lovga chiqdi.",
-    "stage_saved": "Reja o'zgardi",
-    "stage_locked": "Bu ish boshlangan yoki uning to'lovi olingan, narxini o'zgartirib bo'lmaydi.",
-    "stage_blocked": "Saqlanmadi. Laboratoriya buyurtmasi topshirilganini va reja yopilmaganini tekshiring."
+    "stage_saved": "Reja o'zgardi"
   },
   "visit_note": {
-    "title": "Vizit yozuvlari",
     "title_soap": "Vizit yozuvlari · SOAP",
     "create": "Yangi vizit yozuvi",
     "edit": "Vizit yozuvini tahrirlash",
@@ -1007,7 +1005,9 @@
     "save": "Yozuvni saqlash",
     "appointment": "Yozuv (uchrashuv)",
     "no_appointment": "Yozuvsiz",
-    "selected_tooth": "Tanlangan tish"
+    "selected_tooth": "Tanlangan tish",
+    "status_signed": "Imzolangan",
+    "status_draft": "Qoralama"
   },
   "tooth_chart": {
     "title": "Tish kartasi (Odontogram)",

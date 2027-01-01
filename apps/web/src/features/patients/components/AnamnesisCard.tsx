@@ -7,7 +7,15 @@ import classes from './PatientCard.module.css';
 
 const ANAMNESIS_STALE_DAYS = 90;
 
-export function AnamnesisCard({ patientId, canEdit }: { patientId: string; canEdit: boolean }) {
+export function AnamnesisCard({
+  patientId,
+  canEdit,
+  locked,
+}: {
+  patientId: string;
+  canEdit: boolean;
+  locked: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const { data: record } = useMedicalRecord(patientId);
   const confirmMut = useConfirmMedicalRecord(patientId);
@@ -30,7 +38,7 @@ export function AnamnesisCard({ patientId, canEdit }: { patientId: string; canEd
       </span>
       {canEdit && (
         <Button
-          disabled={confirmMut.isPending}
+          disabled={locked || confirmMut.isPending}
           onClick={() =>
             confirmMut.mutate(undefined, {
               onSuccess: () =>

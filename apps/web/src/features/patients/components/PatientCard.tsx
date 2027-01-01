@@ -102,6 +102,7 @@ export function PatientCard() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { hasPermission } = useAuthStore();
   const [modal, setModal] = useState<CardModal | null>(null);
+  const [medicalDirty, setMedicalDirty] = useState(false);
   const canEdit = hasPermission('patient.edit');
   const canCashier = hasPermission('cashier.view');
   const patientQuery = usePatient(id);
@@ -200,8 +201,12 @@ export function PatientCard() {
       title: t('patientCard.anamnesis.title'),
       content: (
         <>
-          <AnamnesisCard patientId={id} canEdit={hasPermission('medical_record.edit')} />
-          <MedicalTab patientId={id} onSaved={onSaved} />
+          <AnamnesisCard
+            patientId={id}
+            canEdit={hasPermission('medical_record.edit')}
+            locked={medicalDirty}
+          />
+          <MedicalTab patientId={id} onSaved={onSaved} onDirtyChange={setMedicalDirty} />
         </>
       ),
     },

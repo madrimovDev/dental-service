@@ -9,6 +9,7 @@ vi.mock('../../clinical.api', () => ({
   useVisitNotes: () => ({ data: [], isLoading: false, isError: false }),
   useDiagnoses: () => ({ data: [] }),
 }));
+vi.mock('@/features/appointments/appointments.api', () => ({ useDoctors: () => ({ data: [] }) }));
 vi.mock('@/stores/auth-store.ts', () => ({
   useAuthStore: () => ({ hasPermission: () => true }),
 }));

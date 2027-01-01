@@ -234,6 +234,7 @@ export function useRecordCompletedWork(patientId: string) {
       recordCompletedWork({ ...body, patientId }).then((r) => r.data),
     onSuccess: (_d, body) => {
       invalidatePlanFinancials(qc, patientId);
+      void qc.invalidateQueries({ queryKey: clinicalKeys.planEstimates() });
       void qc.invalidateQueries({ queryKey: recallKeys.patient(patientId) });
       void qc.invalidateQueries({ queryKey: clinicalKeys.toothChartLatest(patientId) });
       void qc.invalidateQueries({ queryKey: clinicalKeys.toothCharts(patientId) });

@@ -118,12 +118,21 @@ function QuestionnaireDraftCard({
   );
 }
 
-export function MedicalTab({ patientId, onSaved }: { patientId: string; onSaved: () => void }) {
+export function MedicalTab({
+  patientId,
+  onSaved,
+  onDirtyChange,
+}: {
+  patientId: string;
+  onSaved: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
+}) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
   const canView = hasPermission('medical_record.view');
   const canEdit = hasPermission('medical_record.edit');
   const [allergies, setAllergies] = useState<AllergyEntry[]>([]);
+  const [savedAllergies, setSavedAllergies] = useState<AllergyEntry[]>([]);
 
   const medicalQuery = useMedicalRecord(canView ? patientId : '');
   const updateMut = useUpdateMedicalRecord(patientId);
@@ -139,9 +148,16 @@ export function MedicalTab({ patientId, onSaved }: { patientId: string; onSaved:
     validate: zod4Resolver(medicalRecordFormSchema),
   });
 
+  const dirty = form.isDirty() || JSON.stringify(allergies) !== JSON.stringify(savedAllergies);
+
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+    return () => onDirtyChange?.(false);
+  }, [dirty, onDirtyChange]);
+
   // biome-ignore lint/correctness/useExhaustiveDependencies: form.setValues stable
   useEffect(() => {
-    if (medicalQuery.data) {
+    if (medicalQuery.data && !dirty) {
       const m = medicalQuery.data;
       form.setValues({
         anamnez: m.anamnez ?? '',
@@ -150,9 +166,11 @@ export function MedicalTab({ patientId, onSaved }: { patientId: string; onSaved:
         bloodType: m.bloodType ?? '',
         pregnancyStatus: m.pregnancyStatus ?? 'not_applicable',
       });
+      form.resetDirty();
       setAllergies(m.allergies ?? []);
+      setSavedAllergies(m.allergies ?? []);
     }
-  }, [medicalQuery.data]);
+  }, [medicalQuery.data, dirty]);
 
   if (!canView) {
     return <Alert color="yellow">{t('patients.no_medical_permission')}</Alert>;

@@ -85,6 +85,7 @@ export function PlanFormModal({
     if (!activeBranchId) return;
     const detail = await fetchServicePrices(qc, serviceId).catch(() => null);
     const price = detail && findActivePrice(detail.prices, activeBranchId);
+    if (form.getValues().stages[i]?.serviceId !== serviceId) return;
     if (price !== null) form.setFieldValue(`stages.${i}.cost`, price);
   };
 

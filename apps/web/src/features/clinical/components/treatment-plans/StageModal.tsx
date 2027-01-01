@@ -1,9 +1,8 @@
-import {
-  ApiError,
-  type ToothState,
-  type TreatmentPlanStatus,
-  type TreatmentStage,
-  type UpdateTreatmentStageBody,
+import type {
+  ToothState,
+  TreatmentPlanStatus,
+  TreatmentStage,
+  UpdateTreatmentStageBody,
 } from '@dental/api-client';
 import { AlertBanner, Button, ModalSheet, Select } from '@dental/ui';
 import { Radio, Stack } from '@mantine/core';
@@ -17,12 +16,6 @@ import { isStageUnpriced, NO_RESULT, RESULT_STATES, stageActions } from '../../c
 import type { StageAction } from '../../clinical.types';
 import { PriceInput } from '../PriceInput';
 import { PriceLoadError } from '../PriceLoadError';
-
-const ERROR_KEYS: Record<string, string> = {
-  'stage.locked': 'treatment_plan.stage_locked',
-  'stage.invalid_transition': 'treatment_plan.stage_blocked',
-  'stage.price_required': 'apiErrors.stage.price_required',
-};
 
 type Props = {
   patientId: string;
@@ -83,11 +76,6 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
           });
           onClose();
         },
-        onError: (err) =>
-          notifications.show({
-            color: 'red',
-            message: t((err instanceof ApiError && ERROR_KEYS[err.code]) || 'common.error'),
-          }),
       },
     );
   };
