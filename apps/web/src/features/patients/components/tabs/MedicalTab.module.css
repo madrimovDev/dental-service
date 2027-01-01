@@ -39,6 +39,10 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.allergy > button {
+  justify-self: end;
+}
+
 @media (max-width: 600px) {
   .allergy {
     grid-template-columns: minmax(0, 1fr);

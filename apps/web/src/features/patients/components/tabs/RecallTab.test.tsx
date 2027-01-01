@@ -58,6 +58,6 @@ describe('RecallTab (CLI-467 StateView)', () => {
 
   it('recall qatorlarini ko‘rsatadi', () => {
     renderApp(<RecallTab patientId="p1" />);
-    expect(screen.getByText(/2026/)).toBeInTheDocument();
+    expect(screen.getByText(/^1-avg/)).toBeInTheDocument();
   });
 });
