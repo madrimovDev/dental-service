@@ -1,4 +1,5 @@
-import { Button, Group, Modal, Select, Stack, Tabs, Text } from '@mantine/core';
+import { ModalSheet } from '@dental/ui';
+import { Button, Group, Select, Stack, Tabs, Text } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,10 +16,12 @@ export function CheckInDialog({
   opened,
   onClose,
   branchId,
+  mode,
 }: {
   opened: boolean;
   onClose: () => void;
   branchId: string;
+  mode?: 'walk_in';
 }) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
@@ -29,6 +32,7 @@ export function CheckInDialog({
   const patientNames = useQueuePatientNames((candidates.data ?? []).map((a) => a.patientId));
   const services = useServices({ enabled: hasPermission('service.view') });
   const createTicket = useCreateTicket();
+  const [tab, setTab] = useState<string | null>(mode ?? 'from_appointment');
 
   const [walkInPatient, setWalkInPatient] = useState<string | null>(null);
   const [walkInService, setWalkInService] = useState<string | null>(null);
@@ -48,6 +52,7 @@ export function CheckInDialog({
     setWalkInPatient(null);
     setWalkInService(null);
     setWalkInPatientSearch('');
+    setTab(mode ?? 'from_appointment');
     onClose();
   };
 
@@ -59,10 +64,11 @@ export function CheckInDialog({
   };
 
   const walkIn = () => {
+    if (!walkInPatient) return;
     createTicket.mutate(
       {
         branchId,
-        patientId: walkInPatient ?? undefined,
+        patientId: walkInPatient,
         serviceId: walkInService ?? undefined,
       },
       { onSuccess: handleClose },
@@ -72,12 +78,31 @@ export function CheckInDialog({
   const patientName = (id: string) => patientNames.get(id) ?? '—';
 
   return (
-    <Modal opened={opened} onClose={handleClose} title={t('queue.new_ticket')}>
-      <Tabs defaultValue="from_appointment">
-        <Tabs.List mb="md">
-          <Tabs.Tab value="from_appointment">{t('queue.from_appointment')}</Tabs.Tab>
-          <Tabs.Tab value="walk_in">{t('queue.walk_in')}</Tabs.Tab>
-        </Tabs.List>
+    <ModalSheet
+      opened={opened}
+      onClose={handleClose}
+      title={mode ? t('queue.walk_in_title') : t('queue.new_ticket')}
+      closeLabel={t('common.close')}
+      actions={
+        tab === 'walk_in' && (
+          <>
+            <Button variant="default" onClick={handleClose}>
+              {t('common.cancel')}
+            </Button>
+            <Button onClick={walkIn} disabled={!walkInPatient} loading={createTicket.isPending}>
+              {t('queue.add')}
+            </Button>
+          </>
+        )
+      }
+    >
+      <Tabs value={tab} onChange={setTab}>
+        {!mode && (
+          <Tabs.List mb="md">
+            <Tabs.Tab value="from_appointment">{t('queue.from_appointment')}</Tabs.Tab>
+            <Tabs.Tab value="walk_in">{t('queue.walk_in')}</Tabs.Tab>
+          </Tabs.List>
+        )}
 
         <Tabs.Panel value="from_appointment">
           <Stack gap="sm">
@@ -132,17 +157,9 @@ export function CheckInDialog({
               value={walkInService}
               onChange={setWalkInService}
             />
-            <Group justify="flex-end">
-              <Button variant="default" onClick={handleClose}>
-                {t('common.cancel')}
-              </Button>
-              <Button onClick={walkIn} loading={createTicket.isPending}>
-                {t('queue.add')}
-              </Button>
-            </Group>
           </Stack>
         </Tabs.Panel>
       </Tabs>
-    </Modal>
+    </ModalSheet>
   );
 }

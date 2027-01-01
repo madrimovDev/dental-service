@@ -20,7 +20,7 @@ function makeVM(overrides: Partial<QueueCardVM> = {}): QueueCardVM {
 describe('QueueCard', () => {
   it('navbat raqamini mono A-NN chip sifatida ko’rsatadi (padStart)', () => {
     renderApp(<QueueCard vm={makeVM({ queueNumber: 6 })} canManage onStatus={vi.fn()} />);
-    expect(screen.getByText('A-06')).toBeInTheDocument();
+    expect(screen.getByText('№ 6')).toBeInTheDocument();
     // Eski "#N" formati olib tashlangan
     expect(screen.queryByText('#6')).not.toBeInTheDocument();
   });

@@ -25,7 +25,7 @@ import { QueueColumn, titleKey } from './QueueColumn';
 
 /** Presentation formatter — schema o'zgarmaydi (DS5 spec §3.4). */
 function formatTicketNumber(queueNumber: number): string {
-  return `A-${String(queueNumber).padStart(2, '0')}`;
+  return `№ ${queueNumber}`;
 }
 
 /** DATA-GAP: kutish vaqti createdAt'dan lokal hisoblanadi (per-ticket field yo'q). */

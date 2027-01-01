@@ -80,7 +80,7 @@ export function ScheduleScreen() {
         {tab === 'hours' ? (
           <WeeklyHoursEditor doctorId={doctorId} branchId={branchId} />
         ) : (
-          <TimeOffList doctorId={doctorId} branchId={branchId} />
+          <TimeOffList doctorId={doctorId} branchId={branchId} onDoctorChange={setDoctorId} />
         )}
       </Stack>
     </div>

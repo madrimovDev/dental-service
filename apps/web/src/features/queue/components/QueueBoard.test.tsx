@@ -92,7 +92,7 @@ describe('QueueBoard', () => {
     const hero = container.querySelector('[class*="hero"]');
     expect(hero).not.toBeNull();
     const heroNumber = container.querySelector('[class*="heroNumber"]');
-    expect(heroNumber?.textContent).toBe('A-06');
+    expect(heroNumber?.textContent).toBe('№ 6');
     // Bemor ismi hero blokida ko'rinadi.
     expect(hero?.textContent).toContain('Ali Valiyev');
   });
@@ -125,7 +125,7 @@ describe('QueueBoard', () => {
       ticket({ id: 'mine', status: 'waiting', queueNumber: 2, patientId: 'p1', doctorId: 'doc1' }),
     ];
     const { container } = renderApp(<QueueBoard />);
-    expect(container.querySelector('[class*="nextNumber"]')?.textContent).toBe('A-02');
+    expect(container.querySelector('[class*="nextNumber"]')?.textContent).toBe('№ 2');
     fireEvent.click(screen.getByRole('button', { name: /Chaqirish →/ }));
     expect(callOwnMutate).toHaveBeenCalledWith('mine');
     // Ustun kartalarida ham faqat o'z ticket'i uchun chaqirish tugmasi (1 ta ActionIcon).

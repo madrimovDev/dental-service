@@ -1,14 +1,5 @@
 import { ApiError } from '@dental/api-client';
-import {
-  Box,
-  Button,
-  Group,
-  SegmentedControl,
-  Select,
-  Stack,
-  Text,
-  TextInput,
-} from '@mantine/core';
+import { Box, Button, Group, SegmentedControl, Select, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/auth-store.ts';
@@ -16,9 +7,9 @@ import {
   type BookingRequestRow,
   useBookingRequests,
   useConfirmBookingRequest,
-  useDeclineBookingRequest,
   useDoctorOptions,
 } from '../../reception.api.ts';
+import { DeclineRequestDialog, formatRequestedStart } from './DeclineRequestDialog.tsx';
 
 type Tab = 'pending' | 'expired';
 
@@ -78,10 +69,7 @@ export function TelegramRequests({ compact = false }: { compact?: boolean }) {
   const pendingCount = pendingQ.data?.pendingCount ?? pendingQ.data?.items.length ?? 0;
   const canDecide = canCreate && tab === 'pending';
   const confirm = useConfirmBookingRequest();
-  const decline = useDeclineBookingRequest();
-  const [decliningId, setDecliningId] = useState<string | null>(null);
-  const [reason, setReason] = useState('');
-  const [reasonError, setReasonError] = useState(false);
+  const [declining, setDeclining] = useState<BookingRequestRow | null>(null);
 
   // FX-24: band slot (409) yoki shifokorsiz so'rov (400) — registrator boshqa shifokor tanlaydi.
   // Muddati o'tgan / allaqachon hal qilingan so'rovda shifokor tanlash yordam bermaydi.
@@ -93,18 +81,6 @@ export function TelegramRequests({ compact = false }: { compact?: boolean }) {
       return false;
     }
     return err.status === 409 || err.code === 'booking_request.doctor_required';
-  };
-
-  const submitDecline = (id: string) => {
-    const trimmed = reason.trim();
-    if (!trimmed) {
-      setReasonError(true);
-      return;
-    }
-    decline.mutate({ id, reason: trimmed });
-    setDecliningId(null);
-    setReason('');
-    setReasonError(false);
   };
 
   if (compact && (!canCreate || (pendingCount === 0 && tab === 'pending'))) return null;
@@ -159,13 +135,7 @@ export function TelegramRequests({ compact = false }: { compact?: boolean }) {
                   <Text size="xs" c="var(--ink-3)">
                     {[
                       tab === 'expired' ? t('telegramRequests.expired_badge') : null,
-                      new Date(r.requestedStart).toLocaleString('uz-UZ', {
-                        timeZone: 'Asia/Tashkent',
-                        day: '2-digit',
-                        month: '2-digit',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      }),
+                      formatRequestedStart(r.requestedStart),
                       r.doctorName,
                       r.branchName,
                       r.rescheduleOfAppointmentId ? t('telegramRequests.reschedule') : null,
@@ -174,7 +144,7 @@ export function TelegramRequests({ compact = false }: { compact?: boolean }) {
                       .join(' · ')}
                   </Text>
                 </Box>
-                {canDecide && decliningId !== r.id && (
+                {canDecide && (
                   <Group gap="xs" wrap="nowrap">
                     <Button
                       size="xs"
@@ -183,59 +153,24 @@ export function TelegramRequests({ compact = false }: { compact?: boolean }) {
                     >
                       {t('telegramRequests.confirm')}
                     </Button>
-                    <Button
-                      size="xs"
-                      variant="default"
-                      onClick={() => {
-                        setDecliningId(r.id);
-                        setReason('');
-                        setReasonError(false);
-                      }}
-                    >
+                    <Button size="xs" variant="default" onClick={() => setDeclining(r)}>
                       {t('telegramRequests.decline')}
                     </Button>
                   </Group>
                 )}
               </Group>
-              {canDecide && decliningId !== r.id && needsDoctorPick(r) && (
+              {canDecide && needsDoctorPick(r) && (
                 <DoctorPick
                   branchId={r.branchId}
                   pending={confirm.isPending}
                   onConfirm={(doctorId) => confirm.mutate({ id: r.id, doctorId })}
                 />
               )}
-              {canDecide && decliningId === r.id && (
-                <Group gap="xs" mt="xs" align="flex-start" wrap="nowrap">
-                  <TextInput
-                    size="xs"
-                    style={{ flex: 1 }}
-                    aria-label={t('telegramRequests.reason_label')}
-                    placeholder={t('telegramRequests.reason_label')}
-                    value={reason}
-                    maxLength={300}
-                    error={reasonError ? t('telegramRequests.reason_required') : undefined}
-                    onChange={(e) => {
-                      setReason(e.currentTarget.value);
-                      setReasonError(false);
-                    }}
-                  />
-                  <Button
-                    size="xs"
-                    color="red"
-                    loading={decline.isPending}
-                    onClick={() => submitDecline(r.id)}
-                  >
-                    {t('telegramRequests.decline_submit')}
-                  </Button>
-                  <Button size="xs" variant="subtle" onClick={() => setDecliningId(null)}>
-                    {t('telegramRequests.cancel')}
-                  </Button>
-                </Group>
-              )}
             </Box>
           ))}
         </Stack>
       )}
+      {declining && <DeclineRequestDialog request={declining} onClose={() => setDeclining(null)} />}
     </Box>
   );
 }

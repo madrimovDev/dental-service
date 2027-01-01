@@ -1,13 +1,11 @@
-import { Card, StateView, StatusPill } from '@dental/ui';
-import { Button, Group, NumberInput, Paper, Select, Stack, Table, Textarea } from '@mantine/core';
-import { DateInput } from '@mantine/dates';
-import { useForm } from '@mantine/form';
+import { StateView, StatusPill } from '@dental/ui';
+import { Button, Group, Paper, Stack, Table } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
-import { zod4Resolver } from 'mantine-form-zod-resolver';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCreateRecall, usePatientRecalls } from '@/features/recalls/recalls.api.ts';
+import { RecallDialog } from '@/features/recalls/components/RecallDialog.tsx';
+import { usePatientRecalls } from '@/features/recalls/recalls.api.ts';
 import { recallReasonLabelKey, recallStatusLabelKey } from '@/features/recalls/recalls.mappers.ts';
-import { createRecallSchema } from '@/features/recalls/recalls.schema.ts';
 import type { RecallDto } from '@/features/recalls/recalls.types.ts';
 import { useAuthStore } from '@/stores/auth-store.ts';
 
@@ -24,103 +22,12 @@ function statusTone(status: RecallDto['status']): 'neutral' | 'warning' | 'succe
   }
 }
 
-/** 'YYYY-MM-DD' (klinika-local) — DateInput Date'idan. */
-function toDueDate(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function CreateRecallForm({ patientId }: { patientId: string }) {
-  const { t } = useTranslation();
-  const createMut = useCreateRecall();
-
-  const form = useForm({
-    initialValues: {
-      reason: 'manual' as const,
-      dueDate: null as Date | null,
-      intervalMonths: null as number | null,
-      notes: '',
-    },
-    validate: zod4Resolver(createRecallSchema),
-  });
-
-  const reasonOptions = (
-    ['preventive', 'treatment_followup', 'post_op_check', 'manual'] as const
-  ).map((r) => ({ value: r, label: t(recallReasonLabelKey(r)) }));
-
-  const submit = form.onSubmit((values) => {
-    if (!values.dueDate) return;
-    createMut.mutate(
-      {
-        patientId,
-        reason: values.reason,
-        dueDate: toDueDate(values.dueDate),
-        intervalMonths: values.intervalMonths ?? undefined,
-        notes: values.notes || undefined,
-      },
-      { onSuccess: () => form.reset() },
-    );
-  });
-
-  return (
-    <Card title={t('recall.tab.create')}>
-      <form onSubmit={submit}>
-        <Stack gap="md">
-          <Select
-            label={t('recall.form.reason')}
-            data={reasonOptions}
-            allowDeselect={false}
-            value={form.values.reason}
-            error={form.errors.reason}
-            onChange={(v) => v && form.setFieldValue('reason', v as typeof form.values.reason)}
-          />
-          <DateInput
-            label={t('recall.form.due_date')}
-            valueFormat="DD.MM.YYYY"
-            clearable
-            value={form.values.dueDate}
-            error={form.errors.dueDate}
-            onChange={(d) => form.setFieldValue('dueDate', d)}
-          />
-          <NumberInput
-            label={t('recall.form.interval_months')}
-            min={1}
-            max={120}
-            value={form.values.intervalMonths ?? ''}
-            error={form.errors.intervalMonths}
-            onChange={(v) => form.setFieldValue('intervalMonths', v === '' ? null : Number(v))}
-          />
-          <Textarea
-            label={t('recall.form.notes')}
-            autosize
-            minRows={2}
-            maxRows={4}
-            value={form.values.notes}
-            error={form.errors.notes}
-            onChange={(e) => form.setFieldValue('notes', e.currentTarget.value)}
-          />
-          <Group justify="flex-end">
-            <Button
-              type="submit"
-              leftSection={<IconPlus size={16} />}
-              loading={createMut.isPending}
-            >
-              {t('recall.form.submit')}
-            </Button>
-          </Group>
-        </Stack>
-      </form>
-    </Card>
-  );
-}
-
 export function RecallTab({ patientId }: { patientId: string }) {
   const { t } = useTranslation();
   const { hasPermission } = useAuthStore();
   const canManage = hasPermission('recall.manage');
   const query = usePatientRecalls(patientId);
+  const [adding, setAdding] = useState(false);
 
   const rows = query.data ?? [];
 
@@ -164,7 +71,14 @@ export function RecallTab({ patientId }: { patientId: string }) {
         )}
       </Paper>
 
-      {canManage && <CreateRecallForm patientId={patientId} />}
+      {canManage && (
+        <Group justify="flex-end">
+          <Button leftSection={<IconPlus size={16} />} onClick={() => setAdding(true)}>
+            {t('recall.tab.create')}
+          </Button>
+        </Group>
+      )}
+      {adding && <RecallDialog patientId={patientId} opened onClose={() => setAdding(false)} />}
     </Stack>
   );
 }

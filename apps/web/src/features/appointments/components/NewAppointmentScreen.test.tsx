@@ -4,6 +4,7 @@ import { renderApp } from '../../../test-utils';
 import { NewAppointmentScreen } from './NewAppointmentScreen';
 
 // FX-110 (LB-19): «Yozish» tugmalari patientId'ni URL'da uzatadi — ekran uni wizardga beradi.
+vi.mock('./CalendarScreen', () => ({ CalendarScreen: () => null }));
 vi.mock('./NewAppointmentWizard', () => ({
   NewAppointmentWizard: ({
     initialPatientId,
