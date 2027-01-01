@@ -71,6 +71,7 @@ import { lookupKeys } from '@/lib/lookup-keys.ts';
 import { handleLicenseBlock } from '@/lib/query-client.ts';
 import { serverAllergyConflict } from './allergy-guard';
 import { clinicalKeys } from './clinical.keys';
+import { findActivePrice } from './clinical.mappers';
 import type { VisitNoteView } from './clinical.types';
 import type { LabOrderCreateExtras } from './components/lab-orders/lab-order.helpers';
 
@@ -386,22 +387,24 @@ export function useSignVisitNote(patientId: string) {
   });
 }
 
-/** Tanlangan xizmatlarning joriy narxi (filial bo'yicha, `validTo` yo'q) — qulflangan, faqat ko'rsatish. */
-export function useServicePrices(ids: string[], branchId: string | null) {
+export function useServicePrices(
+  ids: string[],
+  branchId: string | null,
+): Map<string, number | null> {
   const unique = Array.from(new Set(ids));
   const results = useQueries({
     queries: unique.map((id) => ({
       queryKey: ['services', 'detail', id],
       queryFn: () => getService(id).then((r) => r.data),
-      staleTime: HOUR,
+      enabled: !!branchId,
+      staleTime: 5 * 60_000,
     })),
   });
-  const map = new Map<string, number>();
+  const map = new Map<string, number | null>();
   unique.forEach((id, i) => {
-    const prices = results[i]?.data?.prices ?? [];
-    const active = prices.filter((p) => p.validTo === null);
-    const pick = active.find((p) => p.branchId === branchId) ?? active[0];
-    if (pick) map.set(id, Number(pick.price));
+    const r = results[i];
+    if (branchId && r?.data) map.set(id, findActivePrice(r.data.prices, branchId));
+    else if (!branchId || r?.isError) map.set(id, null);
   });
   return map;
 }

@@ -6,19 +6,21 @@ import {
   type UpdateTreatmentStageBody,
 } from '@dental/api-client';
 import { AlertBanner, Button, ModalSheet, Select } from '@dental/ui';
-import { NumberInput, Radio, Stack } from '@mantine/core';
+import { Radio, Stack } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@/lib/format.ts';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import { useServicePrices, useUpdateStage } from '../../clinical.api';
-import { NO_RESULT, RESULT_STATES, stageActions } from '../../clinical.mappers';
+import { isStageUnpriced, NO_RESULT, RESULT_STATES, stageActions } from '../../clinical.mappers';
 import type { StageAction } from '../../clinical.types';
+import { PriceInput } from '../PriceInput';
 
 const ERROR_KEYS: Record<string, string> = {
   'stage.locked': 'treatment_plan.stage_locked',
   'stage.invalid_transition': 'treatment_plan.stage_blocked',
+  'stage.price_required': 'apiErrors.stage.price_required',
 };
 
 type Props = {
@@ -37,16 +39,27 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
   const [cost, setCost] = useState<number | ''>('');
   const [result, setResult] = useState<ToothState | null>(stage.resultingToothState);
 
-  const listed = stage.serviceId != null && prices.has(stage.serviceId);
-  const actions = stageActions(planStatus, stage).filter((a) => a !== 'price' || !listed);
+  const price = stage.serviceId ? prices.get(stage.serviceId) : null;
+  const listed = typeof price === 'number';
+  const unpriced = stage.serviceId != null && price !== 0 && isStageUnpriced(stage);
+  const actions = stageActions(planStatus, stage).filter(
+    (a) => a !== 'price' || price === null || unpriced,
+  );
+  const askPrice = action === 'price' || (action === 'done' && unpriced);
+  const newCost = listed ? price : cost;
+  const priceReady = price !== undefined && (stage.serviceId ? Number(newCost) > 0 : cost !== '');
   const teeth = stage.toothNumbers ?? [];
   const askResult = action === 'tooth' || (action === 'done' && teeth.length > 0);
 
   const bodies: Record<StageAction, UpdateTreatmentStageBody> = {
     accept: { acceptance: 'accepted' },
     start: { status: 'in_progress' },
-    done: { status: 'completed', ...(askResult ? { resultingToothState: result } : {}) },
-    price: { cost: cost === '' ? undefined : cost },
+    done: {
+      status: 'completed',
+      ...(askResult ? { resultingToothState: result } : {}),
+      ...(unpriced ? { cost: Number(newCost) } : {}),
+    },
+    price: { cost: Number(newCost) },
     tooth: { resultingToothState: result },
     reject: { acceptance: 'rejected' },
     remove: { status: 'skipped' },
@@ -91,7 +104,7 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
           </Button>
           <Button
             variant="primary"
-            disabled={!action || (action === 'price' && cost === '') || update.isPending}
+            disabled={!action || (askPrice && !priceReady) || update.isPending}
             onClick={save}
           >
             {t('common.save')}
@@ -102,7 +115,9 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
       <span>
         {t('treatment_plan.current_price')}: <b>{formatCurrency(Number(stage.cost), t)}</b>
       </span>
-      {listed && stage.status === 'pending' && <span>{t('treatment_plan.price_listed')}</span>}
+      {listed && (stage.status === 'pending' || askPrice) && (
+        <span>{t('treatment_plan.price_listed')}</span>
+      )}
       {actions.includes('accept') && stage.status !== 'completed' && (
         <AlertBanner tier={2}>{t('treatment_plan.stage_not_agreed')}</AlertBanner>
       )}
@@ -125,18 +140,19 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
           ))}
         </Stack>
       </Radio.Group>
-      {action === 'price' && (
-        <NumberInput
-          label={t('treatment_plan.new_price')}
-          description={t('treatment_plan.new_price_note')}
-          value={cost}
-          onChange={(v) => setCost(typeof v === 'number' ? v : '')}
-          min={0}
-          step={1000}
-          thousandSeparator=" "
-          suffix={` ${t('common.currency')}`}
-        />
-      )}
+      {askPrice &&
+        (listed ? (
+          <span>
+            {t('treatment_plan.new_price')}: <b>{formatCurrency(price, t)}</b>
+          </span>
+        ) : (
+          <PriceInput
+            label={t('treatment_plan.new_price')}
+            description={t('treatment_plan.new_price_note')}
+            value={cost}
+            onChange={setCost}
+          />
+        ))}
       {askResult && (
         <Select
           label={t('treatment_plan.resulting_state')}

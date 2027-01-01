@@ -21,10 +21,13 @@ import {
 import { IconX } from '@tabler/icons-react';
 import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAuthStore } from '@/stores/auth-store.ts';
+import { useServicePrices } from '../../clinical.api';
 import {
   addToothEntries,
   dxName,
   groupToothEntries,
+  isPriceReady,
   NO_RESULT,
   RESULT_STATES,
   removeToothGroup,
@@ -32,6 +35,7 @@ import {
   suggestedStateForDiagnosis,
 } from '../../clinical.mappers';
 import type { ToothEntry, ToothHistoryRow } from '../../clinical.types';
+import { PriceInput } from '../PriceInput';
 import { DiagnosisPicker } from './DiagnosisPicker';
 import { STATUS, statusFill } from './ToothCell';
 import { ToothHistoryTab } from './ToothHistoryTab';
@@ -51,12 +55,13 @@ const TOOTH_STATE_OPTIONS: ToothState[] = [
 ];
 
 export type PlanTarget = 'current' | 'new';
+type PricedService = SuggestedService & { cost: number };
 
 /** «Rejaga qo'shish» tanlovi (FT-01.3). */
 export type AddToPlanRequest = {
   /** Diagramma/stage nomi uchun zaxira (xizmat tanlanmagan bo'lsa). */
   label: string;
-  service?: SuggestedService;
+  service?: PricedService;
   resultingToothState: ToothState | null;
   target: PlanTarget;
   /** Ko'p tishda: `true` — barcha tishlar bitta bosqichda (ko'prik), aks holda har tishga alohida. */
@@ -68,7 +73,7 @@ export type AddToPlanRequest = {
  * tanlanadi — joriy shifokorning joriy rejasi yoki avto «Bajarilgan ishlar» rejasi.
  */
 export type RecordCompletedRequest = {
-  service: SuggestedService;
+  service: PricedService;
   resultingToothState: ToothState | null;
   singleStage: boolean;
 };
@@ -152,6 +157,12 @@ export function ToothPanel({
   const [state, setState] = useState<ToothState>('healthy');
   const [diagnosis, setDiagnosis] = useState<Diagnosis | null>(null);
   const [service, setService] = useState<SuggestedService | null>(null);
+  const [cost, setCost] = useState<number | ''>('');
+  const branchId = useAuthStore((s) => s.activeBranchId);
+  const prices = useServicePrices(service ? [service.id] : [], branchId);
+  const price = service ? prices.get(service.id) : undefined;
+  const priceReady = isPriceReady(price, cost);
+  const priced = service && { ...service, cost: price ?? Number(cost) };
   // undefined = tashxisdan avtomatik (caries → filling ...), null = «Belgilanmagan».
   const [resultOverride, setResultOverride] = useState<ToothState | null | undefined>(undefined);
   const [targetPick, setTargetPick] = useState<PlanTarget>('current');
@@ -164,6 +175,11 @@ export function ToothPanel({
   const teethKey = teeth.join(',');
   const prevTeeth = useRef<readonly number[]>(teeth);
 
+  const pickService = (next: SuggestedService | null) => {
+    setService(next);
+    setCost('');
+  };
+
   // Boshqa tish(lar)ga o'tilganda tanlov tozalanadi; Shift/uzun bosish bilan tanlovni
   // kengaytirish/qisqartirishda (kesishma bor) tanlangan xizmat va holat saqlanadi.
   // biome-ignore lint/correctness/useExhaustiveDependencies: faqat tanlov o'zgarganda
@@ -174,7 +190,7 @@ export function ToothPanel({
     setSurfaces([]);
     setState('healthy');
     setDiagnosis(null);
-    setService(null);
+    pickService(null);
     setResultOverride(undefined);
     setSingleStage(false);
   }, [teethKey]);
@@ -188,7 +204,7 @@ export function ToothPanel({
       ? resultOverride
       : (resultingStateForPlan(canAdd ? state : groups[0]?.state) ?? null);
   // Rejaga: tashxis/holat yoki xizmat bo'lsa kifoya (tish → xizmat → reja).
-  const canPlan = canAdd || groups.length > 0 || service !== null;
+  const canPlan = service ? priceReady : canAdd || groups.length > 0;
   // Uzun matnli tugma (ru) ikki qatorga o'raladi, qirqilmaydi.
   const btnStyles = {
     root: { height: 'auto', minHeight: minH, padding: '8px 12px' },
@@ -479,8 +495,17 @@ export function ToothPanel({
                   lang={lang}
                   chair={chair}
                   value={service}
-                  onChange={setService}
+                  onChange={pickService}
                 />
+                {price === null && (
+                  <PriceInput
+                    label={t('treatment_plan.cost')}
+                    description={t('treatment_plan.price_missing')}
+                    value={cost}
+                    onChange={setCost}
+                    styles={{ input: { minHeight: minH } }}
+                  />
+                )}
                 <Select
                   label={t('treatment_plan.resulting_state')}
                   aria-label={t('treatment_plan.resulting_state')}
@@ -573,7 +598,7 @@ export function ToothPanel({
                         const next = canAdd ? applyPending() : null;
                         onAddToPlan(next, {
                           label,
-                          service: service ?? undefined,
+                          service: priced ?? undefined,
                           resultingToothState: resultingState,
                           target,
                           singleStage: teeth.length > 1 && singleStage,
@@ -589,12 +614,12 @@ export function ToothPanel({
                   <Button
                     variant="default"
                     loading={saving}
-                    disabled={service === null}
+                    disabled={!priceReady}
                     onClick={() => {
-                      if (!service) return;
+                      if (!priced) return;
                       const next = canAdd ? applyPending() : null;
                       onRecordCompleted(next, {
-                        service,
+                        service: priced,
                         resultingToothState: resultingState,
                         singleStage: teeth.length > 1 && singleStage,
                       });

@@ -57,17 +57,8 @@ vi.mock('../../clinical.api', () => ({
   usePatientToothImages: () => ({ data: [], isLoading: false, isError: false }),
   useVisitNotes: () => ({ data: [], isLoading: false }),
   useUploadPatientImage: () => ({ mutate: vi.fn(), isPending: false }),
-  fetchServicePrices: async (_qc: unknown, id: string) => ({
-    id,
-    prices: [
-      {
-        branchId: 'b1',
-        validFrom: '2026-01-01',
-        validTo: null,
-        price: id === 'sv-2' ? '1800000.00' : '450000.00',
-      },
-    ],
-  }),
+  useServicePrices: (ids: string[]) =>
+    new Map(ids.map((id) => [id, id === 'sv-2' ? 1800000 : 450000])),
 }));
 vi.mock('@/stores/auth-store.ts', () => ({
   useAuthStore: (sel?: (s: unknown) => unknown) => {

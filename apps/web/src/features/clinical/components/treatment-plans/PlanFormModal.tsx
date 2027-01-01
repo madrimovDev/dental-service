@@ -18,8 +18,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/auth-store.ts';
-import { fetchServicePrices, useServiceCatalog } from '../../clinical.api';
-import { findActivePrice, parseToothNumbers } from '../../clinical.mappers';
+import { fetchServicePrices, useServiceCatalog, useServicePrices } from '../../clinical.api';
+import { findActivePrice, isPriceReady, parseToothNumbers } from '../../clinical.mappers';
 import { type TreatmentPlanFormValues, treatmentPlanFormSchema } from '../../clinical.schema';
 
 export function PlanFormModal({
@@ -53,13 +53,21 @@ export function PlanFormModal({
     validate: zod4Resolver(treatmentPlanFormSchema),
   });
 
+  const prices = useServicePrices(
+    form.values.stages.flatMap((s) => s.serviceId || []),
+    activeBranchId,
+  );
+  const priced = form.values.stages.every(
+    (s) => !s.serviceId || isPriceReady(prices.get(s.serviceId), s.cost),
+  );
+
   const serviceOptions =
     servicesQuery.data
       ?.filter((s) => s.isActive)
       .map((s) => ({ value: s.id, label: `${s.code} — ${s.nameUz}` })) ?? [];
 
   // Xizmat tanlanganda: serviceId + serviceName to'ldiriladi, filial narxi (mavjud bo'lsa)
-  // cost'ga snapshot qilinadi (Qaror #26). Topilmasa cost o'zgartirilmaydi (qo'lda kiritiladi).
+  // cost'ga snapshot qilinadi (Qaror #26). Topilmasa qo'lda kiritiladi.
   const onSelectService = async (i: number, serviceId: string | null) => {
     if (!serviceId) {
       form.setFieldValue(`stages.${i}.serviceId`, undefined);
@@ -68,6 +76,7 @@ export function PlanFormModal({
     const svc = servicesQuery.data?.find((s) => s.id === serviceId);
     form.setFieldValue(`stages.${i}.serviceId`, serviceId);
     if (svc) form.setFieldValue(`stages.${i}.serviceName`, svc.nameUz);
+    form.setFieldValue(`stages.${i}.cost`, 0);
     if (!activeBranchId) return;
     try {
       const detail = await fetchServicePrices(qc, serviceId);
@@ -139,7 +148,7 @@ export function PlanFormModal({
           {form.values.stages.length === 0 && (
             <Text c="dimmed">{t('treatment_plan.no_stages')}</Text>
           )}
-          {form.values.stages.map((_, i) => (
+          {form.values.stages.map((s, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: ephemeral draft list
             <Card withBorder key={`stage-${i}`} padding="sm">
               <Stack gap="xs">
@@ -187,6 +196,11 @@ export function PlanFormModal({
                   />
                   <NumberInput
                     label={t('treatment_plan.cost')}
+                    description={
+                      s.serviceId && prices.get(s.serviceId) === null
+                        ? t('treatment_plan.price_missing')
+                        : undefined
+                    }
                     min={0}
                     {...form.getInputProps(`stages.${i}.cost`)}
                   />
@@ -198,7 +212,7 @@ export function PlanFormModal({
             <Button variant="default" onClick={onClose}>
               {t('common.cancel')}
             </Button>
-            <Button type="submit" loading={pending} disabled={!form.isValid()}>
+            <Button type="submit" loading={pending} disabled={!form.isValid() || !priced}>
               {t('treatment_plan.save')}
             </Button>
           </Group>

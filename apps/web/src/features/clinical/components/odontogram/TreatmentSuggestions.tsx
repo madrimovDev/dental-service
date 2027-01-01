@@ -1,16 +1,14 @@
 import type { Diagnosis, Service } from '@dental/api-client';
 import { Mono } from '@dental/ui';
 import { Box, Select, Text, UnstyledButton } from '@mantine/core';
-import { useQueries, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/lib/format';
 import { useAuthStore } from '@/stores/auth-store.ts';
-import { fetchServicePrices, useServiceCatalog } from '../../clinical.api';
-import { findActivePrice } from '../../clinical.mappers';
+import { useServiceCatalog, useServicePrices } from '../../clinical.api';
 import { suggestServices } from './treatment-suggest';
 
-export type SuggestedService = { id: string; name: string; cost: number | null };
+export type SuggestedService = { id: string; name: string };
 
 type Props = {
   /** Tanlangan yoki tishdagi birinchi tashxis (taklif shunga qarab tuziladi). */
@@ -40,7 +38,6 @@ const svcName = (s: Service, lang: 'uz' | 'ru') =>
  */
 export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }: Props) {
   const { t } = useTranslation();
-  const qc = useQueryClient();
   const canViewServices = useAuthStore((s) => s.hasPermission('service.view'));
   const branchId = useAuthStore((s) => s.activeBranchId);
   const catalog = useServiceCatalog(canViewServices);
@@ -58,24 +55,16 @@ export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }
       : suggested;
   }, [suggested, services, value]);
 
-  const prices = useQueries({
-    queries: shown.map((s) => ({
-      queryKey: ['clinical', 'odontogram-svc-price', s.id, branchId],
-      queryFn: () =>
-        fetchServicePrices(qc, s.id).then((d) =>
-          branchId ? findActivePrice(d.prices, branchId) : null,
-        ),
-      staleTime: 5 * 60_000,
-    })),
-  });
-  const priceOf = (i: number): number | null => prices[i]?.data ?? null;
+  const prices = useServicePrices(
+    shown.map((s) => s.id),
+    branchId,
+  );
 
   // FT-01.3: tashxissiz ham xizmat katalogdan tanlanadi (tish → xizmat → reja).
   if (!canViewServices) return null;
   const minH = chair ? 'var(--tap-chair)' : 'var(--tap-min)';
 
-  const pick = (s: Service, cost: number | null) =>
-    onChange({ id: s.id, name: svcName(s, lang), cost });
+  const pick = (s: Service) => onChange({ id: s.id, name: svcName(s, lang) });
 
   return (
     <Box
@@ -91,16 +80,16 @@ export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }
         )
       ) : (
         <Box role="radiogroup" aria-label={t('odontogram.suggest_title')}>
-          {shown.map((s, i) => {
+          {shown.map((s) => {
             const selected = value?.id === s.id;
-            const cost = priceOf(i);
+            const cost = prices.get(s.id);
             return (
               <UnstyledButton
                 key={s.id}
                 type="button"
                 role="radio"
                 aria-checked={selected}
-                onClick={() => (selected ? onChange(null) : pick(s, cost))}
+                onClick={() => (selected ? onChange(null) : pick(s))}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -127,7 +116,11 @@ export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }
                 <span style={{ flex: 1, fontSize: 14 }}>{svcName(s, lang)}</span>
                 <Mono>
                   <Text span style={{ fontSize: 13, fontWeight: 600 }}>
-                    {cost != null ? formatNumber(cost) : t('odontogram.suggest_no_price')}
+                    {cost === undefined
+                      ? '…'
+                      : cost === null
+                        ? t('odontogram.suggest_no_price')
+                        : formatNumber(cost)}
                   </Text>
                 </Mono>
               </UnstyledButton>
@@ -148,11 +141,8 @@ export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }
         value={value && !suggested.some((s) => s.id === value.id) ? value.id : null}
         onChange={(id) => {
           const s = services.find((x) => x.id === id);
-          if (!s) return onChange(null);
-          fetchServicePrices(qc, s.id)
-            .then((d) => (branchId ? findActivePrice(d.prices, branchId) : null))
-            .catch(() => null)
-            .then((cost) => pick(s, cost));
+          if (s) pick(s);
+          else onChange(null);
         }}
         styles={{ input: { minHeight: minH } }}
       />

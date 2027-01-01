@@ -406,6 +406,12 @@ export function findActivePrice(prices: ServicePrice[], branchId: string): numbe
   return top ? Number(top.price) : null;
 }
 
+export const isPriceReady = (price: number | null | undefined, cost: number | ''): boolean =>
+  price === null ? Number(cost) > 0 : price !== undefined;
+
+export const isStageUnpriced = (stage: Pick<TreatmentStage, 'cost' | 'listPrice'>): boolean =>
+  Number(stage.listPrice ?? stage.cost) === 0;
+
 export const planStatusToTone = (s: TreatmentPlanStatus): Tone => PLAN_TONE[s];
 export const stageStatusToTone = (s: TreatmentStageStatus): Tone => STAGE_TONE[s];
 
@@ -465,7 +471,7 @@ export function stageActions(
     ['accept', !agreed && stage.status !== 'skipped'],
     ['done', open && active && agreed],
     ['start', stage.status === 'pending' && active],
-    ['price', stage.status === 'pending'],
+    ['price', stage.status === 'pending' || (open && isStageUnpriced(stage))],
     ['tooth', open && (stage.toothNumbers?.length ?? 0) > 0],
     ['reject', open && stage.acceptance !== 'rejected'],
     ['remove', open],

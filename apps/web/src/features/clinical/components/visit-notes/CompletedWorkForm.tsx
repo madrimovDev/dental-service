@@ -5,6 +5,8 @@ import { notifications } from '@mantine/notifications';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRecordCompletedWork, useServicePrices } from '../../clinical.api';
+import { isPriceReady } from '../../clinical.mappers';
+import { PriceInput } from '../PriceInput';
 
 /** FDI doimiy tishlar (11–18, 21–28, 31–38, 41–48) — backend `isValidFdi` bilan mos. */
 export const PERMANENT_TEETH = [1, 2, 3, 4].flatMap((q) =>
@@ -106,7 +108,9 @@ export function CompletedWorkFields({
   const [serviceId, setServiceId] = useState<string | null>(null);
   const [teeth, setTeeth] = useState<string[]>([]);
   const [state, setState] = useState<ToothState | null>(null);
+  const [cost, setCost] = useState<number | ''>('');
   const prices = useServicePrices(serviceId ? [serviceId] : [], branchId);
+  const price = serviceId ? prices.get(serviceId) : undefined;
 
   const toothData = [
     { group: t('visitNote.completedWork.permanent'), items: PERMANENT_TEETH },
@@ -120,8 +124,7 @@ export function CompletedWorkFields({
     const item: RecordCompletedWorkBodyItemsItem = {
       serviceId,
       serviceName: label,
-      // Narx serverda filial narxidan (CLI-443); topilmasa — ko'rsatilgan narx yoki 0.
-      cost: prices.get(serviceId) ?? 0,
+      cost: price ?? Number(cost),
       ...(toothNumbers.length > 0 ? { toothNumbers } : {}),
       ...(state && toothNumbers.length > 0 ? { resultingToothState: state } : {}),
     };
@@ -143,10 +146,21 @@ export function CompletedWorkFields({
         placeholder={t('visitNote.completedWork.servicePlaceholder')}
         data={serviceOptions}
         value={serviceId}
-        onChange={setServiceId}
+        onChange={(v) => {
+          setServiceId(v);
+          setCost('');
+        }}
         searchable
         required
       />
+      {price === null && (
+        <PriceInput
+          label={t('treatment_plan.cost')}
+          description={t('treatment_plan.price_missing')}
+          value={cost}
+          onChange={setCost}
+        />
+      )}
       <MultiSelect
         label={t('visitNote.completedWork.teeth')}
         placeholder={t('visitNote.completedWork.teethPlaceholder')}
@@ -166,7 +180,7 @@ export function CompletedWorkFields({
       <div style={{ display: 'flex', gap: 8 }}>
         <Button
           variant="primary"
-          disabled={!serviceId || record.isPending}
+          disabled={!isPriceReady(price, cost) || record.isPending}
           onClick={() => void submit().catch(() => {})}
         >
           {t('visitNote.completedWork.submit')}

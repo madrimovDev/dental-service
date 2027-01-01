@@ -27,7 +27,7 @@ vi.mock('../../clinical.api', () => ({
   usePatientAppointments: () => ({ data: [] }),
   useVisitNoteTemplates: () => ({ data: [] }),
   usePrescriptions: () => ({ data: [] }),
-  useServicePrices: () => new Map(),
+  useServicePrices: (ids: string[]) => new Map(ids.map((id) => [id, 150000])),
   useCreateVisitNote: () => ({
     isPending: false,
     mutateAsync: (b: unknown) => {
@@ -612,7 +612,7 @@ describe('VisitNotePage — «Bajarilgan ishni yozish» (FT-01.2)', () => {
     await waitFor(() => expect(recordMutate).toHaveBeenCalledTimes(1));
     expect(recordMutate.mock.calls[0]?.[0]).toEqual({
       visitNoteId: 'n1',
-      items: [{ serviceId: 'svc-1', serviceName: 'PL — Plomba', cost: 0 }],
+      items: [{ serviceId: 'svc-1', serviceName: 'PL — Plomba', cost: 150000 }],
     });
 
     await waitFor(() =>

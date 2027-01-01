@@ -629,10 +629,10 @@ export function VisitNotePage() {
             {values.performedServices.map((id) => (
               <div key={id} className={classes.serviceRow}>
                 <span className={classes.serviceName}>{serviceLabel(id)}</span>
-                {prices.has(id) ? (
-                  <Mono>{formatCurrency(prices.get(id) ?? 0, t)}</Mono>
-                ) : (
+                {prices.get(id) === null ? (
                   <span className={classes.lockNote}>{t('visitNote.priceUnknown')}</span>
+                ) : (
+                  <Mono>{prices.has(id) ? formatCurrency(prices.get(id) ?? 0, t) : '…'}</Mono>
                 )}
               </div>
             ))}

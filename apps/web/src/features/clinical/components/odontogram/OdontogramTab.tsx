@@ -203,7 +203,7 @@ export function OdontogramTab({ patientId }: Props) {
       serviceName: req.service.name,
       toothNumbers,
       estimatedVisits: 1,
-      cost: req.service.cost ?? 0,
+      cost: req.service.cost,
       ...(req.resultingToothState ? { resultingToothState: req.resultingToothState } : {}),
     });
     const items = req.singleStage ? [toItem([...teeth])] : teeth.map((n) => toItem([n]));
