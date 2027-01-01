@@ -3,6 +3,8 @@ import { Box, Flex, Group, Paper, SegmentedControl, Select, Stack } from '@manti
 import { useDebouncedValue } from '@mantine/hooks';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
+import { usePatient } from '@/features/patients/patients.api';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import {
   useBranches,
@@ -23,7 +25,10 @@ export function CashierScreen() {
   const { hasPermission, activeBranchId } = useAuthStore();
 
   const [branchId, setBranchId] = useState<string | null>(activeBranchId);
-  const [patientId, setPatientId] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+  const linkedId = params.get('patientId');
+  const [patientId, setPatientId] = useState<string | null>(linkedId);
+  const linked = usePatient(linkedId ?? '');
   const [patientName, setPatientName] = useState<string | undefined>(undefined);
   // CLI-454: bemor Select avval pageSize:100 bilan qidiruvsiz cheklangan edi — 100 tadan
   // ortiq bemorli tenant'da kerakli bemor ko'rinmasdi. Endi qidiruv matni debounced
@@ -59,6 +64,20 @@ export function CashierScreen() {
   const pendingVisits = usePendingVisits(branchId);
   const canCreate = hasPermission('cashier.create_transaction');
 
+  const unlinkPatient = useCallback(
+    (id: string | null) => {
+      if (!linkedId || id === linkedId) return;
+      setParams(
+        (prev) => {
+          prev.delete('patientId');
+          return prev;
+        },
+        { replace: true },
+      );
+    },
+    [linkedId, setParams],
+  );
+
   const handleTakeVisit = useCallback(
     (v: PendingVisit) => {
       // Savatda boshqa narsa bo'lsa — almashtirishdan oldin tasdiq (vizitning o'zi qayta bosilsa emas).
@@ -69,8 +88,9 @@ export function CashierScreen() {
       setPatientName(v.patientName);
       // Yangi obyekt: xuddi shu vizit qayta olinsa ham savat qayta to'ldiriladi.
       setVisit({ ...v });
+      unlinkPatient(v.patientId);
     },
-    [t],
+    [t, unlinkPatient],
   );
 
   const handlePatientChange = (id: string | null) => {
@@ -84,6 +104,7 @@ export function CashierScreen() {
     );
     // Vizit bemoridan boshqa bemor tanlansa — vizit bog'lanishi uziladi (server 400 qilardi).
     if (visit && id !== visit.patientId) setVisit(null);
+    unlinkPatient(id);
   };
 
   // Tanlangan vizit bemori qidiruv natijasida bo'lmasa ham Select'da ko'rinsin.
@@ -93,6 +114,11 @@ export function CashierScreen() {
   }));
   if (visit && !patientOptions.some((o) => o.value === visit.patientId)) {
     patientOptions.unshift({ value: visit.patientId, label: visit.patientName });
+  }
+
+  const linkedName = patientId === linkedId ? linked.data?.fullName : undefined;
+  if (linkedId && linkedName && !patientOptions.some((o) => o.value === linkedId)) {
+    patientOptions.unshift({ value: linkedId, label: linkedName });
   }
 
   return (
@@ -151,7 +177,7 @@ export function CashierScreen() {
               <PosPanel
                 branchId={branchId}
                 patientId={patientId}
-                patientName={patientName}
+                patientName={patientName ?? linkedName}
                 onDirtyChange={handlePosDirtyChange}
                 visit={visit}
                 onVisitDone={() => setVisit(null)}

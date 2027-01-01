@@ -45,7 +45,7 @@ export function PaymentsTab({ patientId }: { patientId: string }) {
       title={t('patientCard.section.payments')}
       actions={
         hasPermission('cashier.create_transaction') && (
-          <Button variant="primary" onClick={() => navigate('/cashier')}>
+          <Button variant="primary" onClick={() => navigate(`/cashier?patientId=${patientId}`)}>
             {t('patients.finance.take')}
           </Button>
         )
