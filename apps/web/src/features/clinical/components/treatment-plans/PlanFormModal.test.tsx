@@ -6,7 +6,7 @@ import { PlanFormModal } from './PlanFormModal';
 vi.mock('../../clinical.api', () => ({
   useServiceCatalog: () => ({ data: [] }),
   fetchServicePrices: vi.fn(),
-  useServicePrices: () => new Map(),
+  useServicePrices: () => ({ prices: new Map(), failed: [] }),
 }));
 vi.mock('@/stores/auth-store.ts', () => ({
   // biome-ignore lint/suspicious/noExplicitAny: test mock selector

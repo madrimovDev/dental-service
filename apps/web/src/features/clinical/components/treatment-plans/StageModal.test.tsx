@@ -8,7 +8,10 @@ const mutate = vi.hoisted(() => vi.fn());
 
 vi.mock('../../clinical.api', () => ({
   useUpdateStage: () => ({ mutate, isPending: false }),
-  useServicePrices: (ids: string[]) => new Map(ids.map((id) => [id, 150000])),
+  useServicePrices: (ids: string[]) => ({
+    prices: new Map(ids.map((id) => [id, 150000])),
+    failed: [],
+  }),
 }));
 
 function stage(over: Partial<TreatmentStage> = {}): TreatmentStage {

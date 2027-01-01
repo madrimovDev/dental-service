@@ -33,6 +33,7 @@ import {
 import { diagnosisSearchIndex, normalizeSearch, toDiagnosisOptions } from '../../clinical.mappers';
 import type { AllergyOverride, NextVisit, VisitNoteView } from '../../clinical.types';
 import { useClinicalAuthor } from '../../clinical-author';
+import { PriceLoadError } from '../PriceLoadError';
 import { CompletedWorkForm, PERMANENT_TEETH, PRIMARY_TEETH } from './CompletedWorkForm';
 import classes from './VisitNotePage.module.css';
 import {
@@ -237,7 +238,7 @@ export function VisitNotePage() {
     [servicesQuery.data, values.performedServices, lang],
   );
   const serviceLabel = (id: string) => serviceOptions.find((o) => o.value === id)?.label ?? id;
-  const prices = useServicePrices(values.performedServices, activeBranchId);
+  const { prices, failed, retry } = useServicePrices(values.performedServices, activeBranchId);
   const total = values.performedServices.reduce((s, id) => s + (prices.get(id) ?? 0), 0);
 
   const stageOptions = useMemo(
@@ -632,10 +633,17 @@ export function VisitNotePage() {
                 {prices.get(id) === null ? (
                   <span className={classes.lockNote}>{t('visitNote.priceUnknown')}</span>
                 ) : (
-                  <Mono>{prices.has(id) ? formatCurrency(prices.get(id) ?? 0, t) : '…'}</Mono>
+                  <Mono>
+                    {prices.has(id)
+                      ? formatCurrency(prices.get(id) ?? 0, t)
+                      : failed.includes(id)
+                        ? '—'
+                        : '…'}
+                  </Mono>
                 )}
               </div>
             ))}
+            {failed.length > 0 && <PriceLoadError onRetry={retry} />}
             <div className={classes.totalBar}>
               <span className={classes.totalNote}>
                 {values.performedServices.length > 0

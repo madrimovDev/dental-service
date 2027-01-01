@@ -963,6 +963,7 @@
     "current_price": "Hozirgi narxi",
     "price_listed": "Bu ish narxi xizmatlar ro'yxatidan olinadi, bu yerda o'zgarmaydi.",
     "price_missing": "Bu filialda xizmat narxi yo'q. Narxini kiriting, narxsiz saqlanmaydi.",
+    "price_load_failed": "Xizmat narxi yuklanmadi. Qayta urinib ko'ring.",
     "stage_not_agreed": "Bemor bu ishga hali rozi bo'lmagan. Yakunlash uchun avval roziligini oling.",
     "stage_question": "Nimani o'zgartirasiz",
     "stage_action": {

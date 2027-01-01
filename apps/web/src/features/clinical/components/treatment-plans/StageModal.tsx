@@ -16,6 +16,7 @@ import { useServicePrices, useUpdateStage } from '../../clinical.api';
 import { isStageUnpriced, NO_RESULT, RESULT_STATES, stageActions } from '../../clinical.mappers';
 import type { StageAction } from '../../clinical.types';
 import { PriceInput } from '../PriceInput';
+import { PriceLoadError } from '../PriceLoadError';
 
 const ERROR_KEYS: Record<string, string> = {
   'stage.locked': 'treatment_plan.stage_locked',
@@ -34,7 +35,10 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
   const { t } = useTranslation();
   const { activeBranchId } = useAuthStore();
   const update = useUpdateStage(patientId);
-  const prices = useServicePrices(stage.serviceId ? [stage.serviceId] : [], activeBranchId);
+  const { prices, failed, retry } = useServicePrices(
+    stage.serviceId ? [stage.serviceId] : [],
+    activeBranchId,
+  );
   const [action, setAction] = useState<StageAction | null>(null);
   const [cost, setCost] = useState<number | ''>('');
   const [result, setResult] = useState<ToothState | null>(stage.resultingToothState);
@@ -115,6 +119,7 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
       <span>
         {t('treatment_plan.current_price')}: <b>{formatCurrency(Number(stage.cost), t)}</b>
       </span>
+      {failed.length > 0 && <PriceLoadError onRetry={retry} />}
       {listed && (stage.status === 'pending' || askPrice) && (
         <span>{t('treatment_plan.price_listed')}</span>
       )}
@@ -141,6 +146,7 @@ export function StageModal({ patientId, planStatus, stage, onClose }: Props) {
         </Stack>
       </Radio.Group>
       {askPrice &&
+        failed.length === 0 &&
         (listed ? (
           <span>
             {t('treatment_plan.new_price')}: <b>{formatCurrency(price, t)}</b>

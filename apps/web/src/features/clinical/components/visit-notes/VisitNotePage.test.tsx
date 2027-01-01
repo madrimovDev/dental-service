@@ -27,7 +27,10 @@ vi.mock('../../clinical.api', () => ({
   usePatientAppointments: () => ({ data: [] }),
   useVisitNoteTemplates: () => ({ data: [] }),
   usePrescriptions: () => ({ data: [] }),
-  useServicePrices: (ids: string[]) => new Map(ids.map((id) => [id, 150000])),
+  useServicePrices: (ids: string[]) => ({
+    prices: new Map(ids.map((id) => [id, 150000])),
+    failed: [],
+  }),
   useCreateVisitNote: () => ({
     isPending: false,
     mutateAsync: (b: unknown) => {

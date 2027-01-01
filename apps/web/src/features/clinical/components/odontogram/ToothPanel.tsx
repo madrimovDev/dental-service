@@ -159,7 +159,7 @@ export function ToothPanel({
   const [service, setService] = useState<SuggestedService | null>(null);
   const [cost, setCost] = useState<number | ''>('');
   const branchId = useAuthStore((s) => s.activeBranchId);
-  const prices = useServicePrices(service ? [service.id] : [], branchId);
+  const { prices } = useServicePrices(service ? [service.id] : [], branchId);
   const price = service ? prices.get(service.id) : undefined;
   const priceReady = isPriceReady(price, cost);
   const priced = service && { ...service, cost: price ?? Number(cost) };

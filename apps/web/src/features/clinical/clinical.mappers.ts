@@ -162,6 +162,12 @@ export function toothDraftConflicts(
     .sort((a, b) => a - b);
 }
 
+export const isToothDraftDirty = (
+  base: ToothEntry[],
+  draft: ToothEntry[],
+  teeth: readonly number[],
+): boolean => teeth.some((n) => toothKey(base, n) !== toothKey(draft, n));
+
 export function entriesToCreateInput(entries: ToothEntry[]): CreateToothStateInput[] {
   return entries.map((e) => ({
     toothNumber: e.toothNumber,

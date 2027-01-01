@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useRecordCompletedWork, useServicePrices } from '../../clinical.api';
 import { isPriceReady } from '../../clinical.mappers';
 import { PriceInput } from '../PriceInput';
+import { PriceLoadError } from '../PriceLoadError';
 
 /** FDI doimiy tishlar (11–18, 21–28, 31–38, 41–48) — backend `isValidFdi` bilan mos. */
 export const PERMANENT_TEETH = [1, 2, 3, 4].flatMap((q) =>
@@ -109,7 +110,7 @@ export function CompletedWorkFields({
   const [teeth, setTeeth] = useState<string[]>([]);
   const [state, setState] = useState<ToothState | null>(null);
   const [cost, setCost] = useState<number | ''>('');
-  const prices = useServicePrices(serviceId ? [serviceId] : [], branchId);
+  const { prices, failed, retry } = useServicePrices(serviceId ? [serviceId] : [], branchId);
   const price = serviceId ? prices.get(serviceId) : undefined;
 
   const toothData = [
@@ -153,6 +154,7 @@ export function CompletedWorkFields({
         searchable
         required
       />
+      {failed.length > 0 && <PriceLoadError onRetry={retry} />}
       {price === null && (
         <PriceInput
           label={t('treatment_plan.cost')}

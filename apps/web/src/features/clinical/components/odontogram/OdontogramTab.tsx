@@ -31,6 +31,7 @@ import {
 import {
   currentOpenPlan,
   entriesToCreateInput,
+  isToothDraftDirty,
   plannedTeethFromPlans,
   rebaseToothDraft,
   toothDraftConflicts,
@@ -239,7 +240,12 @@ export function OdontogramTab({ patientId }: Props) {
         },
       );
     };
-    if (entries) save(entries, run);
+    const unsaved =
+      draft.length > 0 && isToothDraftDirty(toToothEntries(chartQuery.data), draft, teeth)
+        ? draft
+        : null;
+    const toSave = entries ?? unsaved;
+    if (toSave) save(toSave, run);
     else run();
   };
 

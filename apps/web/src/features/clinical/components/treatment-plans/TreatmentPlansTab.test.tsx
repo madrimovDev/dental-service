@@ -36,7 +36,7 @@ vi.mock('../../clinical.api', () => ({
   // CLI-188: PlanFormModal xizmat katalogi + narx fetch ishlatadi.
   useServiceCatalog: () => ({ data: [] }),
   fetchServicePrices: vi.fn(),
-  useServicePrices: () => new Map(),
+  useServicePrices: () => ({ prices: new Map(), failed: [] }),
 }));
 vi.mock('@/stores/auth-store.ts', () => ({
   // selector-uslubli chaqiruv (useAuthStore((s) => s.activeBranchId)) ni qo'llab-quvvatlaydi

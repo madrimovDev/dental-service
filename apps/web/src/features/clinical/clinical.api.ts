@@ -1,5 +1,6 @@
 import {
   type AddTreatmentStageBody,
+  ApiError,
   addTreatmentStage,
   type CreateLabOrderInput,
   type CreatePrescriptionInput,
@@ -395,10 +396,7 @@ export function useSignVisitNote(patientId: string) {
   });
 }
 
-export function useServicePrices(
-  ids: string[],
-  branchId: string | null,
-): Map<string, number | null> {
+export function useServicePrices(ids: string[], branchId: string | null) {
   const unique = Array.from(new Set(ids));
   const results = useQueries({
     queries: unique.map((id) => ({
@@ -408,13 +406,19 @@ export function useServicePrices(
       staleTime: 5 * 60_000,
     })),
   });
-  const map = new Map<string, number | null>();
+  const prices = new Map<string, number | null>();
+  const failed: string[] = [];
   unique.forEach((id, i) => {
     const r = results[i];
-    if (branchId && r?.data) map.set(id, findActivePrice(r.data.prices, branchId));
-    else if (!branchId || r?.isError) map.set(id, null);
+    if (branchId && r?.data) prices.set(id, findActivePrice(r.data.prices, branchId));
+    else if (!branchId || (r?.error instanceof ApiError && [403, 404].includes(r.error.status)))
+      prices.set(id, null);
+    else if (r?.isError) failed.push(id);
   });
-  return map;
+  const retry = () => {
+    for (const r of results) if (r.isError) void r.refetch();
+  };
+  return { prices, failed, retry };
 }
 
 /** `search` — server tomonida nom (uz/ru) + sinonim + kod, harf xatosiga chidamli qidiruv (UI-D3). */

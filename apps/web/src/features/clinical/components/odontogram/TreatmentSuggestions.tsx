@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/lib/format';
 import { useAuthStore } from '@/stores/auth-store.ts';
 import { useServiceCatalog, useServicePrices } from '../../clinical.api';
+import { PriceLoadError } from '../PriceLoadError';
 import { suggestServices } from './treatment-suggest';
 
 export type SuggestedService = { id: string; name: string };
@@ -55,7 +56,7 @@ export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }
       : suggested;
   }, [suggested, services, value]);
 
-  const prices = useServicePrices(
+  const { prices, failed, retry } = useServicePrices(
     shown.map((s) => s.id),
     branchId,
   );
@@ -117,7 +118,9 @@ export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }
                 <Mono>
                   <Text span style={{ fontSize: 13, fontWeight: 600 }}>
                     {cost === undefined
-                      ? '…'
+                      ? failed.includes(s.id)
+                        ? '—'
+                        : '…'
                       : cost === null
                         ? t('odontogram.suggest_no_price')
                         : formatNumber(cost)}
@@ -128,6 +131,7 @@ export function TreatmentSuggestions({ diagnosis, lang, chair, value, onChange }
           })}
         </Box>
       )}
+      {failed.length > 0 && <PriceLoadError onRetry={retry} />}
       <Select
         mt={shown.length === 0 && !diagnosis ? 0 : 8}
         searchable

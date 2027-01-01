@@ -21,6 +21,7 @@ import { useAuthStore } from '@/stores/auth-store.ts';
 import { fetchServicePrices, useServiceCatalog, useServicePrices } from '../../clinical.api';
 import { findActivePrice, isPriceReady, parseToothNumbers } from '../../clinical.mappers';
 import { type TreatmentPlanFormValues, treatmentPlanFormSchema } from '../../clinical.schema';
+import { PriceLoadError } from '../PriceLoadError';
 
 export function PlanFormModal({
   opened,
@@ -53,7 +54,7 @@ export function PlanFormModal({
     validate: zod4Resolver(treatmentPlanFormSchema),
   });
 
-  const prices = useServicePrices(
+  const { prices, failed } = useServicePrices(
     form.values.stages.flatMap((s) => s.serviceId || []),
     activeBranchId,
   );
@@ -77,14 +78,14 @@ export function PlanFormModal({
     form.setFieldValue(`stages.${i}.serviceId`, serviceId);
     if (svc) form.setFieldValue(`stages.${i}.serviceName`, svc.nameUz);
     form.setFieldValue(`stages.${i}.cost`, 0);
+    await loadPrice(i, serviceId);
+  };
+
+  const loadPrice = async (i: number, serviceId: string) => {
     if (!activeBranchId) return;
-    try {
-      const detail = await fetchServicePrices(qc, serviceId);
-      const price = findActivePrice(detail.prices, activeBranchId);
-      if (price !== null) form.setFieldValue(`stages.${i}.cost`, price);
-    } catch {
-      // Narx topilmasa qo'lda kiritiladi.
-    }
+    const detail = await fetchServicePrices(qc, serviceId).catch(() => null);
+    const price = detail && findActivePrice(detail.prices, activeBranchId);
+    if (price !== null) form.setFieldValue(`stages.${i}.cost`, price);
   };
 
   const submit = form.onSubmit((values) => {
@@ -208,6 +209,15 @@ export function PlanFormModal({
               </Stack>
             </Card>
           ))}
+          {failed.length > 0 && (
+            <PriceLoadError
+              onRetry={() =>
+                form.values.stages.forEach((s, i) => {
+                  if (s.serviceId && failed.includes(s.serviceId)) void loadPrice(i, s.serviceId);
+                })
+              }
+            />
+          )}
           <Group justify="flex-end">
             <Button variant="default" onClick={onClose}>
               {t('common.cancel')}
