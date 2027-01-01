@@ -100,6 +100,13 @@ export function assertStageAcceptanceTransition(from: StageAcceptance, to: Stage
   }
 }
 
+export class StagePriceRequiredError extends Error {
+  constructor(readonly serviceName: string) {
+    super(`Cannot complete stage: service '${serviceName}' has no price — enter one`);
+    this.name = 'StagePriceRequiredError';
+  }
+}
+
 // ─── Stage mutation vs parent PLAN status guard (CLI-415) ───────────────────────
 //
 // Stage o'qi (yuqorida) parent plan statusidan bexabar edi — bekor/tugatilgan planda

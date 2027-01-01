@@ -39,7 +39,7 @@ import {
   type ToothChartStageHook,
   VisitNoteNotLinkableError,
 } from './treatment-plans.service.ts';
-import { InvalidTransitionError } from './treatment-plans.transitions.ts';
+import { InvalidTransitionError, StagePriceRequiredError } from './treatment-plans.transitions.ts';
 
 /** Standart 404 — plan not found */
 const planNotFound = {
@@ -278,6 +278,9 @@ export const treatmentPlansRoutes = (deps: {
       if (e instanceof PlanNotActiveForWorkError) {
         return c.json(fail('plan.not_active', e.message), 409);
       }
+      if (e instanceof StagePriceRequiredError) {
+        return c.json(fail('stage.price_required', e.message), 400);
+      }
       if (e instanceof PlanDoctorMismatchError) {
         return c.json(fail('plan.doctor_mismatch', e.message), 409);
       }
@@ -453,6 +456,9 @@ export const treatmentPlansRoutes = (deps: {
     } catch (e) {
       if (e instanceof InvalidTransitionError) {
         return c.json(fail('stage.invalid_transition', e.message), 400);
+      }
+      if (e instanceof StagePriceRequiredError) {
+        return c.json(fail('stage.price_required', e.message), 400);
       }
       if (e instanceof StageLockedError) {
         return c.json(fail('stage.locked', e.message), 409);

@@ -30,6 +30,7 @@ import {
   PlanHasOpenStagesError,
   StageLabPendingError,
   StageNotAcceptedError,
+  StagePriceRequiredError,
   type StageStatus,
 } from './treatment-plans.transitions.ts';
 
@@ -290,6 +291,13 @@ export const createTreatmentPlansService = (deps: {
     return { pct, apply: (price: number) => applyDefaultDiscount(price, pct) };
   }
 
+  async function findBranchPrice(c: Context, serviceId: string | null | undefined) {
+    const branchId = c.get('activeBranchId');
+    if (!serviceId || !branchId || !deps.priceLookup) return null;
+    const price = await deps.priceLookup.getActivePrice(c, serviceId, branchId);
+    return price ? Number(price.price) : null;
+  }
+
   async function createPlan(c: Context, input: CreateTreatmentPlanInput) {
     const tenantId = c.get('activeTenantId');
     if (!tenantId) throw new Error('No tenant context');
@@ -506,6 +514,15 @@ export const createTreatmentPlansService = (deps: {
       plan = await repo.lockLatestActivePlan(c, input.patientId, doctorId);
     }
 
+    const prices: number[] = [];
+    for (const item of input.items) {
+      const price = await findBranchPrice(c, item.serviceId);
+      if (item.serviceId && price === null && item.cost === 0) {
+        throw new StagePriceRequiredError(item.serviceName);
+      }
+      prices.push(price ?? item.cost);
+    }
+
     let planCreated = false;
     if (!plan) {
       const created = await repo.insertPlanWithStages(
@@ -528,17 +545,11 @@ export const createTreatmentPlansService = (deps: {
       planCreated = true;
     }
 
-    const activeBranchId = c.get('activeBranchId');
     // FW-1 seam (FT-04.3 × FT-01): bemorning doimiy chegirmasi createPlan bilan bir xil.
     const { apply: applyPatientDiscount } = await newStagePricer(c, input.patientId);
     const stages = [];
-    for (const item of input.items) {
-      let cost = item.cost;
-      if (item.serviceId && activeBranchId && deps.priceLookup) {
-        const price = await deps.priceLookup.getActivePrice(c, item.serviceId, activeBranchId);
-        if (price) cost = Number(price.price);
-      }
-      const priced = applyPatientDiscount(cost);
+    for (const [i, item] of input.items.entries()) {
+      const priced = applyPatientDiscount(prices[i] ?? item.cost);
       const sequence = await repo.nextStageSequence(c, plan.id);
       const inserted = await repo.insertStage(c, {
         treatmentPlanId: plan.id,
@@ -768,7 +779,13 @@ export const createTreatmentPlansService = (deps: {
     }
     if (Object.keys(content).length > 0) {
       const hasAllocations = await repo.hasStageAllocations(c, stageId);
-      if (current.status !== 'pending' || hasAllocations) {
+      const pricingStarted =
+        current.status === 'in_progress' &&
+        currentList === 0 &&
+        Object.keys(content).every(
+          (k) => k === 'cost' || k === 'listPrice' || k === 'discountPercent',
+        );
+      if ((current.status !== 'pending' && !pricingStarted) || hasAllocations) {
         throw new StageLockedError(current.status, hasAllocations);
       }
       Object.assign(patch, content);
@@ -803,6 +820,11 @@ export const createTreatmentPlansService = (deps: {
       const effectiveAcceptance = input.acceptance ?? current.acceptance;
       if (effectiveAcceptance !== 'accepted') {
         throw new StageNotAcceptedError(effectiveAcceptance);
+      }
+      const serviceId = input.serviceId !== undefined ? input.serviceId : current.serviceId;
+      const listPrice = 'listPrice' in content ? Number(content.listPrice) : currentList;
+      if (serviceId && listPrice === 0 && (await findBranchPrice(c, serviceId)) !== 0) {
+        throw new StagePriceRequiredError(current.serviceName);
       }
     }
 

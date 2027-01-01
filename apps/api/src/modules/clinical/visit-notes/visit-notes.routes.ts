@@ -7,7 +7,10 @@ import { apiResponseSchema, errorResponseSchema, okJson } from '../../../lib/ope
 import { CrossEntityError, OnBehalfForbiddenError } from '../../../lib/ownership.ts';
 import { createPatientMessenger } from '../../../lib/telegram/notify.ts';
 import { requirePermission } from '../../../middleware/require-permission.ts';
-import { InvalidTransitionError } from '../treatment-plans/treatment-plans.transitions.ts';
+import {
+  InvalidTransitionError,
+  StagePriceRequiredError,
+} from '../treatment-plans/treatment-plans.transitions.ts';
 import { toVisitNoteDto } from './visit-notes.mapper.ts';
 import {
   createVisitNoteSchema,
@@ -228,6 +231,9 @@ export const visitNotesRoutes = (deps: {
     } catch (e) {
       if (e instanceof VisitNoteAlreadySignedError) {
         return c.json(fail('visit_note.already_signed', e.message), 409);
+      }
+      if (e instanceof StagePriceRequiredError) {
+        return c.json(fail('stage.price_required', e.message), 400);
       }
       // FX-14: bosqichni yopish guard'i (acceptance/plan/lab) → 400, imzo yozilmaydi.
       if (e instanceof InvalidTransitionError) {
