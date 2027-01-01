@@ -135,7 +135,7 @@ export function useTreatmentPlans(patientId: string) {
   return useQuery({
     queryKey: clinicalKeys.plans(patientId),
     // DS7: list javobi endi `{ data, meta }` (paginated) — bemor tab'i faqat qatorlarni ko'rsatadi.
-    queryFn: () => listTreatmentPlans({ patientId }).then((r) => r.data.data),
+    queryFn: () => listTreatmentPlans({ patientId, pageSize: 100 }).then((r) => r.data.data),
   });
 }
 
@@ -332,6 +332,8 @@ export function useCreateVisitNote(patientId: string) {
       qc.invalidateQueries({ queryKey: clinicalKeys.visitNotes(patientId) });
       // FX-14: qoralama bosqichni `in_progress` qiladi.
       qc.invalidateQueries({ queryKey: clinicalKeys.plans(patientId) });
+      qc.invalidateQueries({ queryKey: clinicalKeys.planEstimates() });
+      qc.invalidateQueries({ queryKey: patientKeys.lists });
       // FX-166: BOM bo'yicha avto-chiqim ombor qoldig'i va bugungi jurnalni o'zgartiradi.
       qc.invalidateQueries({ queryKey: stockKeys.all });
     },
@@ -350,6 +352,8 @@ export function useUpdateVisitNote(patientId: string) {
       qc.invalidateQueries({ queryKey: ['clinical', 'visit-note'] });
       // stageId completion / performedServices reconcile plan+stock holatiga ta'sir qiladi.
       qc.invalidateQueries({ queryKey: clinicalKeys.plans(patientId) });
+      qc.invalidateQueries({ queryKey: clinicalKeys.planEstimates() });
+      qc.invalidateQueries({ queryKey: patientKeys.lists });
       qc.invalidateQueries({ queryKey: stockKeys.all }); // FX-166: reconcile qoldiqni o'zgartiradi
     },
   });
@@ -382,7 +386,11 @@ export function useSignVisitNote(patientId: string) {
       qc.invalidateQueries({ queryKey: clinicalKeys.visitNotes(patientId) });
       qc.invalidateQueries({ queryKey: clinicalKeys.visitNote(id) });
       // FX-14: imzo bosqichni yopadi (recall, odontogramma) — reja/bosqich ro'yxati yangilanadi.
-      qc.invalidateQueries({ queryKey: clinicalKeys.plans(patientId) });
+      invalidatePlanFinancials(qc, patientId);
+      qc.invalidateQueries({ queryKey: clinicalKeys.planEstimates() });
+      qc.invalidateQueries({ queryKey: recallKeys.patient(patientId) });
+      qc.invalidateQueries({ queryKey: clinicalKeys.toothChartLatest(patientId) });
+      qc.invalidateQueries({ queryKey: clinicalKeys.toothCharts(patientId) });
     },
   });
 }

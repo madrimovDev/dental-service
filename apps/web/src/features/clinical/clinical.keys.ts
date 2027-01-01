@@ -15,6 +15,7 @@ export const clinicalKeys = {
   plansList: (params: ListTreatmentPlansParams) => ['clinical', 'plans-list', params] as const,
   labOrdersList: (params: ListLabOrdersParams) => ['clinical', 'lab-orders-list', params] as const,
   planDetail: (planId: string) => ['clinical', 'plan-detail', planId] as const,
+  planEstimates: () => ['clinical', 'plan-estimate'] as const,
   planEstimate: (planId: string) => ['clinical', 'plan-estimate', planId] as const,
   // A — visit notes
   visitNotes: (patientId: string) => ['clinical', 'visit-notes', patientId] as const,
