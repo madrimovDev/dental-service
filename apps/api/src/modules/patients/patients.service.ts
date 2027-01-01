@@ -13,6 +13,7 @@ import {
   treatmentPlans,
   treatmentStagePayments,
   treatmentStages,
+  userAssignments,
   users,
   visitNotes,
 } from '@dental/db-schema';
@@ -22,19 +23,21 @@ import {
   count,
   desc,
   eq,
+  exists,
   gte,
   inArray,
   isNotNull,
   isNull,
   lte,
   ne,
+  notExists,
   or,
   sql,
 } from 'drizzle-orm';
 import type { Context } from 'hono';
 import { getDb } from '../../db/scoped.ts';
 import type { AuditLogger } from '../../lib/audit-logger.ts';
-import { loadBranchScope } from '../../lib/branch-scope.ts';
+import { type BranchScope, loadBranchScope } from '../../lib/branch-scope.ts';
 import { PatientDiscountExceedsMaxError, readMaxDiscountPercent } from '../../lib/discount.ts';
 import {
   CrossEntityError,
@@ -87,6 +90,38 @@ export class PatientRelativeConflictError extends Error {
 
 /** Qarzga kiruvchi reja statuslari — draft/presented/cancelled chiqariladi. */
 const DEBT_PLAN_STATUSES = ['accepted', 'in_progress', 'completed'] as const;
+
+const appointmentInScope = (scope: BranchScope) =>
+  scope.kind === 'all'
+    ? undefined
+    : inArray(appointments.branchId, scope.kind === 'branches' ? scope.branchIds : []);
+
+// task:fe-bemorlar
+const unbookedVisitInScope = (db: ReturnType<typeof getDb>, scope: BranchScope) => {
+  if (scope.kind === 'all') return undefined;
+  if (scope.kind === 'none') return sql`false`;
+  const assignments = and(
+    eq(userAssignments.userId, visitNotes.doctorId),
+    eq(userAssignments.tenantId, visitNotes.tenantId),
+  );
+  return or(
+    exists(
+      db
+        .select({ id: userAssignments.id })
+        .from(userAssignments)
+        .where(
+          and(
+            assignments,
+            or(
+              isNull(userAssignments.branchId),
+              inArray(userAssignments.branchId, scope.branchIds),
+            ),
+          ),
+        ),
+    ),
+    notExists(db.select({ id: userAssignments.id }).from(userAssignments).where(assignments)),
+  );
+};
 
 export const createPatientsService = (deps: {
   audit: AuditLogger;
@@ -320,6 +355,7 @@ export const createPatientsService = (deps: {
     const nextApptById = new Map<string, Date>();
     const lastVisitById = new Map<string, Date>();
     if (ids.length > 0 && userCanViewAppointments(c)) {
+      const scope = await loadBranchScope(c, 'appointment.view');
       const apptRows = await db
         .select({
           patientId: appointments.patientId,
@@ -331,6 +367,7 @@ export const createPatientsService = (deps: {
             inArray(appointments.patientId, ids),
             gte(appointments.startTime, new Date()),
             inArray(appointments.status, ['scheduled', 'confirmed', 'in_progress']),
+            appointmentInScope(scope),
           ),
         )
         .groupBy(appointments.patientId);
@@ -343,7 +380,13 @@ export const createPatientsService = (deps: {
             last: sql<Date | string>`MAX(${appointments.startTime})`,
           })
           .from(appointments)
-          .where(and(inArray(appointments.patientId, ids), eq(appointments.status, 'completed')))
+          .where(
+            and(
+              inArray(appointments.patientId, ids),
+              eq(appointments.status, 'completed'),
+              appointmentInScope(scope),
+            ),
+          )
           .groupBy(appointments.patientId),
         db
           .select({
@@ -351,7 +394,16 @@ export const createPatientsService = (deps: {
             last: sql<Date | string>`MAX(${visitNotes.visitDate})`,
           })
           .from(visitNotes)
-          .where(inArray(visitNotes.patientId, ids))
+          .leftJoin(appointments, eq(appointments.id, visitNotes.appointmentId))
+          .where(
+            and(
+              inArray(visitNotes.patientId, ids),
+              or(
+                and(isNotNull(visitNotes.appointmentId), appointmentInScope(scope)),
+                and(isNull(visitNotes.appointmentId), unbookedVisitInScope(db, scope)),
+              ),
+            ),
+          )
           .groupBy(visitNotes.patientId),
       ]);
       for (const r of [...doneRows, ...noteRows]) {
@@ -499,19 +551,18 @@ export const createPatientsService = (deps: {
         })
         .from(appointments)
         .innerJoin(users, eq(users.id, appointments.doctorId))
-        .where(
-          and(
-            eq(appointments.patientId, patientId),
-            scope.kind === 'all'
-              ? undefined
-              : inArray(appointments.branchId, scope.kind === 'branches' ? scope.branchIds : []),
-          ),
-        ),
+        .where(and(eq(appointments.patientId, patientId), appointmentInScope(scope))),
       db
         .select({ id: visitNotes.id, date: visitNotes.visitDate, doctorName: users.fullName })
         .from(visitNotes)
         .innerJoin(users, eq(users.id, visitNotes.doctorId))
-        .where(and(eq(visitNotes.patientId, patientId), isNull(visitNotes.appointmentId))),
+        .where(
+          and(
+            eq(visitNotes.patientId, patientId),
+            isNull(visitNotes.appointmentId),
+            unbookedVisitInScope(db, scope),
+          ),
+        ),
     ]);
     return [...apptRows, ...noteRows.map((n) => ({ ...n, status: 'completed' as const }))].sort(
       (a, b) => b.date.getTime() - a.date.getTime(),
